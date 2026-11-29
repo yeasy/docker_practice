@@ -286,7 +286,7 @@ Kubernetes 高级特性
 ├── 安全和多租户
 │   ├── RBAC（角色访问控制）
 │   ├── Network Policy 深入
-│   ├── Pod Security Policy
+│   ├── Pod Security Standards（Pod Security Admission）
 │   └── 准入控制器（Admission Controller）
 └── 性能和扩展性
     ├── 大规模集群优化

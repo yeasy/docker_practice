@@ -9,7 +9,7 @@ Docker 支持在多种平台上安装和使用，选择合适的安装方式是�
 | **macOS** | Docker Desktop | 图形化安装，默认集成 Compose |
 | **Windows 10/11** | Docker Desktop（WSL 2 或 Hyper-V） | 按机器能力与企业策略选择后端 |
 | **Raspberry Pi** | 官方 APT 仓库或 Debian `arm64` 方案 | 32 位系统已停止接收 v29+ 新主版本 |
-| **离线环境** | 二进制包安装 | 适用于无法联网的服务器 |
+| **离线环境** | 本地 RPM 包或本地仓库安装 | 适用于无法联网的服务器 |
 
 ### 安装后验证
 
