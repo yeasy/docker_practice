@@ -41,14 +41,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra poppler-utils
 
-      - name: Resolve latest mdPress release
-        run: |
-          url="$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/yeasy/mdPress/releases/latest)"
-          version="${url##*/v}"
-          test -n "$version" || { echo "could not resolve latest mdPress release"; exit 1; }
-          echo "MDPRESS_VERSION=$version" >> "$GITHUB_ENV"
-          echo "resolved mdPress $version"
       - name: Install mdPress (checksum-verified)
+        env:
+          MDPRESS_VERSION: "0.10.0"
+          MDPRESS_SHA256: "9c5f751dc859966329aa6c61a192657077e82a4f3ff1856323e7a3d523ca2897"
         run: |
           archive="$RUNNER_TEMP/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"
           curl -fsSL --retry 3 \
@@ -56,7 +52,7 @@ jobs:
             -o "$archive"
           expected="$(curl -fsSL --retry 3 "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/checksums.txt" \
             | awk -v f="mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" '$2==f {print $1}')"
-          test -n "$expected" || { echo "no published checksum for mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"; exit 1; }
+          test "$expected" = "$MDPRESS_SHA256" || { echo "mdPress checksum manifest differs from the release pin"; exit 1; }
           echo "${expected}  $archive" | sha256sum -c -
           tar xzf "$archive" -C "$RUNNER_TEMP" mdpress
           mkdir -p "$RUNNER_TEMP/bin"
