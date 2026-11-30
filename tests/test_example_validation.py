@@ -46,6 +46,14 @@ class ExampleValidationTests(unittest.TestCase):
             text=True,
         )
 
+    def test_compose_counter_chapter_matches_runnable_demo(self):
+        chapter = (ROOT / "11_compose" / "11.3_usage.md").read_text(encoding="utf-8")
+        demo = ROOT / "11_compose" / "demo" / "app"
+        for language, name in (("python", "app.py"), ("docker", "Dockerfile"), ("yaml", "docker-compose.yml")):
+            with self.subTest(file=name):
+                content = (demo / name).read_text(encoding="utf-8").strip()
+                self.assertIn(f"```{language}\n{content}\n```", chapter)
+
     def test_canonical_fixture_files_exist(self):
         missing = [name for name, path in FIXTURES.items() if not path.is_file()]
 
