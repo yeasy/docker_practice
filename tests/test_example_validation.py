@@ -60,18 +60,11 @@ class ExampleValidationTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_relevant_chapters_link_to_canonical_fixtures(self):
-        references = {
-            ROOT / "11_compose" / "11.5_compose_file.md": "../examples/validated/compose/compose.yaml",
-            ROOT / "07_dockerfile" / "README.md": "../examples/validated/dockerfile/Dockerfile",
-            ROOT / "13_kubernetes_concepts" / "13.5_practice.md": "../examples/validated/kubernetes/web.yaml",
-            ROOT / "21_case_devops" / "21.2_github_actions.md": "../examples/validated/github-actions/validate.yml",
-        }
-
-        missing = []
-        for chapter, fixture in references.items():
-            if fixture not in chapter.read_text(encoding="utf-8"):
-                missing.append(f"{chapter.relative_to(ROOT)} -> {fixture}")
-        self.assertEqual(missing, [])
+        for name, chapter in CHAPTER_SNIPPETS.items():
+            with self.subTest(chapter=chapter.relative_to(ROOT)):
+                fixture = FIXTURES[name].relative_to(ROOT).as_posix()
+                url = f"https://github.com/yeasy/docker_practice/blob/master/{fixture}"
+                self.assertIn(f"]({url})", chapter.read_text(encoding="utf-8"))
 
     def test_chapter_canonical_blocks_exactly_match_fixtures(self):
         mismatches = []
