@@ -29,7 +29,7 @@ Dockerfile 是一个文本文件，其内包含了一条条的 **指令 (Instruc
 
 Dockerfile 一般分为四部分：基础镜像信息、维护者信息、镜像操作指令和容器启动时执行指令。
 
-可运行 `docker buildx build --check` 校验的[完整 Dockerfile 示例](../examples/validated/dockerfile/Dockerfile)与配套 `index.html` 保存在仓库中。它使用 `scratch`，因此结构检查不会解析远程基础镜像元数据。下面的围栏与该文件由测试强制保持一致。
+可运行 `docker buildx build --check` 校验的[完整 Dockerfile 示例](https://github.com/yeasy/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile)与配套 `index.html` 保存在仓库中。它使用 `scratch`，因此结构检查不会解析远程基础镜像元数据。下面的围栏与该文件由测试强制保持一致。
 
 <!-- canonical-example: dockerfile -->
 ```dockerfile
