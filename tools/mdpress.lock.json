@@ -1,0 +1,8 @@
+{
+  "version": "0.17.17",
+  "commit": "56906817356093ea8cfaa328883071edf0036804",
+  "sha256": {
+    "linux_amd64": "e558c7c5da9a3888d9fe2ac04e5417151f47fd13c4771bb5f1526dffc3f8c9d0",
+    "darwin_arm64": "408be75a1865acf06bfa0b37e88a3e40ac847bb3f666ec5f07dcca3b3d453881"
+  }
+}

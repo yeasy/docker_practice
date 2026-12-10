@@ -36,27 +36,8 @@ jobs:
           python3 check_project_rules.py
           npm test
 
-      - name: Resolve latest mdPress release
-        run: |
-          url="$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/yeasy/mdPress/releases/latest)"
-          version="${url##*/v}"
-          test -n "$version" || { echo "could not resolve latest mdPress release"; exit 1; }
-          echo "MDPRESS_VERSION=$version" >> "$GITHUB_ENV"
-          echo "resolved mdPress $version"
-      - name: Install mdPress (checksum-verified)
-        run: |
-          archive="$RUNNER_TEMP/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL --retry 3 \
-            "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" \
-            -o "$archive"
-          expected="$(curl -fsSL --retry 3 "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/checksums.txt" \
-            | awk -v f="mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" '$2==f {print $1}')"
-          test -n "$expected" || { echo "no published checksum for mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"; exit 1; }
-          echo "${expected}  $archive" | sha256sum -c -
-          tar xzf "$archive" -C "$RUNNER_TEMP" mdpress
-          mkdir -p "$RUNNER_TEMP/bin"
-          install -m 0755 "$RUNNER_TEMP/mdpress" "$RUNNER_TEMP/bin/mdpress"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Install locked mdPress
+        run: bash tools/install-mdpress-ci.sh locked
 
       - name: Build mdPress site
         run: npm run build
