@@ -1,20 +1,22 @@
 # Docker 从入门到实践
 
-从运行第一个容器开始，学习镜像构建、多服务应用部署与 Kubernetes 编排。
+从容器入门，用 Compose 部署多服务应用，再学 Kubernetes 编排。
 
-**[在 GitBook 阅读第一章 · Docker 简介](https://yeasy.gitbook.io/docker_practice/di-yi-bu-fen-ru-men-pian/01_introduction)**
+[在线阅读](https://yeasy.gitbook.io/docker_practice/di-yi-bu-fen-ru-men-pian/01_introduction) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/docker_practice/releases/latest) · [出版图书](#zheng-shi-chu-ban)
 
-[全书目录（GitHub）](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/docker_practice/releases/latest) · [出版图书](#zheng-shi-chu-ban)
+## 从哪里开始
+
+- **[第一次用 Docker](01_introduction/1.1_quickstart.md)** · 安装 Docker，构建镜像并运行第一个容器。
+- **[想部署多服务应用](11_compose/11.3_usage.md)** · 用 Compose 同时启动 Flask 和 Redis。
+- **[想学容器编排](13_kubernetes_concepts/13.5_practice.md)** · 用 kind 搭建集群，部署 Nginx 并观察滚动更新。
+
+按阶段学习、练习与自测，见[附录八 · Docker 学习路线图与知识体系](https://yeasy.gitbook.io/docker_practice/fu-lu/appendix/learning_roadmap)。
 
 ## 关于本书
 
-[Docker](https://www.docker.com) 是个划时代的开源项目，它彻底释放了计算虚拟化的威力，极大提高了应用的维护效率，降低了云计算应用开发的成本！使用 Docker，可以让应用的部署、测试和分发都变得前所未有的高效和轻松！
+本书适合具备基础 Linux 知识的初学者，也可作为容器开发和运维的参考。书中示例以 [Docker Engine v29.x](https://docs.docker.com/engine/release-notes/29/) 为基础。
 
-无论是应用开发者、运维人员、还是其他信息技术从业人员，都有必要认识和掌握 Docker，节约有限的生命。
-
-本书既适用于具备基础 Linux 知识的 Docker 初学者，也希望可供理解原理和实现的高级用户参考。同时，书中给出的实践案例，可供在进行实际部署时借鉴。
-
-书中内容与示例以 [Docker Engine v29.x](https://docs.docker.com/engine/release-notes/29/) 为基础。
+<img src="_images/open-source-cover.jpg" width="150" alt="《Docker 从入门到实践》开源版封面">
 
 <a name="zheng-shi-chu-ban"></a>
 
@@ -25,14 +27,6 @@
 [机械工业出版社](https://ebooks.cmpbook.com/detail?id=28975) · [京东纸书](https://item.jd.com/15245456.html) · [豆瓣电子书](https://read.douban.com/ebook/685863553/)
 
 <img src="_images/docker_primer4.jpg" width="165" alt="《Docker 技术入门与实战》第 4 版封面">
-
-## 从哪里开始
-
-- **运行第一个容器** · [安装并验证 Docker](https://yeasy.gitbook.io/docker_practice/di-yi-bu-fen-ru-men-pian/03_install) 后，跟随 [1.1 快速上手](https://yeasy.gitbook.io/docker_practice/di-yi-bu-fen-ru-men-pian/01_introduction/1.1_quickstart) 构建 Nginx 镜像，启动容器并在浏览器中打开页面。
-- **用 Compose 启动多服务应用** · [安装 Docker Compose](https://yeasy.gitbook.io/docker_practice/di-er-bu-fen-jin-jie-pian/11_compose/11.2_install)后，跟随[多服务应用示例](https://yeasy.gitbook.io/docker_practice/di-er-bu-fen-jin-jie-pian/11_compose/11.3_usage)启动 Flask 应用和 Redis，刷新页面验证访问计数。
-- **用 Kubernetes 部署应用** · [用 kind 创建本地集群](https://yeasy.gitbook.io/docker_practice/di-san-bu-fen-shen-ru-pian/14_kubernetes_setup/14.4_kind)，再完成 [13.5 实战练习](https://yeasy.gitbook.io/docker_practice/di-san-bu-fen-shen-ru-pian/13_kubernetes_concepts/13.5_practice)，用 Deployment 部署 Nginx，通过 Service 访问并观察滚动更新。
-
-按阶段学习、练习与自测，见[附录八 · Docker 学习路线图与知识体系](https://yeasy.gitbook.io/docker_practice/fu-lu/appendix/learning_roadmap)。
 
 <details>
 
