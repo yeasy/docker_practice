@@ -2,7 +2,7 @@
 
 从容器入门，用 Compose 部署多服务应用，再学 Kubernetes 编排。
 
-**[在线阅读](https://baohua.ai/books/docker_practice/)** · [GitBook 阅读](https://yeasy.gitbook.io/docker_practice) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/docker_practice/releases/latest) · [出版图书](#zheng-shi-chu-ban)
+**[在线阅读](https://baohua.ai/books/docker_practice/)** · [GitBook 阅读](https://yeasy.gitbook.io/docker_practice) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/docker_practice/releases/latest) · [进阶阅读](#jin-jie-yue-du)
 
 ## 从哪里开始
 
@@ -19,12 +19,15 @@
 <img src="_images/open-source-cover.jpg" width="150" alt="《Docker 从入门到实践》开源版封面">
 
 <a name="zheng-shi-chu-ban"></a>
+<a name="jin-jie-yue-du"></a>
 
-## 正式出版
+## 进阶阅读
 
 **《Docker 技术入门与实战》第 4 版**
 
-[机械工业出版社](https://ebooks.cmpbook.com/detail?id=28975) · [京东纸书](https://item.jd.com/15245456.html) · [豆瓣电子书](https://read.douban.com/ebook/685863553/)
+正式出版，部分主题有更深入的讲解。
+
+[京东图书](https://item.jd.com/15245456.html) · [豆瓣电子书](https://read.douban.com/ebook/685863553/) · [机械工业出版社](https://ebooks.cmpbook.com/detail?id=28975)
 
 <img src="_images/docker_primer4.jpg" width="165" alt="《Docker 技术入门与实战》第 4 版封面">
 
@@ -78,7 +81,7 @@
 docker compose up -d --wait
 ```
 
-首次启动需要联网下载 [mdPress](https://github.com/yeasy/mdPress) 镜像。镜像已缓存时，可用 `docker compose up -d --wait --pull never` 离线启动。阅读结束后运行 `docker compose down`。
+默认从 [GitHub 容器仓库](https://github.com/yeasy/mdpress/pkgs/container/mdpress) 拉取最新稳定版 mdPress 镜像（`ghcr.io/yeasy/mdpress:latest`）。镜像已缓存时，可用 `docker compose up -d --wait --pull never` 离线启动。阅读结束后运行 `docker compose down`。
 
 也可以在 macOS 上直接安装 mdPress，使用同一个预览地址。两种方式任选一种。
 

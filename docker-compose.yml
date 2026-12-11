@@ -1,6 +1,7 @@
 services:
   mdpress-server:
-    image: ghcr.io/yeasy/mdpress:0.17.17@sha256:8d08861592127a290fcd76c409c3eb8949fd7a74261cac23ce8956c1795331bb
+    image: ${MDPRESS_IMAGE:-ghcr.io/yeasy/mdpress:latest}
+    pull_policy: always
     volumes:
       - .:/book:ro
     command: ["serve", "--host", "0.0.0.0", "--output", "/tmp/site"]
