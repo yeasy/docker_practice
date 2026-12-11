@@ -4,9 +4,7 @@
 
 **[在 GitBook 阅读第一章 · Docker 简介](https://yeasy.gitbook.io/docker_practice/di-yi-bu-fen-ru-men-pian/01_introduction)**
 
-[全书目录（GitHub）](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/docker_practice/releases/latest)
-
-<img src="cover.jpg" width="210" alt="Docker 从入门到实践封面">
+[全书目录（GitHub）](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/docker_practice/releases/latest) · [出版图书](#zheng-shi-chu-ban)
 
 ## 关于本书
 
@@ -17,6 +15,18 @@
 本书既适用于具备基础 Linux 知识的 Docker 初学者，也希望可供理解原理和实现的高级用户参考。同时，书中给出的实践案例，可供在进行实际部署时借鉴。
 
 书中内容与示例以 [Docker Engine v29.x](https://docs.docker.com/engine/release-notes/29/) 为基础。
+
+<a name="zheng-shi-chu-ban"></a>
+
+## 正式出版
+
+**《Docker 技术入门与实战》第 4 版**
+
+机械工业出版社 · 纸质书
+
+[出版社图书页](https://ebooks.cmpbook.com/detail?id=28975) · [电子书](https://read.douban.com/ebook/685863553/)
+
+<img src="_images/docker_primer4.jpg" width="165" alt="机械工业出版社《Docker 技术入门与实战》第 4 版实体书封面">
 
 ## 从哪里开始
 
@@ -49,7 +59,6 @@
 ## 延伸阅读
 
 - [《前线部署工程实践指南》](https://yeasy.gitbook.io/forward_deployed_engineering_guide/) · 将容器、Kubernetes、GitOps、IaC、供应链、安全、观测与 SLO 组合成可交付、可审计、可运营的部署工程体系。
-- 《[Docker 技术入门与实战][1]》（第 4 版） · [京东图书][1] · [天猫图书](https://detail.tmall.com/item.htm?id=997383773726&skuId=6143496614475)
 
 <details>
 
@@ -119,5 +128,3 @@ mdpress serve
 本书采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可证。
 
 您可以自由分享和演绎，但需署名、非商业使用、相同方式共享。
-
-[1]: https://item.jd.com/10200902362001.html
