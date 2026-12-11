@@ -86,8 +86,8 @@ docker compose up -d --wait
 也可以在 macOS 上直接安装 mdPress，使用同一个预览地址。两种方式任选一种。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice.pdf)随主线更新，正式版本以发布页为准。
