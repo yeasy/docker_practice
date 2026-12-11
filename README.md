@@ -22,11 +22,9 @@
 
 **《Docker 技术入门与实战》第 4 版**
 
-机械工业出版社 · 纸质书
+[机械工业出版社](https://ebooks.cmpbook.com/detail?id=28975) · [京东纸书](https://item.jd.com/15245456.html) · [豆瓣电子书](https://read.douban.com/ebook/685863553/)
 
-[出版社图书页](https://ebooks.cmpbook.com/detail?id=28975) · [电子书](https://read.douban.com/ebook/685863553/)
-
-<img src="_images/docker_primer4.jpg" width="165" alt="机械工业出版社《Docker 技术入门与实战》第 4 版实体书封面">
+<img src="_images/docker_primer4.jpg" width="165" alt="《Docker 技术入门与实战》第 4 版封面">
 
 ## 从哪里开始
 
