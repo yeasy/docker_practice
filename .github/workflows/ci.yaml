@@ -26,6 +26,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Start the local book preview and check a chapter
+        run: |
+          docker compose -f docker-compose.yml -f .devcontainer/compose.yml config --quiet
+          trap 'docker compose down' EXIT
+          docker compose up -d --wait --wait-timeout 90
+          version=$(docker compose exec -T mdpress-server mdpress version --json | jq -r .version)
+          test "$version" = "$(jq -r .version tools/mdpress.lock.json)"
+          curl -fsS http://127.0.0.1:9000/ | grep -F '<title>Docker 从入门到实践</title>'
+          curl -fsS http://127.0.0.1:9000/11_compose/11.3_usage.html | grep -F '<h1>11.3 使用</h1>'
+
       - name: Install locked Node dependencies
         env:
           PUPPETEER_SKIP_DOWNLOAD: "true"

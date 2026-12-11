@@ -1,0 +1,4 @@
+services:
+  mdpress-server:
+    volumes:
+      - .:/book:rw

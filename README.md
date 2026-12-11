@@ -71,7 +71,15 @@
 
 <summary>本地阅读与 PDF 预览版</summary>
 
-安装 [mdPress](https://github.com/yeasy/mdpress) 后，在仓库根目录启动本地预览，再打开 `http://localhost:9000`。
+在仓库根目录运行以下命令，打开 [本地预览](http://127.0.0.1:9000/) 即可阅读。保存书稿后，页面会自动刷新。
+
+```bash
+docker compose up -d --wait
+```
+
+首次启动需要联网下载 [mdPress](https://github.com/yeasy/mdPress) 镜像。镜像已缓存时，可用 `docker compose up -d --wait --pull never` 离线启动。阅读结束后运行 `docker compose down`。
+
+也可以在 macOS 上直接安装 mdPress，使用同一个预览地址。两种方式任选一种。
 
 ```bash
 brew tap yeasy/tap && brew install mdpress

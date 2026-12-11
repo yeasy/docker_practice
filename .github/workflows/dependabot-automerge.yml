@@ -34,7 +34,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: yeasy/AgentGo/.github/actions/dependency-automerge@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44
+      - uses: yeasy/AgentGo/.github/actions/dependency-automerge@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44 # v1.15.1-4-g7e264b1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
