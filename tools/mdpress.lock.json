@@ -1,8 +1,8 @@
 {
-  "version": "0.23.0",
-  "commit": "05aef8cd64bbe55dc2ef03a84a529ab28386fcf7",
+  "version": "0.24.0",
+  "commit": "b88d4e1bc6e2820d419fa100c768b9a5d6e14eb1",
   "sha256": {
-    "linux_amd64": "5275940c2ccf63f5ef29ba505613e40189fb826ef5fa783a93b86317a0adc1a0",
-    "darwin_arm64": "382848bf631e2ac704a76b0044b0ff63e15ed3d363b78bd78bba19abdc0642a3"
+    "linux_amd64": "8148563c42f32c42d16488c1783ccf5f626f6883f70a9229490b3979aeacd2a5",
+    "darwin_arm64": "786f9eb279a4db4bc5006e7e66760e3f2e18e8d1cdc8ff82dfb8d38268a354d2"
   }
 }
