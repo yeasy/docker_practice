@@ -28,7 +28,7 @@ jobs:
 
       - name: Start the local book preview and check a chapter
         env:
-          MDPRESS_IMAGE: ghcr.io/yeasy/mdpress:0.17.17@sha256:8d08861592127a290fcd76c409c3eb8949fd7a74261cac23ce8956c1795331bb
+          MDPRESS_IMAGE: ghcr.io/yeasy/mdpress:0.23.0@sha256:edd5c6f07ac8599cccc78bfb57ceabec93ccefc813d6ec9508443db930470c70
         run: |
           docker compose -f docker-compose.yml -f .devcontainer/compose.yml config --quiet
           trap 'docker compose down' EXIT
