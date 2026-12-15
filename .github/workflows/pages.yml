@@ -45,7 +45,8 @@ jobs:
       - name: Verify site output
         run: |
           title=$(python3 -c 'import json; print(json.load(open("book.json", encoding="utf-8"))["title"])')
-          python3 tools/verify_artifacts.py --title "$title" --site _site
+          en_title=$(python3 -c 'import json; print(json.load(open("en/book.json", encoding="utf-8"))["title"])')
+          python3 tools/verify_artifacts.py --title "$title" --en-title "$en_title" --site _site
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

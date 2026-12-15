@@ -71,21 +71,10 @@ jobs:
           echo "TAG_NAME=${tag_name}" >> "$GITHUB_OUTPUT"
           echo "SAFE_TAG_NAME=${safe_tag_name}" >> "$GITHUB_OUTPUT"
 
-      - name: Prepare PDF sources
-        run: python3 tools/prepare_pdf_sources.py --book-dir . --out "$RUNNER_TEMP/docker_practice-pdf-src"
-
-      - name: Build PDF
+      - name: Build Chinese and English PDFs
         env:
           SAFE_TAG_NAME: ${{ steps.tag.outputs.SAFE_TAG_NAME }}
-        working-directory: ${{ runner.temp }}/docker_practice-pdf-src
-        run: |
-          # mdPress PDF generation drives headless Chrome, which intermittently dies with
-          # "websocket url timeout reached" + dbus errors. Retry the build, not the whole job.
-          mdpress() { local a; for a in 1 2 3; do command mdpress "$@" && return 0;
-            echo "::warning::mdpress attempt $a failed; retrying in 10s"; sleep 10; done; return 1; }
-          mkdir -p "$GITHUB_WORKSPACE/dist"
-          mdpress build --format pdf \
-            --output "$GITHUB_WORKSPACE/dist/docker_practice-${SAFE_TAG_NAME}.pdf"
+        run: bash tools/build_pdfs.sh "dist/docker_practice-${SAFE_TAG_NAME}"
 
       - name: Build HTML reader
         env:
@@ -105,9 +94,12 @@ jobs:
           SAFE_TAG_NAME: ${{ steps.tag.outputs.SAFE_TAG_NAME }}
         run: |
           title=$(python3 -c 'import json; print(json.load(open("book.json", encoding="utf-8"))["title"])')
+          en_title=$(python3 -c 'import json; print(json.load(open("en/book.json", encoding="utf-8"))["title"])')
           python3 tools/verify_artifacts.py \
             --title "$title" \
+            --en-title "$en_title" \
             --pdf "dist/docker_practice-${SAFE_TAG_NAME}.pdf" \
+            --en-pdf "dist/docker_practice-${SAFE_TAG_NAME}-en.pdf" \
             --html "dist/docker_practice-${SAFE_TAG_NAME}.html" \
             --checksums dist/SHA256SUMS
           (cd dist && sha256sum -c SHA256SUMS)

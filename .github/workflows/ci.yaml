@@ -37,6 +37,8 @@ jobs:
           test "$version" = "$(jq -r .version tools/mdpress.lock.json)"
           curl -fsS http://127.0.0.1:9000/ | grep -F '<title>Docker 从入门到实践</title>'
           curl -fsS http://127.0.0.1:9000/11_compose/11.3_usage.html | grep -E '<h1[^>]*>11\.3 使用</h1>'
+          curl -fsS http://127.0.0.1:9000/en/ | grep -F '<title>Docker Practice</title>'
+          curl -fsS http://127.0.0.1:9000/en/11_compose/11.3_usage.html | grep -E '<h1[^>]*>11\.3 Using Compose</h1>'
 
       - name: Install locked Node dependencies
         env:
@@ -88,18 +90,8 @@ jobs:
           MDPRESS_CHANNEL: ${{ inputs.latest_mdpress_canary && 'latest' || 'locked' }}
         run: bash tools/install-mdpress-ci.sh "$MDPRESS_CHANNEL"
 
-      - name: Prepare PDF sources
-        run: python3 tools/prepare_pdf_sources.py --book-dir . --out "$RUNNER_TEMP/docker_practice-pdf-src"
-
-      - name: Build PDF
-        working-directory: ${{ runner.temp }}/docker_practice-pdf-src
-        run: |
-          # mdPress PDF generation drives headless Chrome, which intermittently dies with
-          # "websocket url timeout reached" + dbus errors. Retry the build, not the whole job.
-          mdpress() { local a; for a in 1 2 3; do command mdpress "$@" && return 0;
-            echo "::warning::mdpress attempt $a failed; retrying in 10s"; sleep 10; done; return 1; }
-          mkdir -p "$GITHUB_WORKSPACE/dist"
-          mdpress build --format pdf --output "$GITHUB_WORKSPACE/dist/docker_practice.pdf"
+      - name: Build Chinese and English PDFs
+        run: bash tools/build_pdfs.sh dist/docker_practice
 
       - name: Build site
         run: npm run build
@@ -107,18 +99,22 @@ jobs:
       - name: Verify build artifacts
         run: |
           title=$(python3 -c 'import json; print(json.load(open("book.json", encoding="utf-8"))["title"])')
+          en_title=$(python3 -c 'import json; print(json.load(open("en/book.json", encoding="utf-8"))["title"])')
           python3 tools/verify_artifacts.py \
             --title "$title" \
+            --en-title "$en_title" \
             --pdf dist/docker_practice.pdf \
+            --en-pdf dist/docker_practice-en.pdf \
             --site _site \
             --checksums dist/SHA256SUMS
           (cd dist && sha256sum -c SHA256SUMS)
 
-      - name: Upload verified PDF
+      - name: Upload verified PDFs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: docker_practice-pdf${{ inputs.latest_mdpress_canary && '-canary' || '' }}
           path: |
             dist/docker_practice.pdf
+            dist/docker_practice-en.pdf
             dist/SHA256SUMS
           if-no-files-found: error

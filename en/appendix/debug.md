@@ -42,7 +42,7 @@ $ docker system prune
 ```
 If you simply want to restore the factory settings, Docker Desktop also provides an option to do so.
 
-Consider deleting the Docker data directory only after you've confirmed that you want to discard all local images, containers, volumes, and build cache, stopped the Docker service, and backed up or exported your data:
+Deleting the Docker data directory discards all local images, containers, volumes, and build cache. Proceed only if you intend to remove all of them. First back up or export your data and stop the Docker service:
 
 ```bash
 $ sudo systemctl stop docker containerd
@@ -75,7 +75,7 @@ If a container exits immediately after startup, use `docker logs` to find out wh
 
 1. Check whether the application is listening on the correct container port. Run `netstat -tunlp` on the host or `docker exec <container> netstat -tunlp`.
 2. Make sure the application listens on `0.0.0.0` rather than `127.0.0.1`.
-   * If the application listens on `127.0.0.1`, only processes inside the container can access it. External requests can't reach it even if you publish the port on the host.
+   * If the application listens on `127.0.0.1`, only processes inside the container can access it. External requests cannot reach it even if you publish the port on the host.
 
 #### Image Pull Fails
 

@@ -34,7 +34,7 @@ Balance `Dockerfile` readability and long-term maintainability against the need 
 
 Sort multiline arguments alphabetically, for example when installing multiple packages. This helps prevent duplicate entries and makes package lists easier to update. It also makes pull requests (`PRs`) easier to read and review. For readability, add a space before each backslash `\`.
 
-Here's an example from the `buildpack-deps` image:
+The `buildpack-deps` image provides an example:
 
 ```docker
 RUN apt-get update && apt-get install -y \
@@ -49,12 +49,12 @@ RUN apt-get update && apt-get install -y \
 
 When building an image, Docker reads the instructions in the `Dockerfile` and executes them in order. Before executing each instruction, Docker checks the cache for an image it can reuse. If it finds one, it uses that image instead of creating it again. To disable caching during a build, pass `--no-cache=true` to `docker build`.
 
-To use the build cache effectively, you need to understand when Docker finds a matching image and when it doesn't. The following basic rules apply:
+The following rules determine when Docker can reuse a cached build step:
 
 * Starting with the base image specified by `FROM`, Docker compares the next instruction against all child images of that base image. It checks whether the instruction used to create any of those child images exactly matches the current instruction. If none matches, Docker invalidates the cache.
 * In most cases, Docker simply compares the instruction in the `Dockerfile` with the one used to create the child image. Some instructions, however, require additional checks and interpretation.
 * For `ADD` and `COPY`, Docker also checks the contents of the corresponding files in the image and computes a checksum for each file. The checksum excludes the last modification and access times. During a cache lookup, Docker compares these checksums with those of the files in existing images. Any change to a file, such as a change to its contents or metadata, invalidates the cache.
-* Except for `ADD` and `COPY`, Docker doesn't inspect files in the intermediate container to determine whether a cache entry matches. For example, `RUN apt-get -y update` updates some files in the container, but Docker doesn't inspect those files. In this case, Docker uses only the instruction string to look up a cache entry.
+* Except for `ADD` and `COPY`, Docker matches instructions against the cache without inspecting files in the intermediate container. For `RUN apt-get -y update`, for example, the cache lookup uses the instruction string alone, regardless of which files the command updates.
 
 Once Docker invalidates the cache, every subsequent instruction in the `Dockerfile` creates a new image without using the cache.
 
@@ -104,7 +104,7 @@ To keep your `Dockerfile` easy to read, understand, and maintain, use backslashe
 
 One of the most common uses of `RUN` is to install packages with `apt-get`. There are several points to keep in mind when using `RUN apt-get` to install packages.
 
-Avoid `RUN apt-get upgrade` and `dist-upgrade` because many essential packages in base images won't upgrade in an unprivileged container. If a package in the base image is out of date, contact the image maintainer. If you know that a specific package, such as `foo`, needs an upgrade, use `apt-get install -y foo`. This command automatically upgrades `foo`.
+Avoid `RUN apt-get upgrade` and `dist-upgrade` because many essential packages in base images cannot be upgraded in an unprivileged container. If a package in the base image is out of date, contact the image maintainer. If you know that a specific package, such as `foo`, needs an upgrade, use `apt-get install -y foo`. This command automatically upgrades `foo`.
 
 Always combine `RUN apt-get update` and `apt-get install` in a single `RUN` instruction. For example:
 
@@ -132,7 +132,7 @@ RUN apt-get update
 
 RUN apt-get install -y curl nginx
 ```
-Docker sees that the `RUN apt-get update` instruction in the revised file is identical to the previous one. It reuses the cached image and skips `apt-get update`. Because `apt-get update` didn't run, the subsequent `apt-get install` may install outdated versions of `curl` and `nginx`.
+The revised Dockerfile contains the same `RUN apt-get update` instruction. Docker reuses the cached layer and skips the update, so the subsequent `apt-get install` may install outdated versions of `curl` and `nginx`.
 
 Using `RUN apt-get update && apt-get install -y` ensures that your Dockerfiles install the latest package versions each time they install packages, without additional code or manual intervention. This technique is called `cache busting`. You can also achieve `cache-busting` by explicitly specifying a package version. This is known as version pinning. For example:
 
@@ -142,7 +142,7 @@ RUN apt-get update && apt-get install -y \
     package-baz \
     package-foo=1.3.*
 ```
-Version pinning forces the build to retrieve a specific version regardless of what's in the cache. It can also reduce failures caused by unexpected changes to required packages.
+Version pinning forces the build to retrieve a specific version regardless of the cache contents. It can also reduce failures caused by unexpected changes to required packages.
 
 The following `RUN` template illustrates all the recommendations for `apt-get`.
 
@@ -163,15 +163,15 @@ Here, `redis-server` is an example package. Make sure you install the latest ver
 
 Clearing the apt cache in `var/lib/apt/lists` also reduces image size. Because the `RUN` instruction starts with `apt-get update`, it always refreshes the package cache before running `apt-get install`.
 
-> Note: Official Debian and Ubuntu images automatically run apt-get clean, so you don't need to call apt-get clean explicitly.
+> **Note**: Official Debian and Ubuntu images run `apt-get clean` automatically.
 
 #### CMD
 
-The `CMD` instruction runs software included in the target image and can supply arguments. In most cases, use the form `CMD ["executable", "param1", "param2"...]`. For example, if you're building an image to deploy a service such as `Apache`, you might use `CMD ["apache2", "-DFOREGROUND"]`. We recommend this form for all service images.
+The `CMD` instruction runs software included in the target image and can supply arguments. In most cases, use the form `CMD ["executable", "param1", "param2"...]`. For example, an Apache service image might specify `CMD ["apache2", "-DFOREGROUND"]`. We recommend this form for all service images.
 
-> Note: The exec form is a JSON array and **requires double quotes**. Writing `CMD ['apache2', '-DFOREGROUND']` doesn't produce a syntax error, but Docker can't parse it as JSON. It falls back to the shell form and executes the entire string, causing startup to fail. See [7.4 CMD](../07_dockerfile/7.4_cmd.md).
+> **Note**: The exec form is a JSON array and **requires double quotes**. Docker interprets `CMD ['apache2', '-DFOREGROUND']` as shell form because the single quotes make it invalid JSON. The build may succeed, but the shell tries to execute the entire string at startup and fails. See [7.4 CMD](../07_dockerfile/7.4_cmd.md).
 
-In most cases, `CMD` should provide an interactive `shell` such as Bash, Python, or Perl. Examples include `CMD ["perl", "-de0"]` and `CMD ["php", "-a"]`. With this form, running a command such as `docker run -it python` opens a `shell` that's ready to use. Use `CMD ["param", "param"]` with `ENTRYPOINT` only rarely, unless both you and your image's users are thoroughly familiar with how `ENTRYPOINT` works.
+For interactive images, use `CMD` to start a shell or interpreter such as Bash, Python, or Perl. Examples include `CMD ["perl", "-de0"]` and `CMD ["php", "-a"]`. With this setup, `docker run -it python` opens the Python interpreter directly. Reserve the combination of `CMD ["param", "param"]` and `ENTRYPOINT` for cases where both the author and users understand how `ENTRYPOINT` handles arguments.
 
 #### EXPOSE
 
@@ -183,7 +183,7 @@ For external access, users can pass a flag to `docker run` to map the specified 
 
 To make newly installed programs easier to run, use `ENV` to update the container's `PATH` environment variable. For example, `ENV PATH=/usr/local/nginx/bin:$PATH` ensures that `CMD ["nginx"]` runs correctly.
 
-You can also use `ENV` to set environment variables required by the service you're containerizing, such as `PGDATA` for Postgres.
+Use `ENV` to set variables that the service requires, such as `PGDATA` for PostgreSQL.
 
 Finally, you can use `ENV` to define commonly used version numbers, as in the following example:
 
@@ -232,7 +232,7 @@ RUN mkdir -p /usr/src/things \
 ```
 The pipeline leaves no intermediate files to delete.
 
-Use `COPY` for all other files and directories that don't require the automatic extraction feature of `ADD`.
+Use `COPY` for other files and directories unless you need the automatic extraction feature of `ADD`.
 
 #### ENTRYPOINT
 
@@ -310,9 +310,9 @@ Use the `VOLUME` instruction to expose database files, configuration files, or f
 
 #### USER
 
-If a service doesn't require elevated privileges, use the `USER` instruction to switch to a non-root user. First, create the user and group in the `Dockerfile` with an instruction such as `RUN groupadd -r postgres && useradd -r -g postgres postgres`.
+If a service does not require elevated privileges, use the `USER` instruction to switch to a non-root user. First, create the user and group in the `Dockerfile` with an instruction such as `RUN groupadd -r postgres && useradd -r -g postgres postgres`.
 
-> Note: Docker doesn't guarantee which UID/GID a user or group receives in an image. Rebuilding the image may result in a different UID/GID. If you depend on a specific UID/GID, set it explicitly.
+> **Note**: Automatically assigned user and group IDs can change between builds. Set the UID and GID explicitly if they must remain stable.
 
 Avoid `sudo`. Its unpredictable TTY and signal-forwarding behavior can cause more problems than it solves. If you need functionality similar to `sudo`, such as initializing a daemon as root and running it as a non-root user, you can use [gosu](https://github.com/tianon/gosu).
 

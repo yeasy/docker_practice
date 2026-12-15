@@ -2,7 +2,7 @@
 
 从容器入门，用 Compose 部署多服务应用，再学 Kubernetes 编排。
 
-**[在线阅读](https://baohua.ai/books/docker_practice/)** · [English edition](https://baohua.ai/books/docker_practice/en/) · [GitBook 阅读](https://yeasy.gitbook.io/docker_practice) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/docker_practice/releases/latest) · [进阶阅读](#jin-jie-yue-du)
+**[在线阅读](https://baohua.ai/books/docker_practice/)** · [English edition](https://baohua.ai/books/docker_practice/en/) · [GitBook 阅读](https://yeasy.gitbook.io/docker_practice) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [中文 PDF 预览版](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice.pdf) · [英文 PDF 预览版](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice-en.pdf) · [进阶阅读](#jin-jie-yue-du)
 
 ## 从哪里开始
 
@@ -83,14 +83,14 @@ docker compose up -d --wait
 
 默认从 [GitHub 容器仓库](https://github.com/yeasy/mdpress/pkgs/container/mdpress) 拉取最新稳定版 mdPress 镜像（`ghcr.io/yeasy/mdpress:latest`）。镜像已缓存时，可用 `docker compose up -d --wait --pull never` 离线启动。阅读结束后运行 `docker compose down`。
 
-也可以在 macOS 上直接安装 mdPress，使用同一个预览地址。两种方式任选一种。
+也可以在 macOS 上直接安装 mdPress，使用同一个预览地址。中英文切换已用 mdPress 0.23.1 的 `mdpress serve` 验证，Homebrew 同版本的命令为 `mdpress-cli serve`。
 
 ```bash
 brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-[默认分支 PDF 预览版](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice.pdf)随主线更新，正式版本以发布页为准。
+中英文 PDF 预览版随主分支更新。[正式版下载](https://github.com/yeasy/docker_practice/releases/latest)。
 
 </details>
 

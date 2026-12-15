@@ -12,7 +12,7 @@
     "build": "rm -rf _site && mdpress build --format site --output _site",
     "serve": "mdpress serve",
     "start": "mdpress serve",
-    "pdf": "rm -rf /tmp/docker_practice-pdf-src && python3 tools/prepare_pdf_sources.py --book-dir . --out /tmp/docker_practice-pdf-src && cd /tmp/docker_practice-pdf-src && mdpress build --format pdf --output \"${INIT_CWD:-$PWD}/docker_practice.pdf\""
+    "pdf": "bash tools/build_pdfs.sh docker_practice"
   },
   "repository": {
     "type": "git",

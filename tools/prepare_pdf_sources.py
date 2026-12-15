@@ -72,8 +72,9 @@ def normalize_markdown_asset_paths(text: str, reldir: str, book_dir: Path | None
 
 
 def _ignore_generated(_directory: str, names: list[str]) -> set[str]:
-    ignored = {".git", "node_modules", "_book", "_site", "_site_site", "output", ".DS_Store"}
-    return {name for name in names if name in ignored}
+    ignored = {".git", "node_modules", "dist", "_book", "_site", "_site_site", "output", ".DS_Store"}
+    ignored.update({"docker_practice.pdf", "docker_practice-en.pdf"})
+    return ignored.intersection(names)
 
 
 def prepare_pdf_sources(book_dir: Path, out_dir: Path) -> PrepareResult:
@@ -90,7 +91,9 @@ def prepare_pdf_sources(book_dir: Path, out_dir: Path) -> PrepareResult:
         rel = path.relative_to(out_dir)
         if rel.parts and rel.parts[0] in {"_book", "_site", "_site_site"}:
             continue
-        if rel.parent == Path("."):
+        # mdPress reads edition metadata line by line before rendering. A base64
+        # cover can exceed its line limit. Edition-level paths already resolve.
+        if rel.parent in {Path("."), Path("en")}:
             markdown_files += 1
             continue
         markdown_files += 1

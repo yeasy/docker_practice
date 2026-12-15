@@ -1,10 +1,10 @@
 # Chapter 19 Container Monitoring and Logging
 
-Once you deploy a containerized application in production, you need real-time visibility into container status and application logs. This chapter focuses on Docker and Compose. It covers practical approaches to container monitoring and log management and shows how to set up and verify a basic end-to-end system.
+Production systems need real-time monitoring and centralized logs. This chapter explains how to set up and verify both for applications running under Docker and Compose.
 
 Kubernetes deployments typically use different observability pipelines and components, such as Prometheus Operator and DaemonSets for log collection. This chapter offers migration tips at key points but does not cover Kubernetes in full.
 
-We’ll focus on the following topics:
+The two main tasks are:
 
 - **Container monitoring**: How to collect and display container performance metrics, primarily with Prometheus.
 - **Log management**: How to build a centralized log collection platform using the ELK stack (Elasticsearch, Logstash, Kibana) as an example.

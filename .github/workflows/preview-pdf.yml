@@ -47,25 +47,18 @@ jobs:
       - name: Install locked mdPress
         run: bash tools/install-mdpress-ci.sh locked
 
-      - name: Prepare PDF sources
-        run: python3 tools/prepare_pdf_sources.py --book-dir . --out "$RUNNER_TEMP/docker_practice-pdf-src"
+      - name: Build Chinese and English PDFs
+        run: bash tools/build_pdfs.sh dist/docker_practice
 
-      - name: Build latest preview PDF
-        working-directory: ${{ runner.temp }}/docker_practice-pdf-src
-        run: |
-          # mdPress PDF generation drives headless Chrome, which intermittently dies with
-          # "websocket url timeout reached" + dbus errors. Retry the build, not the whole job.
-          mdpress() { local a; for a in 1 2 3; do command mdpress "$@" && return 0;
-            echo "::warning::mdpress attempt $a failed; retrying in 10s"; sleep 10; done; return 1; }
-          mkdir -p "$GITHUB_WORKSPACE/dist"
-          mdpress build --format pdf --output "$GITHUB_WORKSPACE/dist/docker_practice.pdf"
-
-      - name: Verify preview PDF
+      - name: Verify preview PDFs
         run: |
           title=$(python3 -c 'import json; print(json.load(open("book.json", encoding="utf-8"))["title"])')
+          en_title=$(python3 -c 'import json; print(json.load(open("en/book.json", encoding="utf-8"))["title"])')
           python3 tools/verify_artifacts.py \
             --title "$title" \
+            --en-title "$en_title" \
             --pdf dist/docker_practice.pdf \
+            --en-pdf dist/docker_practice-en.pdf \
             --checksums dist/SHA256SUMS
           (cd dist && sha256sum -c SHA256SUMS)
 
@@ -92,13 +85,13 @@ jobs:
           name: docker-practice-preview
           path: dist
 
-      - name: Recheck preview checksum
+      - name: Recheck preview checksums
         run: (cd dist && sha256sum -c SHA256SUMS)
 
       - name: Write release notes
         run: |
           cat > dist/release-notes.md <<EOF
-          Auto-updated preview PDF from \`${GITHUB_SHA::7}\`.
+          Chinese and English PDF previews from \`${GITHUB_SHA::7}\`.
 
           - Branch: \`${GITHUB_REF_NAME}\`
           - Commit: https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}
@@ -181,5 +174,6 @@ jobs:
           gh release delete-asset preview-pdf latest.pdf -y || true
           gh release upload preview-pdf \
             dist/docker_practice.pdf \
+            dist/docker_practice-en.pdf \
             dist/SHA256SUMS \
             --clobber

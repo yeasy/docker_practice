@@ -2,7 +2,7 @@
 
 Start with a single container, deploy a multi-service application with Compose, and learn how Kubernetes orchestrates containers.
 
-**[Read online](https://baohua.ai/books/docker_practice/en/)** · [Chinese edition](https://baohua.ai/books/docker_practice/) · [GitBook (Chinese)](https://yeasy.gitbook.io/docker_practice) · [Contents](https://github.com/yeasy/docker_practice/blob/master/en/SUMMARY.md) · [Download the Chinese PDF](https://github.com/yeasy/docker_practice/releases/latest) · [Further reading](#further-reading)
+**[Read online](https://baohua.ai/books/docker_practice/en/)** · [Chinese edition](https://baohua.ai/books/docker_practice/) · [GitBook (Chinese)](https://yeasy.gitbook.io/docker_practice) · [Contents](https://github.com/yeasy/docker_practice/blob/master/en/SUMMARY.md) · [English PDF preview](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice-en.pdf) · [Chinese PDF preview](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice.pdf) · [Further reading](#further-reading)
 
 ## Where to Start
 
@@ -53,15 +53,15 @@ The published Chinese edition covers selected topics in more depth.
 
 ## Related Books
 
-- [Forward Deployed Engineering Guide](https://yeasy.gitbook.io/forward_deployed_engineering_guide/) covers how to deploy, audit, and operate systems using containers, Kubernetes, GitOps, infrastructure as code, supply chain security, observability, and service level objectives.
+- [Forward Deployed Engineering Guide](https://baohua.ai/books/forward_deployed_engineering_guide/en/) covers how to deploy, audit, and operate systems using containers, Kubernetes, GitOps, infrastructure as code, supply chain security, observability, and service level objectives.
 
 <details>
 
 <summary>More books in the series</summary>
 
-- [Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide) covers deployment and isolation with containers in AI agent infrastructure.
-- [AI Security Guide](https://yeasy.gitbook.io/ai_security_guide) examines how container security applies to AI systems.
-- [Blockchain Guide](https://yeasy.gitbook.io/blockchain_guide) explains how to run blockchain nodes in containers.
+- [Harness Engineering Guide](https://baohua.ai/books/harness_engineering_guide/en/) covers deployment and isolation with containers in AI agent infrastructure.
+- [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) examines how container security applies to AI systems.
+- [Blockchain Guide](https://baohua.ai/books/blockchain_guide/en/) explains how to run blockchain nodes in containers.
 
 </details>
 
@@ -83,14 +83,14 @@ docker compose up -d --wait
 
 By default, Compose pulls the latest stable mdPress image (`ghcr.io/yeasy/mdpress:latest`) from the [GitHub Container Registry](https://github.com/yeasy/mdpress/pkgs/container/mdpress). If the image is already cached, use `docker compose up -d --wait --pull never` to start the preview offline. Run `docker compose down` when you finish.
 
-On macOS, you can also install mdPress directly and use the same preview address.
+On macOS, you can also install mdPress directly and use the same preview address. We verified language switching with `mdpress serve` in mdPress 0.23.1. The Homebrew command for that version is `mdpress-cli serve`.
 
 ```bash
 brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-The [Chinese PDF preview](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice.pdf) tracks the default branch. For official editions, see the releases page.
+Both PDF previews track the default branch. For the latest stable edition, see [Releases](https://github.com/yeasy/docker_practice/releases/latest).
 
 </details>
 

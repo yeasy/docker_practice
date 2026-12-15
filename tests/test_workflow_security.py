@@ -387,6 +387,16 @@ class WorkflowSecurityTests(unittest.TestCase):
         auto_release = (WORKFLOW_DIR / "auto-release.yml").read_text(encoding="utf-8")
         self.assertNotIn("continue-on-error: true", auto_release)
 
+    def test_both_preview_assets_match_the_public_download_links(self):
+        preview = (WORKFLOW_DIR / "preview-pdf.yml").read_text(encoding="utf-8")
+        verify, upload = preview.split("gh release upload preview-pdf", 1)
+        for flag, name in (("--pdf", "docker_practice.pdf"), ("--en-pdf", "docker_practice-en.pdf")):
+            self.assertIn(f"{flag} dist/{name}", verify)
+            self.assertIn(f"dist/{name}", upload)
+            for page in ("README.md", "en/README.md"):
+                nav = (ROOT / page).read_text(encoding="utf-8").split("## ", 1)[0]
+                self.assertIn(f"https://github.com/yeasy/docker_practice/releases/download/preview-pdf/{name}", nav)
+
     def test_tagged_release_attests_every_formal_artifact_with_minimum_permissions(self):
         release = (WORKFLOW_DIR / "auto-release.yml").read_text(encoding="utf-8")
         preview = (WORKFLOW_DIR / "preview-pdf.yml").read_text(encoding="utf-8")

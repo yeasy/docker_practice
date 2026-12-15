@@ -85,20 +85,32 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--title", required=True)
     parser.add_argument("--pdf", type=Path)
+    parser.add_argument("--en-title")
+    parser.add_argument("--en-pdf", type=Path)
     parser.add_argument("--html", type=Path)
     parser.add_argument("--site", type=Path)
     parser.add_argument("--checksums", type=Path)
     args = parser.parse_args()
 
+    if args.en_pdf and not (args.pdf and args.en_title):
+        parser.error("--en-pdf requires both --pdf and --en-title")
+    if args.pdf and args.en_title and not args.en_pdf:
+        parser.error("a bilingual PDF build requires --en-pdf")
+
     artifacts = []
     if args.pdf:
         verify_pdf(args.pdf, args.title)
         artifacts.append(args.pdf)
+    if args.en_pdf:
+        verify_pdf(args.en_pdf, args.en_title)
+        artifacts.append(args.en_pdf)
     if args.html:
         verify_html(args.html, args.title)
         artifacts.append(args.html)
     if args.site:
         verify_html(args.site / "index.html", args.title)
+        if args.en_title:
+            verify_html(args.site / "en/index.html", args.en_title)
     if not artifacts and not args.site:
         parser.error("at least one of --pdf, --html, or --site is required")
     if args.checksums:
@@ -110,6 +122,8 @@ def main():
         print(f"verified artifact: {path}")
     if args.site:
         print(f"verified site: {args.site / 'index.html'}")
+        if args.en_title:
+            print(f"verified site: {args.site / 'en/index.html'}")
     if args.checksums:
         print(f"wrote checksums: {args.checksums}")
     return 0

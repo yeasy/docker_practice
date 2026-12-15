@@ -1,6 +1,6 @@
 ## Chapter Summary
 
-Docker security depends on multiple layers of isolation working together and on users following best practices. This chapter covered the following key areas of security:
+Docker combines several layers of isolation. Their effectiveness depends on how each layer is configured.
 
 | Area | Key Measures |
 |------|---------|
@@ -10,9 +10,10 @@ Docker security depends on multiple layers of isolation working together and on 
 | **Runtime protection** | Filter system calls with seccomp and enforce mandatory access control with AppArmor / SELinux |
 | **Network isolation** | Use custom bridge networks to isolate container traffic and restrict container access to the host network |
 
-Overall, Docker containers are quite secure, especially when processes inside them run without root privileges.
+Running container processes as a non-root user further limits the impact of a compromise.
 
-You can further improve security with tools such as [AppArmor](https://docs.docker.com/engine/security/apparmor/), [seccomp](https://docs.docker.com/engine/security/seccomp/), SELinux, and GRSEC. You can even implement more sophisticated security mechanisms in the kernel yourself.
+Additional protections include [AppArmor](https://docs.docker.com/engine/security/apparmor/), [seccomp](https://docs.docker.com/engine/security/seccomp/), SELinux, and GRSEC. More specialized controls can also be implemented in the kernel.
+
 ---
 
 > 📝 **Found an error or have a suggestion?** Open an [issue](https://github.com/yeasy/docker_practice/issues) or submit a [PR](https://github.com/yeasy/docker_practice/pulls).

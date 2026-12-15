@@ -65,6 +65,18 @@ class PreparePdfSourcesTest(unittest.TestCase):
             )
             self.assertEqual((target / "_images" / "docker.png").read_bytes(), b"png")
 
+    def test_keeps_edition_readmes_small_for_mdpress_metadata(self):
+        from tools.prepare_pdf_sources import prepare_pdf_sources
+
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            (source / "en").mkdir(parents=True)
+            (source / "cover.jpg").write_bytes(b"c" * 65536)
+            (source / "en/README.md").write_text("![Cover](../cover.jpg)", encoding="utf-8")
+            prepare_pdf_sources(source, target)
+            self.assertEqual((target / "en/README.md").read_text(encoding="utf-8"), "![Cover](../cover.jpg)")
+
 
 if __name__ == "__main__":
     unittest.main()

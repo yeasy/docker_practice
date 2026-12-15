@@ -85,6 +85,27 @@ class VerifyArtifactsTests(unittest.TestCase):
 
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_bilingual_site_requires_both_localized_titles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            (site / "index.html").write_text("<title>中文版</title>", encoding="utf-8")
+            (site / "en").mkdir()
+            page = site / "en/index.html"
+            args = ["--title", "中文版", "--en-title", "English", "--site", tmp]
+
+            page.write_text("<title>中文版</title>", encoding="utf-8")
+            self.assertIn("title mismatch", self.run_verifier(*args).stderr)
+            page.write_text("<title>English</title>", encoding="utf-8")
+            result = self.run_verifier(*args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_bilingual_pdf_requires_a_complete_pair(self):
+        result = self.run_verifier(
+            "--title", "中文版", "--en-title", "English", "--pdf", "book.pdf",
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("--en-pdf", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
