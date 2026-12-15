@@ -2,7 +2,7 @@
 
 Start with a single container, deploy a multi-service application with Compose, and learn how Kubernetes orchestrates containers.
 
-**[Read online](https://baohua.ai/books/docker_practice/en/)** · [GitBook (Chinese)](https://yeasy.gitbook.io/docker_practice) · [Contents](https://github.com/yeasy/docker_practice/blob/master/en/SUMMARY.md) · [Download the Chinese PDF](https://github.com/yeasy/docker_practice/releases/latest) · [Further reading](#further-reading)
+**[Read online](https://baohua.ai/books/docker_practice/en/)** · [Chinese edition](https://baohua.ai/books/docker_practice/) · [GitBook (Chinese)](https://yeasy.gitbook.io/docker_practice) · [Contents](https://github.com/yeasy/docker_practice/blob/master/en/SUMMARY.md) · [Download the Chinese PDF](https://github.com/yeasy/docker_practice/releases/latest) · [Further reading](#further-reading)
 
 ## Where to Start
 

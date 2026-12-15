@@ -2,7 +2,7 @@
 
 从容器入门，用 Compose 部署多服务应用，再学 Kubernetes 编排。
 
-**[在线阅读](https://baohua.ai/books/docker_practice/)** · [GitBook 阅读](https://yeasy.gitbook.io/docker_practice) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/docker_practice/releases/latest) · [进阶阅读](#jin-jie-yue-du)
+**[在线阅读](https://baohua.ai/books/docker_practice/)** · [English edition](https://baohua.ai/books/docker_practice/en/) · [GitBook 阅读](https://yeasy.gitbook.io/docker_practice) · [全书目录](https://github.com/yeasy/docker_practice/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/docker_practice/releases/latest) · [进阶阅读](#jin-jie-yue-du)
 
 ## 从哪里开始
 
