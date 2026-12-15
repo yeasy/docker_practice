@@ -82,9 +82,9 @@ Run `docker COMMAND --help` for details on how to use each command.
 
 Figure A-1 groups common Docker client commands by function.
 
-![Docker command overview](../../_images/cmd_logic.jpg)
+![Docker command overview](../../_images/cmd_logic.svg)
 
-Figure A-1: Docker client commands by function
+Figure A-1. Container lifecycle and common Docker commands.
 
 ### References
 

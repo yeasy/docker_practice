@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="595" viewBox="0 0 880 595" role="img" aria-labelledby="title desc">
+  <title id="title">External and internal services in a cluster</title>
+  <desc id="desc">A load balancer sends requests to service A. Service A communicates with internal services B and C. Each service has three containers.</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#245378"/></marker>
+    <g id="service">
+      <rect width="380" height="148" rx="12" fill="#e9f3ff" stroke="#93b9de" stroke-width="2"/>
+      <g fill="#fff" stroke="#93b9de">
+        <rect x="13" y="65" width="110" height="59" rx="7"/><rect x="135" y="65" width="110" height="59" rx="7"/><rect x="257" y="65" width="110" height="59" rx="7"/>
+      </g>
+      <g text-anchor="middle" fill="#1c4667" font-family="Arial, sans-serif" font-size="20">
+        <text x="68" y="102">Container</text><text x="190" y="102">Container</text><text x="312" y="102">Container</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="880" height="595" fill="white" rx="14"/>
+  <rect x="14" y="119" width="852" height="461" rx="12" fill="#f8fbff" stroke="#7398b3" stroke-width="2" stroke-dasharray="7 6"/>
+  <rect x="276" y="15" width="328" height="68" rx="34" fill="#144e7d"/>
+  <use href="#service" x="250" y="152"/><use href="#service" x="44" y="402"/><use href="#service" x="456" y="402"/>
+  <g fill="none" stroke="#245378" stroke-width="3" marker-end="url(#tip)">
+    <path d="M440 83V147"/><path d="M440 300V360H234V396"/><path d="M440 360H646V396"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#133d67">
+    <text x="440" y="58" fill="white">Load balancer</text><text x="90" y="162">Cluster</text>
+    <text x="440" y="195">External service A</text>
+    <text x="234" y="445">Internal service B</text><text x="646" y="445">Internal service C</text>
+    <text x="460" y="340" text-anchor="start" font-size="21" font-weight="normal">Transparent forwarding</text>
+  </g>
+</svg>
