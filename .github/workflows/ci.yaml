@@ -36,7 +36,7 @@ jobs:
           version=$(docker compose exec -T mdpress-server mdpress version --json | jq -r .version)
           test "$version" = "$(jq -r .version tools/mdpress.lock.json)"
           curl -fsS http://127.0.0.1:9000/ | grep -F '<title>Docker 从入门到实践</title>'
-          curl -fsS http://127.0.0.1:9000/11_compose/11.3_usage.html | grep -F '<h1>11.3 使用</h1>'
+          curl -fsS http://127.0.0.1:9000/11_compose/11.3_usage.html | grep -E '<h1[^>]*>11\.3 使用</h1>'
 
       - name: Install locked Node dependencies
         env:
