@@ -1,0 +1,6 @@
+{
+  "title": "Docker Practice",
+  "author": "yeasy",
+  "language": "en-US",
+  "description": "A hands-on guide to building images, running containers, and deploying applications with Compose and Kubernetes."
+}
