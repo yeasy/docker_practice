@@ -16,7 +16,7 @@ Start with a single container, deploy a multi-service application with Compose, 
 
 This book assumes a basic knowledge of Linux. It also serves as a reference for developers and operators who work with containers. The examples use [Docker Engine 29.x](https://docs.docker.com/engine/release-notes/29/).
 
-<img src="_images/open-source-cover.jpg" width="150" alt="Cover of the open-source edition of Docker Practice">
+<img src="../_images/open-source-cover.jpg" width="150" alt="Cover of the open-source edition of Docker Practice">
 
 <a name="zheng-shi-chu-ban"></a>
 <a name="jin-jie-yue-du"></a>
