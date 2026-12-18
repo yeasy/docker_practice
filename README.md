@@ -53,15 +53,15 @@
 
 ## 延伸阅读
 
-- [《前线部署工程实践指南》](https://yeasy.gitbook.io/forward_deployed_engineering_guide/) · 将容器、Kubernetes、GitOps、IaC、供应链、安全、观测与 SLO 组合成可交付、可审计、可运营的部署工程体系。
+- [《前线部署工程实践指南》](https://baohua.ai/books/forward_deployed_engineering_guide/) · 将容器、Kubernetes、GitOps、IaC、供应链、安全、观测与 SLO 组合成可交付、可审计、可运营的部署工程体系。
 
 <details>
 
 <summary>更多系列图书</summary>
 
-- [《智能体 Harness 工程指南》](https://yeasy.gitbook.io/harness_engineering_guide) · Agent 基础设施中的容器化部署与隔离。
-- [《大模型安全权威指南》](https://yeasy.gitbook.io/ai_security_guide) · 容器安全与 AI 系统安全的交叉实践。
-- [《区块链技术指南》](https://yeasy.gitbook.io/blockchain_guide) · 区块链节点的容器化部署。
+- [《智能体 Harness 工程指南》](https://baohua.ai/books/harness_engineering_guide/) · Agent 基础设施中的容器化部署与隔离。
+- [《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) · 容器安全与 AI 系统安全的交叉实践。
+- [《区块链技术指南》](https://baohua.ai/books/blockchain_guide/) · 区块链节点的容器化部署。
 
 </details>
 
