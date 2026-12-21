@@ -10,15 +10,17 @@
 
 默认会在 `6379` 端口启动数据库。
 
+以下示例任选一种。[Redis 官方镜像](https://hub.docker.com/_/redis)默认允许无密码连接，前两个示例只绑定宿主机回环地址。
+
 ```bash
-$ docker run --name some-redis -d -p 6379:6379 redis
+$ docker run --name some-redis -d -p 127.0.0.1:6379:6379 redis
 ```
 另外还可以启用[持久存储](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)。
 
 ```bash
-$ docker run --name some-redis -d -p 6379:6379 redis redis-server --appendonly yes
+$ docker run --name some-redis -d -p 127.0.0.1:6379:6379 redis redis-server --appendonly yes
 ```
-默认数据存储位置在 `VOLUME/data`。可以使用 `--volumes-from some-volume-container` 或 `-v /docker/host/dir:/data` 将数据存放到本地。
+默认数据存储位置在 `/data`。可以使用 `--volumes-from some-volume-container` 或 `-v /docker/host/dir:/data` 将数据存放到本地。
 
 使用其他应用连接到容器，首先创建网络
 ```bash

@@ -288,10 +288,10 @@ ENTRYPOINT ["/docker-entrypoint.sh"]
 ```
 该脚本可以让用户用几种不同的方式和 `Postgres` 交互。
 
-你可以很简单地启动 `Postgres`：
+先在环境变量 `POSTGRES_PASSWORD` 中设置测试密码，再启动 `Postgres`：
 
 ```bash
-$ docker run postgres
+$ docker run --rm -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}" postgres
 ```
 也可以执行 `Postgres` 并传递参数：
 

@@ -54,6 +54,22 @@ class ExampleValidationTests(unittest.TestCase):
                 content = (demo / name).read_text(encoding="utf-8").strip()
                 self.assertIn(f"```{language}\n{content}\n```", chapter)
 
+    def test_database_examples_start_safely(self):
+        for root in (ROOT, ROOT / "en"):
+            for folder in ("02_basic_concept", "05_container", "07_dockerfile",
+                           "08_data", "09_network", "appendix/repo"):
+                for path in (root / folder).glob("*.md"):
+                    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                        if not line.startswith(("$ docker run ", "docker run ")):
+                            continue
+                        command = line.split(" #", 1)[0].rstrip()
+                        with self.subTest(file=path.relative_to(ROOT), line=n):
+                            self.assertNotIn("-p 6379:6379", command)
+                            if re.search(r" mysql(:[\w.-]+)?$", command):
+                                self.assertRegex(command, r"MYSQL_(RANDOM_)?ROOT_PASSWORD")
+                            if re.search(r" postgres(:[\w.-]+)?$", command):
+                                self.assertIn("POSTGRES_PASSWORD", command)
+
     def test_canonical_fixture_files_exist(self):
         missing = [name for name, path in FIXTURES.items() if not path.is_file()]
 

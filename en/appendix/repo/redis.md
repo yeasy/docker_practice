@@ -10,15 +10,17 @@ The repository is on the [Redis Official Image page on Docker Hub](https://hub.d
 
 By default, the database listens on port `6379`.
 
+The following examples are alternatives. The first two bind only to the host’s loopback address because the [official Redis image](https://hub.docker.com/_/redis) accepts connections without a password by default.
+
 ```bash
-$ docker run --name some-redis -d -p 6379:6379 redis
+$ docker run --name some-redis -d -p 127.0.0.1:6379:6379 redis
 ```
 You can also enable [persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).
 
 ```bash
-$ docker run --name some-redis -d -p 6379:6379 redis redis-server --appendonly yes
+$ docker run --name some-redis -d -p 127.0.0.1:6379:6379 redis redis-server --appendonly yes
 ```
-The default data storage location is `VOLUME/data`. Use `--volumes-from some-volume-container` or `-v /docker/host/dir:/data` to store data locally.
+The default data storage location is `/data`. Use `--volumes-from some-volume-container` or `-v /docker/host/dir:/data` to store data locally.
 
 To connect another application to the container, first create a network.
 ```bash

@@ -288,10 +288,10 @@ ENTRYPOINT ["/docker-entrypoint.sh"]
 ```
 The script gives users several ways to interact with `Postgres`.
 
-You can start `Postgres` with a single command:
+Set the `POSTGRES_PASSWORD` environment variable to a test password before starting `Postgres`:
 
 ```bash
-$ docker run postgres
+$ docker run --rm -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}" postgres
 ```
 You can also run `Postgres` with arguments:
 
