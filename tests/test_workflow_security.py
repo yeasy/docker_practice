@@ -182,6 +182,11 @@ class WorkflowSecurityTests(unittest.TestCase):
                 action, version = match.groups()
                 if not FULL_ACTION_SHA.fullmatch(action) or not version or not version.startswith("v"):
                     failures.append(f"{workflow.name}:{number}: {line.strip()}")
+                    continue
+                # A git describe suffix must refer to the pinned commit.
+                suffix = re.search(r"-g([0-9a-f]{7,40})$", version)
+                if suffix and not action.rsplit("@", 1)[1].startswith(suffix.group(1)):
+                    failures.append(f"{workflow.name}:{number}: {line.strip()}")
         self.assertEqual(failures, [])
 
     def test_checkout_never_persists_credentials(self):
