@@ -8,7 +8,7 @@ still fail are simply left out — build_mobile_book.py shows their source as fa
 Writes d-1.svg .. d-N.svg into --svg-out. Exits 0 even if some/all fail, so local
 mobile-reader builds still work; pass --strict (CI does) to exit 1 instead.
 """
-import os, re, sys, glob, time, shutil, subprocess, argparse
+import os, re, sys, glob, shutil, signal, subprocess, argparse
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--book-dir", default=".")
@@ -52,13 +52,30 @@ open(pptr, "w").write('{"executablePath":"%s","args":["--no-sandbox","--disable-
 rc = os.path.join(SVG, "_rc.json"); open(rc, "w").write('{"theme":"default"}')
 MMDC = shutil.which("mmdc") or "mmdc"
 
+def run_isolated(command, timeout=180):
+    """Run a command in its own process group, then stop only what it left behind."""
+    process = subprocess.Popen(command, start_new_session=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        process.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        print(f"  mermaid-cli timed out after {timeout}s", file=sys.stderr)
+        process.terminate()  # lets puppeteer close the Chrome it started
+        try:
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            pass
+    finally:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass  # the whole group has already exited
+        process.wait()
+
 def render(indices):
     cm = os.path.join(SVG, "_chunk.md")
     open(cm, "w", encoding="utf-8").write("\n".join("```mermaid\n"+srcs[i]+"\n```\n" for i in indices))
-    subprocess.run(["pkill", "-f", "enable-automation"], capture_output=True)  # only puppeteer Chrome
-    time.sleep(1)
-    subprocess.run([MMDC, "-i", cm, "-o", os.path.join(SVG, "_c.svg"), "-p", pptr, "-c", rc, "-b", "transparent"],
-                   capture_output=True, text=True)
+    run_isolated([MMDC, "-i", cm, "-o", os.path.join(SVG, "_c.svg"), "-p", pptr, "-c", rc, "-b", "transparent"])
     for j, i in enumerate(indices, 1):
         sp = os.path.join(SVG, f"_c-{j}.svg")
         if os.path.isfile(sp) and os.path.getsize(sp) > 0:
