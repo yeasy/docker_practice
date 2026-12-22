@@ -646,8 +646,8 @@ Solutions:
 
 3. If the usage is reasonable, raise the memory limit:
    docker update -m 2g --memory-swap 2g <container>
-   (Changing only -m fails if the existing swap limit is lower
-   than the new memory limit)
+   (Changing only -m fails if the existing combined memory and
+   swap limit is lower than the new memory limit)
 ```
 **Q10: How do you integrate Docker into a CI/CD pipeline?**
 

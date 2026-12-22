@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="f-cgroups-limits" role="img" aria-labelledby="f-cgroups-limits-title f-cgroups-limits-desc">
   <title id="f-cgroups-limits-title">Resource use without and with cgroup limits</title>
-  <desc id="f-cgroups-limits-desc">Without limits, container A can use all CPU and memory on the host, leaving nothing for B and C. With limits, A can use at most 2 cores and 1 GB, and B and C at most 1 core and 1 GB each, so no single container can exhaust the host.</desc>
+  <desc id="f-cgroups-limits-desc">Without limits, container A can use all idle CPU, sharing it equally when B and C need it, but it may use up the memory, leaving none for B and C. With limits, A can use at most 2 cores and 1 GB, and B and C at most 1 core and 1 GB each, so no single container can exhaust the host.</desc>
   <style>
     #f-cgroups-limits { max-width: 100%; height: auto }
     #f-cgroups-limits text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
@@ -41,8 +41,8 @@
   <text class="r g" x="692" y="189">A full bar is everything the host has</text>
   <text class="s" x="28" y="227">CPU</text>
   <text class="s" x="28" y="267">Memory</text>
-  <rect class="x" x="92" y="54" width="600" height="30" rx="4"/>
-  <text class="c rd" x="392" y="74">Used up by container A, nothing left for B and C</text>
+  <rect class="n" x="92" y="54" width="600" height="30" rx="4"/>
+  <text class="c s" x="392" y="74">A can use all idle CPU, but shares it equally when B and C need it</text>
   <rect class="x" x="92" y="94" width="600" height="30" rx="4"/>
   <text class="c rd" x="392" y="114">Used up by container A, nothing left for B and C</text>
   <rect class="b" x="92" y="206" width="236" height="30" rx="4"/>

@@ -638,7 +638,7 @@ tmpfs：
 
 3. 确认用量合理后，增加内存限制：
    docker update -m 2g --memory-swap 2g <container>
-   （已有的 swap 上限小于新的内存限制时，
+   （已有的内存与 swap 合计上限小于新的内存限制时，
    只修改 -m 会报错）
 ```
 **Q10: 如何在 CI/CD 中集成 Docker？**

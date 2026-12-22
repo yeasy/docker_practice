@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="f-cgroups-limits" role="img" aria-labelledby="f-cgroups-limits-title f-cgroups-limits-desc">
   <title id="f-cgroups-limits-title">没有上限与设置上限时的资源分配</title>
-  <desc id="f-cgroups-limits-desc">没有限制时，容器 A 可以占满宿主机的 CPU 和内存，容器 B 和 C 得不到资源。设置上限后，A 最多使用 2 核和 1GB，B 和 C 各最多使用 1 核和 1GB，任何一个容器都不能耗尽宿主机资源。</desc>
+  <desc id="f-cgroups-limits-desc">没有限制时，容器 A 可以占用全部空闲 CPU，争用时与 B、C 平分；内存则可能被 A 占满，使 B 和 C 得不到内存。设置上限后，A 最多使用 2 核和 1GB，B 和 C 各最多使用 1 核和 1GB，任何一个容器都不能耗尽宿主机资源。</desc>
   <style>
     #f-cgroups-limits { max-width: 100%; height: auto }
     #f-cgroups-limits text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -41,8 +41,8 @@
   <text class="r g" x="692" y="189">条形表示宿主机的全部资源</text>
   <text class="s" x="28" y="227">CPU</text>
   <text class="s" x="28" y="267">内存</text>
-  <rect class="x" x="92" y="54" width="600" height="30" rx="4"/>
-  <text class="c rd" x="392" y="74">容器 A 占满，B、C 得不到资源</text>
+  <rect class="n" x="92" y="54" width="600" height="30" rx="4"/>
+  <text class="c s" x="392" y="74">A 可占用全部空闲 CPU，争用时与 B、C 平分</text>
   <rect class="x" x="92" y="94" width="600" height="30" rx="4"/>
   <text class="c rd" x="392" y="114">容器 A 占满，B、C 得不到资源</text>
   <rect class="b" x="92" y="206" width="236" height="30" rx="4"/>
