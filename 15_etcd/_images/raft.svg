@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="788" viewBox="0 0 720 788" id="raft" role="img" aria-labelledby="raft-title raft-desc">
+  <title id="raft-title">Raft 的主节点选举与日志复制</title>
+  <desc id="raft-desc">三个成员的时序图。选举：node1 超时未收到心跳，成为候选者，向 node2 和 node3 请求投票，得到多数票后成为主节点，并定期发送心跳。复制：客户端的写入由主节点追加到日志，再发给其他成员；node3 不可达时，node1 和 node2 两份已构成多数，主节点提交该条日志并回复客户端，随后通知 node2 提交；node3 恢复后补齐日志。</desc>
+  <style>
+    #raft { max-width: 100%; height: auto }
+    #raft text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #raft .c { text-anchor: middle }
+    #raft .r { text-anchor: end }
+    #raft .s { font-size: 13px }
+    #raft .g { font-size: 12px; fill: #525252 }
+    #raft .t { font-weight: bold }
+    #raft .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #raft .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #raft .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #raft .b { fill: #EDF5FF; stroke: #4589FF }
+    #raft .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #raft .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #raft .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #raft .d { stroke-dasharray: 4 3 }
+    #raft .er { stroke: #FA4D56 }
+    #raft .eb { stroke: #4589FF }
+    #raft .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #raft .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="raft-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="raft-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="raft-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="788" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="60" width="692" height="306" rx="6"/>
+  <rect class="p" x="14" y="378" width="692" height="376" rx="6"/>
+  <path class="l" d="M246 46V754"/>
+  <path class="l" d="M440 46V754"/>
+  <path class="l" d="M634 46V754"/>
+  <path class="l" d="M72 448V754"/>
+  <rect class="m" x="188" y="14" width="116" height="32" rx="5"/>
+  <text class="c t" x="246" y="35">node1</text>
+  <rect class="m" x="382" y="14" width="116" height="32" rx="5"/>
+  <text class="c t" x="440" y="35">node2</text>
+  <rect class="m" x="576" y="14" width="116" height="32" rx="5"/>
+  <text class="c t" x="634" y="35">node3</text>
+  <text class="t s" x="28" y="82">1 选举主节点</text>
+  <text class="t s" x="28" y="400">2 复制日志</text>
+  <rect class="n" x="194" y="79" width="104" height="26" rx="13"/>
+  <text class="c" x="246" y="97">跟随者</text>
+  <rect class="n" x="388" y="79" width="104" height="26" rx="13"/>
+  <text class="c" x="440" y="97">跟随者</text>
+  <rect class="n" x="582" y="79" width="104" height="26" rx="13"/>
+  <text class="c" x="634" y="97">跟随者</text>
+  <rect class="n" x="158" y="118" width="176" height="44" rx="5"/>
+  <text class="c s" x="246" y="136.5">未收到心跳，成为候选者</text>
+  <text class="c g" x="246" y="153.5">任期加 1，投自己一票</text>
+  <path class="e" d="M246 190L439 190" marker-end="url(#raft-a)"/>
+  <rect x="313" y="170.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="183.5">请求投票</text>
+  <path class="e" d="M246 214L633 214" marker-end="url(#raft-a)"/>
+  <rect x="507" y="194.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="207.5">请求投票</text>
+  <path class="e" d="M440 240L247 240" marker-end="url(#raft-a)"/>
+  <rect x="326" y="220.5" width="34" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="233.5">同意</text>
+  <path class="e" d="M634 264L247 264" marker-end="url(#raft-a)"/>
+  <rect x="520" y="244.5" width="34" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="257.5">同意</text>
+  <rect class="k" x="158" y="279" width="176" height="34" rx="5"/>
+  <text class="c s" x="246" y="301">得到多数票，成为主节点</text>
+  <path class="e" d="M246 336L439 336" marker-end="url(#raft-a)"/>
+  <rect x="326" y="316.5" width="34" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="329.5">心跳</text>
+  <path class="e" d="M246 354L633 354" marker-end="url(#raft-a)"/>
+  <rect x="520" y="334.5" width="34" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="347.5">心跳</text>
+  <rect class="m" x="28" y="420" width="88" height="28" rx="5"/>
+  <text class="c t" x="72" y="439">客户端</text>
+  <path class="e" d="M72 470L245 470" marker-end="url(#raft-a)"/>
+  <rect x="142" y="450.5" width="34" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="159" y="463.5">写入</text>
+  <rect class="b" x="211" y="480" width="22" height="21" rx="3"/>
+  <text class="c s" x="222" y="495">1</text>
+  <rect class="b" x="235" y="480" width="22" height="21" rx="3"/>
+  <text class="c s" x="246" y="495">2</text>
+  <rect class="n d" x="259" y="480" width="22" height="21" rx="3"/>
+  <text class="c s" x="270" y="495">3</text>
+  <text class="g" x="290" y="494">追加，未提交</text>
+  <path class="e" d="M246 528L439 528" marker-end="url(#raft-a)"/>
+  <rect x="313" y="508.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="521.5">追加日志</text>
+  <path class="e er d" d="M246 552L590 552" marker-end="url(#raft-ar)"/>
+  <rect x="507" y="532.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="545.5">追加日志</text>
+  <path d="M596 546l12 12m0-12l-12 12" stroke="#FA4D56" stroke-width="1.6" fill="none"/>
+  <rect x="628.5" y="566.5" width="47" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="652" y="580.5">不可达</text>
+  <rect class="b" x="405" y="562" width="22" height="21" rx="3"/>
+  <text class="c s" x="416" y="577">1</text>
+  <rect class="b" x="429" y="562" width="22" height="21" rx="3"/>
+  <text class="c s" x="440" y="577">2</text>
+  <rect class="n d" x="453" y="562" width="22" height="21" rx="3"/>
+  <text class="c s" x="464" y="577">3</text>
+  <rect class="b" x="611" y="590" width="22" height="21" rx="3"/>
+  <text class="c s" x="622" y="605">1</text>
+  <rect class="b" x="635" y="590" width="22" height="21" rx="3"/>
+  <text class="c s" x="646" y="605">2</text>
+  <path class="e" d="M440 602L247 602" marker-end="url(#raft-a)"/>
+  <rect x="319.5" y="582.5" width="47" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="595.5">已写入</text>
+  <rect class="b" x="211" y="612" width="22" height="21" rx="3"/>
+  <text class="c s" x="222" y="627">1</text>
+  <rect class="b" x="235" y="612" width="22" height="21" rx="3"/>
+  <text class="c s" x="246" y="627">2</text>
+  <rect class="b" x="259" y="612" width="22" height="21" rx="3"/>
+  <text class="c s" x="270" y="627">3</text>
+  <text class="g" x="290" y="626">2/3 已写入，提交</text>
+  <path class="e" d="M246 652L73 652" marker-end="url(#raft-a)"/>
+  <rect x="129" y="632.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="159" y="645.5">写入成功</text>
+  <path class="e" d="M246 672L439 672" marker-end="url(#raft-a)"/>
+  <rect x="313" y="652.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="665.5">通知提交</text>
+  <rect class="b" x="405" y="680" width="22" height="21" rx="3"/>
+  <text class="c s" x="416" y="695">1</text>
+  <rect class="b" x="429" y="680" width="22" height="21" rx="3"/>
+  <text class="c s" x="440" y="695">2</text>
+  <rect class="b" x="453" y="680" width="22" height="21" rx="3"/>
+  <text class="c s" x="464" y="695">3</text>
+  <path class="e" d="M246 720L633 720" marker-end="url(#raft-a)"/>
+  <rect x="487.5" y="700.5" width="99" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="713.5">恢复后补齐日志</text>
+  <rect class="b" x="599" y="727" width="22" height="21" rx="3"/>
+  <text class="c s" x="610" y="742">1</text>
+  <rect class="b" x="623" y="727" width="22" height="21" rx="3"/>
+  <text class="c s" x="634" y="742">2</text>
+  <rect class="b" x="647" y="727" width="22" height="21" rx="3"/>
+  <text class="c s" x="658" y="742">3</text>
+  <rect class="n d" x="246" y="762" width="22" height="18" rx="3"/>
+  <text class="g" x="274" y="776">未提交的日志条目</text>
+  <rect class="b" x="440" y="762" width="22" height="18" rx="3"/>
+  <text class="g" x="468" y="776">已提交的日志条目</text>
+</svg>

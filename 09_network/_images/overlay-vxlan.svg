@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" id="f-overlay-vxlan" role="img" aria-labelledby="f-overlay-vxlan-title f-overlay-vxlan-desc">
+  <title id="f-overlay-vxlan-title">overlay 网络用 VXLAN 跨主机传输容器的以太网帧</title>
+  <desc id="f-overlay-vxlan-desc">容器 A 发出的以太网帧经 veth 对、网桥到达 VXLAN 设备，封装为 UDP 数据包，经物理网络送到另一台宿主机，由那里的 VXLAN 设备解封装，再经网桥、veth 对交给容器 B。封装增加 50 字节。</desc>
+  <style>
+    #f-overlay-vxlan { max-width: 100%; height: auto }
+    #f-overlay-vxlan text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-overlay-vxlan .c { text-anchor: middle }
+    #f-overlay-vxlan .r { text-anchor: end }
+    #f-overlay-vxlan .s { font-size: 13px }
+    #f-overlay-vxlan .g { font-size: 12px; fill: #525252 }
+    #f-overlay-vxlan .t { font-weight: bold }
+    #f-overlay-vxlan .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-overlay-vxlan .s.mo { font-size: 12.5px }
+    #f-overlay-vxlan .t.mo { font-size: 13px }
+    #f-overlay-vxlan .rd { font-size: 13px; fill: #A2191F }
+    #f-overlay-vxlan .st { text-decoration: line-through; fill: #525252 }
+    #f-overlay-vxlan .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-overlay-vxlan .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-overlay-vxlan .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-overlay-vxlan .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-overlay-vxlan .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-overlay-vxlan .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-overlay-vxlan .d { stroke-dasharray: 4 3 }
+    #f-overlay-vxlan .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-overlay-vxlan .er { stroke: #FA4D56 }
+    #f-overlay-vxlan .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-overlay-vxlan-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-overlay-vxlan-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-overlay-vxlan-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="500" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="324" height="262" rx="7"/>
+  <text class="t" x="28" y="36">宿主机 1</text>
+  <rect class="n" x="96" y="30" width="160" height="46" rx="5"/>
+  <text class="c t" x="176" y="48.5">容器 A</text>
+  <text class="c g" x="176" y="67.5">10.0.9.2</text>
+  <rect class="n" x="96" y="122" width="160" height="34" rx="5"/>
+  <text class="c t" x="176" y="144">网桥</text>
+  <rect class="b" x="96" y="200" width="160" height="50" rx="5"/>
+  <text class="c t" x="176" y="220.5">VXLAN 设备</text>
+  <text class="c g" x="176" y="239.5">封装为 UDP</text>
+  <path class="e eb" d="M176 76L176 122" marker-end="url(#f-overlay-vxlan-ab)"/>
+  <path class="e eb" d="M176 156L176 200" marker-end="url(#f-overlay-vxlan-ab)"/>
+  <rect x="146.95" y="88.5" width="58.1" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="176" y="102.5">veth 对</text>
+  <rect class="p" x="382" y="12" width="324" height="262" rx="7"/>
+  <text class="t" x="396" y="36">宿主机 2</text>
+  <rect class="n" x="464" y="30" width="160" height="46" rx="5"/>
+  <text class="c t" x="544" y="48.5">容器 B</text>
+  <text class="c g" x="544" y="67.5">10.0.9.3</text>
+  <rect class="n" x="464" y="122" width="160" height="34" rx="5"/>
+  <text class="c t" x="544" y="144">网桥</text>
+  <rect class="b" x="464" y="200" width="160" height="50" rx="5"/>
+  <text class="c t" x="544" y="220.5">VXLAN 设备</text>
+  <text class="c g" x="544" y="239.5">解封装</text>
+  <path class="e eb" d="M544 122L544 76" marker-end="url(#f-overlay-vxlan-ab)"/>
+  <path class="e eb" d="M544 200L544 156" marker-end="url(#f-overlay-vxlan-ab)"/>
+  <rect x="514.95" y="88.5" width="58.1" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="544" y="102.5">veth 对</text>
+  <rect class="m" x="14" y="308" width="692" height="38" rx="5"/>
+  <text class="c t" x="360" y="332" xml:space="preserve">物理网络  172.16.0.0/24</text>
+  <path class="e eb" d="M176 250L176 308" marker-end="url(#f-overlay-vxlan-ab)"/>
+  <path class="e eb" d="M544 308L544 250" marker-end="url(#f-overlay-vxlan-ab)"/>
+  <text class="t" x="14" y="382">在物理网络上传输的数据包</text>
+  <rect class="n" x="14" y="394" width="112" height="50" rx="0"/>
+  <text class="c s" x="70" y="414.5">外层 IP 头</text>
+  <text class="c g" x="70" y="433.5">宿主机之间</text>
+  <rect class="n" x="126" y="394" width="96" height="50" rx="0"/>
+  <text class="c s" x="174" y="414.5">UDP 头</text>
+  <text class="c g" x="174" y="433.5">端口 4789</text>
+  <rect class="n" x="222" y="394" width="96" height="50" rx="0"/>
+  <text class="c s" x="270" y="424">VXLAN 头</text>
+  <rect class="b" x="318" y="394" width="132" height="50" rx="0"/>
+  <text class="c s" x="384" y="424">容器帧的以太网头</text>
+  <rect class="b" x="450" y="394" width="256" height="50" rx="0"/>
+  <text class="c s" x="578" y="414.5">容器的 IP 数据包</text>
+  <text class="c g" x="578" y="433.5">10.0.9.2 → 10.0.9.3，最长 1450 字节</text>
+  <path class="e" d="M14 452V460H448V452"/>
+  <text class="c g" x="231" y="480">封装占用 50 字节，物理网络的 MTU 为 1500 时，容器接口的 MTU 为 1450</text>
+  <rect class="b" x="520" y="460" width="14" height="14" rx="2"/>
+  <text class="g" x="542" y="472">容器 A 发出的以太网帧</text>
+</svg>

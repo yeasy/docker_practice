@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" id="f-bridge-traffic" role="img" aria-labelledby="f-bridge-traffic-title f-bridge-traffic-desc">
+  <title id="f-bridge-traffic-title">默认 bridge 网络中的三种流量</title>
+  <desc id="f-bridge-traffic-desc">容器间通信只经过 docker0，地址不变。容器访问外网时，宿主机把源地址改为自己的地址后从 eth0 发出。外部访问容器时，需发布端口，宿主机把目标地址改为容器地址后经 docker0 送达。</desc>
+  <style>
+    #f-bridge-traffic { max-width: 100%; height: auto }
+    #f-bridge-traffic text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-bridge-traffic .c { text-anchor: middle }
+    #f-bridge-traffic .r { text-anchor: end }
+    #f-bridge-traffic .s { font-size: 13px }
+    #f-bridge-traffic .g { font-size: 12px; fill: #525252 }
+    #f-bridge-traffic .t { font-weight: bold }
+    #f-bridge-traffic .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-bridge-traffic .s.mo { font-size: 12.5px }
+    #f-bridge-traffic .t.mo { font-size: 13px }
+    #f-bridge-traffic .rd { font-size: 13px; fill: #A2191F }
+    #f-bridge-traffic .st { text-decoration: line-through; fill: #525252 }
+    #f-bridge-traffic .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-bridge-traffic .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-bridge-traffic .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-bridge-traffic .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-bridge-traffic .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-bridge-traffic .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-bridge-traffic .d { stroke-dasharray: 4 3 }
+    #f-bridge-traffic .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-bridge-traffic .er { stroke: #FA4D56 }
+    #f-bridge-traffic .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-bridge-traffic-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-bridge-traffic-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-bridge-traffic-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="400" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="118" rx="7"/>
+  <text class="t" x="28" y="36">容器间通信</text>
+  <rect class="n" x="28" y="50" width="130" height="46" rx="5"/>
+  <text class="c t" x="93" y="68.5">容器 A</text>
+  <text class="c g" x="93" y="87.5">172.17.0.2</text>
+  <rect class="n" x="206" y="50" width="130" height="46" rx="5"/>
+  <text class="c t" x="271" y="68.5">docker0</text>
+  <text class="c g" x="271" y="87.5">172.17.0.1</text>
+  <path class="e" d="M158 73L206 73" marker-end="url(#f-bridge-traffic-a)"/>
+  <rect class="n" x="384" y="50" width="130" height="46" rx="5"/>
+  <text class="c t" x="449" y="68.5">容器 B</text>
+  <text class="c g" x="449" y="87.5">172.17.0.3</text>
+  <path class="e" d="M336 73L384 73" marker-end="url(#f-bridge-traffic-a)"/>
+  <text class="g" x="28" y="117">由网桥转发，源地址和目标地址都不变</text>
+  <rect class="p" x="14" y="142" width="692" height="118" rx="7"/>
+  <text class="t" x="28" y="166">容器访问外网</text>
+  <rect class="n" x="28" y="180" width="130" height="46" rx="5"/>
+  <text class="c t" x="93" y="198.5">容器 A</text>
+  <text class="c g" x="93" y="217.5">172.17.0.2</text>
+  <rect class="n" x="206" y="180" width="130" height="46" rx="5"/>
+  <text class="c t" x="271" y="198.5">docker0</text>
+  <text class="c g" x="271" y="217.5">172.17.0.1</text>
+  <path class="e" d="M158 203L206 203" marker-end="url(#f-bridge-traffic-a)"/>
+  <rect class="n" x="384" y="180" width="130" height="46" rx="5"/>
+  <text class="c t" x="449" y="198.5">eth0</text>
+  <text class="c g" x="449" y="217.5">192.168.1.100</text>
+  <path class="e" d="M336 203L384 203" marker-end="url(#f-bridge-traffic-a)"/>
+  <rect class="n" x="562" y="180" width="130" height="46" rx="5"/>
+  <text class="c t" x="627" y="208">互联网</text>
+  <path class="e" d="M514 203L562 203" marker-end="url(#f-bridge-traffic-a)"/>
+  <text class="g" x="28" y="247">宿主机做 NAT，把源地址 172.17.0.2 改为 192.168.1.100</text>
+  <rect class="p" x="14" y="272" width="692" height="118" rx="7"/>
+  <text class="t" x="28" y="296">外部访问容器，需发布端口</text>
+  <rect class="n" x="28" y="310" width="130" height="46" rx="5"/>
+  <text class="c t" x="93" y="338">外部主机</text>
+  <rect class="n" x="206" y="310" width="130" height="46" rx="5"/>
+  <text class="c t" x="271" y="328.5">eth0</text>
+  <text class="c g" x="271" y="347.5">192.168.1.100</text>
+  <path class="e" d="M158 333L206 333" marker-end="url(#f-bridge-traffic-a)"/>
+  <rect class="n" x="384" y="310" width="130" height="46" rx="5"/>
+  <text class="c t" x="449" y="328.5">docker0</text>
+  <text class="c g" x="449" y="347.5">172.17.0.1</text>
+  <path class="e" d="M336 333L384 333" marker-end="url(#f-bridge-traffic-a)"/>
+  <rect class="n" x="562" y="310" width="130" height="46" rx="5"/>
+  <text class="c t" x="627" y="328.5">容器 A</text>
+  <text class="c g" x="627" y="347.5">172.17.0.2</text>
+  <path class="e" d="M514 333L562 333" marker-end="url(#f-bridge-traffic-a)"/>
+  <text class="g" x="28" y="377">宿主机做 NAT，把目标由 192.168.1.100 的发布端口改为容器的 IP 和端口</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="348" viewBox="0 0 720 348" id="build-context" role="img" aria-labelledby="build-context-title build-context-desc">
+  <title id="build-context-title">构建器能读取的文件范围</title>
+  <desc id="build-context-desc">构建上下文是 docker build 命令最后的参数指定的目录。构建器 BuildKit 按需读取其中的 package.json 和 src 等文件，再由 COPY 指令复制进镜像。被 .dockerignore 排除的文件不传给构建器。上下文之外的文件，例如上一级目录中的 package.json，构建器无法读取。Dockerfile 可以用 -f 指定，允许位于上下文之外。</desc>
+  <style>
+    #build-context { max-width: 100%; height: auto }
+    #build-context text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #build-context .c { text-anchor: middle }
+    #build-context .r { text-anchor: end }
+    #build-context .s { font-size: 13px }
+    #build-context .g { font-size: 12px; fill: #525252 }
+    #build-context .t { font-weight: bold }
+    #build-context .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #build-context .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #build-context .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #build-context .b { fill: #EDF5FF; stroke: #4589FF }
+    #build-context .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #build-context .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #build-context .u { fill: #F6F2FF; stroke: #A56EFF }
+    #build-context .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #build-context .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #build-context .rd { fill: #A2191F }
+    #build-context .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #build-context .d { stroke-dasharray: 4 3 }
+    #build-context .er { stroke: #FA4D56 }
+    #build-context .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="build-context-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="build-context-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="build-context-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="348" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="330" height="332" rx="6"/>
+  <text class="t" x="22" y="31">宿主机</text>
+  <rect class="n" x="22" y="46" width="302" height="44" rx="5"/>
+  <text class="c t" x="173" y="63.5">Dockerfile</text>
+  <text class="c g" x="173" y="82.5">可用 -f 指定，允许位于上下文之外</text>
+  <rect class="b" x="22" y="102" width="302" height="166" rx="5"/>
+  <text class="t" x="36" y="124">构建上下文</text>
+  <text class="r g" x="310" y="124">命令最后的 .</text>
+  <rect class="n" x="36" y="134" width="274" height="32" rx="4"/>
+  <text class="c mo" x="173" y="155">package.json</text>
+  <rect class="n" x="36" y="174" width="274" height="32" rx="4"/>
+  <text class="c mo" x="173" y="195">src/</text>
+  <rect class="n d" x="36" y="214" width="274" height="42" rx="4"/>
+  <text class="c s" x="173" y="231.5">.dockerignore 排除的文件</text>
+  <text class="c g" x="173" y="248.5">不传给构建器</text>
+  <rect class="m" x="22" y="280" width="302" height="48" rx="5"/>
+  <text class="c t" x="173" y="299.5">上下文之外的文件</text>
+  <text class="c mo" x="173" y="318.5">如 ../package.json</text>
+  <rect class="k" x="438" y="128" width="124" height="84" rx="5"/>
+  <text class="c t" x="500" y="165.5">构建器</text>
+  <text class="c s" x="500" y="184.5">BuildKit</text>
+  <path class="e" d="M324 68L494 68Q500 68 500 74L500 126" marker-end="url(#build-context-a)"/>
+  <path class="e" d="M312 150L436 150" marker-end="url(#build-context-a)"/>
+  <path class="e" d="M312 190L436 190" marker-end="url(#build-context-a)"/>
+  <text class="c s" x="382" y="175">按需读取</text>
+  <path class="e er d" d="M324 304L494 304Q500 304 500 298L500 232"/>
+  <path class="e er" d="M493 225L507 239"/>
+  <path class="e er" d="M507 225L493 239"/>
+  <rect x="382" y="294.5" width="60" height="19" fill="#FFFFFF"/>
+  <text class="c s rd" x="412" y="308.5">无法读取</text>
+  <path class="e" d="M562 170L592 170" marker-end="url(#build-context-a)"/>
+  <rect class="n" x="594" y="112" width="118" height="116" rx="5"/>
+  <text class="c t" x="653" y="136">镜像</text>
+  <text class="c ms" x="653" y="164">COPY</text>
+  <text class="c ms" x="653" y="184">package.json</text>
+  <text class="c ms" x="653" y="204">/app/</text>
+</svg>

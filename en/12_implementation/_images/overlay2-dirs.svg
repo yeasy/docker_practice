@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" id="f-overlay2-dirs" role="img" aria-labelledby="f-overlay2-dirs-title f-overlay2-dirs-desc">
+  <title id="f-overlay2-dirs-title">Directories used by four file operations in OverlayFS</title>
+  <desc id="f-overlay2-dirs-desc">Read: the search goes from top to bottom and finds a.txt in lowerdir. Change: b.txt is copied from lowerdir to upperdir and changed there. Create: c.txt is written to upperdir. Delete: a whiteout in upperdir hides d.txt in merged, and the original in lowerdir is unchanged.</desc>
+  <style>
+    #f-overlay2-dirs { max-width: 100%; height: auto }
+    #f-overlay2-dirs text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-overlay2-dirs .c { text-anchor: middle }
+    #f-overlay2-dirs .r { text-anchor: end }
+    #f-overlay2-dirs .s { font-size: 13px }
+    #f-overlay2-dirs .g { font-size: 12px; fill: #525252 }
+    #f-overlay2-dirs .t { font-weight: bold }
+    #f-overlay2-dirs .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-overlay2-dirs .s.mo { font-size: 12.5px }
+    #f-overlay2-dirs .t.mo { font-size: 13px }
+    #f-overlay2-dirs .rd { font-size: 13px; fill: #A2191F }
+    #f-overlay2-dirs .st { text-decoration: line-through; fill: #525252 }
+    #f-overlay2-dirs .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-overlay2-dirs .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-overlay2-dirs .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-overlay2-dirs .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-overlay2-dirs .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-overlay2-dirs .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-overlay2-dirs .d { stroke-dasharray: 4 3 }
+    #f-overlay2-dirs .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-overlay2-dirs .er { stroke: #FA4D56 }
+    #f-overlay2-dirs .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-overlay2-dirs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-overlay2-dirs-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-overlay2-dirs-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="356" fill="#FFFFFF"/>
+  <text class="c t" x="230" y="28">Read</text>
+  <text class="c t" x="364" y="28">Change</text>
+  <text class="c t" x="498" y="28">Create</text>
+  <text class="c t" x="632" y="28">Delete</text>
+  <rect class="p" x="14" y="42" width="692" height="82" rx="7"/>
+  <text class="t" x="26" y="70">merged</text>
+  <text class="g" x="26" y="88">Merged view, as</text>
+  <text class="g" x="26" y="106">the container sees it</text>
+  <rect class="p" x="14" y="152" width="692" height="82" rx="7"/>
+  <text class="t" x="26" y="180">upperdir</text>
+  <text class="g" x="26" y="198">Container layer</text>
+  <text class="g" x="26" y="216">Read-write</text>
+  <rect class="p" x="14" y="262" width="692" height="82" rx="7"/>
+  <text class="t" x="26" y="290">lowerdir</text>
+  <text class="g" x="26" y="308">One or more image</text>
+  <text class="g" x="26" y="326">layers, read-only</text>
+  <rect class="n" x="170" y="60" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="230" y="88">a.txt</text>
+  <rect class="n" x="170" y="280" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="230" y="308">a.txt</text>
+  <path class="e" d="M230 280L230 106" marker-end="url(#f-overlay2-dirs-a)"/>
+  <rect x="172.35" y="183.5" width="115.3" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="230" y="197.5">Not in upperdir</text>
+  <rect class="n" x="304" y="60" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="364" y="78.5">b.txt</text>
+  <text class="c g" x="364" y="97.5">Changed version</text>
+  <rect class="b" x="304" y="170" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="364" y="188.5">b.txt</text>
+  <text class="c g" x="364" y="207.5">Copied, changed</text>
+  <rect class="n" x="304" y="280" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="364" y="298.5">b.txt</text>
+  <text class="c g" x="364" y="317.5">Unchanged</text>
+  <path class="e eb" d="M364 280L364 216" marker-end="url(#f-overlay2-dirs-ab)"/>
+  <path class="e eb" d="M364 170L364 106" marker-end="url(#f-overlay2-dirs-ab)"/>
+  <rect class="n" x="438" y="60" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="498" y="88">c.txt</text>
+  <rect class="b" x="438" y="170" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="498" y="188.5">c.txt</text>
+  <text class="c g" x="498" y="207.5">New</text>
+  <path class="e eb" d="M498 170L498 106" marker-end="url(#f-overlay2-dirs-ab)"/>
+  <rect class="n d" x="572" y="60" width="120" height="46" rx="4"/>
+  <text class="c g" x="632" y="88">d.txt not shown</text>
+  <rect class="b" x="572" y="170" width="120" height="46" rx="4"/>
+  <text class="c s" x="632" y="188.5">whiteout file</text>
+  <text class="c g" x="632" y="207.5">Hides d.txt</text>
+  <rect class="n" x="572" y="280" width="120" height="46" rx="4"/>
+  <text class="c s mo" x="632" y="298.5">d.txt</text>
+  <text class="c g" x="632" y="317.5">Unchanged</text>
+  <path class="e eb" d="M632 170L632 106" marker-end="url(#f-overlay2-dirs-ab)"/>
+</svg>

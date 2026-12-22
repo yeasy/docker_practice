@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="296" viewBox="0 0 720 296" id="f-run-cd-workdir" role="img" aria-labelledby="f-run-cd-workdir-title f-run-cd-workdir-desc">
+  <title id="f-run-cd-workdir-title">cd affects only the shell of the current RUN</title>
+  <desc id="f-run-cd-workdir-desc">The first RUN starts a shell that changes to /app and then ends, and the committed layer has no file changes. The second RUN starts a new shell whose working directory is still /, so the file is written to /world.txt.</desc>
+  <style>
+    #f-run-cd-workdir { max-width: 100%; height: auto }
+    #f-run-cd-workdir text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-run-cd-workdir .c { text-anchor: middle }
+    #f-run-cd-workdir .r { text-anchor: end }
+    #f-run-cd-workdir .s { font-size: 13px }
+    #f-run-cd-workdir .g { font-size: 12px; fill: #525252 }
+    #f-run-cd-workdir .t { font-weight: bold }
+    #f-run-cd-workdir .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-run-cd-workdir .s.mo { font-size: 12.5px }
+    #f-run-cd-workdir .t.mo { font-size: 13px }
+    #f-run-cd-workdir .rd { font-size: 13px; fill: #A2191F }
+    #f-run-cd-workdir .st { text-decoration: line-through; fill: #525252 }
+    #f-run-cd-workdir .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-run-cd-workdir .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-run-cd-workdir .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-run-cd-workdir .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-run-cd-workdir .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-run-cd-workdir .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-run-cd-workdir .d { stroke-dasharray: 4 3 }
+    #f-run-cd-workdir .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-run-cd-workdir .er { stroke: #FA4D56 }
+    #f-run-cd-workdir .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-run-cd-workdir-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-run-cd-workdir-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-run-cd-workdir-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="296" fill="#FFFFFF"/>
+  <text class="c t" x="276" y="28">Shell process</text>
+  <text class="c t" x="606" y="28">Committed layer</text>
+  <rect class="p" x="14" y="42" width="692" height="114" rx="7"/>
+  <rect class="p" x="14" y="170" width="692" height="114" rx="7"/>
+  <text class="t mo" x="28" y="66">RUN cd /app</text>
+  <text class="t mo" x="28" y="194">RUN echo "hello" &gt; world.txt</text>
+  <rect class="n" x="28" y="82" width="140" height="48" rx="5"/>
+  <text class="c s" x="98" y="101.5">Start a shell</text>
+  <text class="c g" x="98" y="120.5">Directory /</text>
+  <rect class="n" x="198" y="82" width="140" height="48" rx="5"/>
+  <text class="c s" x="268" y="101.5">cd /app</text>
+  <text class="c g" x="268" y="120.5">Directory /app</text>
+  <path class="e" d="M168 106L198 106" marker-end="url(#f-run-cd-workdir-a)"/>
+  <rect class="n d" x="368" y="82" width="108" height="48" rx="5"/>
+  <text class="c s" x="422" y="101.5">Shell ends</text>
+  <text class="c g" x="422" y="120.5">Directory lost</text>
+  <path class="e" d="M338 106L368 106" marker-end="url(#f-run-cd-workdir-a)"/>
+  <rect class="n" x="520" y="82" width="172" height="48" rx="5"/>
+  <text class="c s" x="606" y="111">No file changes</text>
+  <path class="e" d="M476 106L520 106" marker-end="url(#f-run-cd-workdir-a)"/>
+  <rect class="b" x="28" y="210" width="140" height="48" rx="5"/>
+  <text class="c s" x="98" y="229.5">Start a new shell</text>
+  <text class="c g" x="98" y="248.5">Directory still /</text>
+  <rect class="n" x="198" y="210" width="140" height="48" rx="5"/>
+  <text class="c s" x="268" y="229.5">Write world.txt</text>
+  <text class="c g" x="268" y="248.5">into directory /</text>
+  <path class="e" d="M168 234L198 234" marker-end="url(#f-run-cd-workdir-a)"/>
+  <rect class="n d" x="368" y="210" width="108" height="48" rx="5"/>
+  <text class="c s" x="422" y="239">Shell ends</text>
+  <path class="e" d="M338 234L368 234" marker-end="url(#f-run-cd-workdir-a)"/>
+  <rect class="x" x="520" y="210" width="172" height="48" rx="5"/>
+  <text class="c t mo" x="606" y="229.5">/world.txt</text>
+  <text class="c rd" x="606" y="248.5">Not in /app</text>
+  <path class="e" d="M476 234L520 234" marker-end="url(#f-run-cd-workdir-a)"/>
+</svg>

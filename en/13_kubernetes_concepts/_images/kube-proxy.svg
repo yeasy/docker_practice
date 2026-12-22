@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="404" viewBox="0 0 720 404" id="kube-proxy" role="img" aria-labelledby="kube-proxy-title kube-proxy-desc">
+  <title id="kube-proxy-title">kube-proxy and Service traffic</title>
+  <desc id="kube-proxy-desc">Configuration path: kube-proxy watches Services and EndpointSlices in kube-apiserver and writes rules into the kernel. Data path: a client Pod connects to ClusterIP 10.96.20.30:80, kernel rules pick a backend and rewrite the destination to its address, and packets go straight to a backend Pod on this node or another node without passing through the kube-proxy process.</desc>
+  <style>
+    #kube-proxy { max-width: 100%; height: auto }
+    #kube-proxy text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #kube-proxy .c { text-anchor: middle }
+    #kube-proxy .r { text-anchor: end }
+    #kube-proxy .s { font-size: 13px }
+    #kube-proxy .g { font-size: 12px; fill: #525252 }
+    #kube-proxy .t { font-weight: bold }
+    #kube-proxy .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #kube-proxy .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #kube-proxy .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #kube-proxy .b { fill: #EDF5FF; stroke: #4589FF }
+    #kube-proxy .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #kube-proxy .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #kube-proxy .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #kube-proxy .d { stroke-dasharray: 4 3 }
+    #kube-proxy .er { stroke: #FA4D56 }
+    #kube-proxy .eb { stroke: #4589FF }
+    #kube-proxy .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #kube-proxy .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="kube-proxy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="kube-proxy-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="kube-proxy-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="404" fill="#FFFFFF"/>
+  <rect class="n" x="137" y="14" width="210" height="46" rx="5"/>
+  <text class="c t" x="242" y="33.5">kube-apiserver</text>
+  <text class="c g" x="242" y="50.5">Services, EndpointSlices</text>
+  <rect class="p" x="14" y="86" width="442" height="304" rx="6"/>
+  <text class="t s" x="28" y="107">Node worker-1</text>
+  <path class="e d" d="M242 60L242 126" marker-end="url(#kube-proxy-a)"/>
+  <text class="g" x="251" y="79">watched by</text>
+  <rect class="n" x="28" y="126" width="130" height="48" rx="5"/>
+  <text class="c t" x="93" y="146.5">Client Pod</text>
+  <text class="c g" x="93" y="163.5">10.244.1.9</text>
+  <rect class="n" x="177" y="126" width="130" height="48" rx="5"/>
+  <text class="c t" x="242" y="146.5">kube-proxy</text>
+  <text class="c g" x="242" y="163.5">user-space process</text>
+  <rect class="n" x="326" y="126" width="116" height="48" rx="5"/>
+  <text class="c t" x="384" y="146.5">Backend Pod</text>
+  <text class="c g" x="384" y="163.5">10.244.1.5:80</text>
+  <rect class="n" x="28" y="226" width="414" height="150" rx="5"/>
+  <text class="t s" x="42" y="247">iptables or nftables rules in the kernel</text>
+  <path class="e eb" d="M93 174L93 226" marker-end="url(#kube-proxy-ab)"/>
+  <text class="g" x="102" y="204">① connects</text>
+  <path class="e d" d="M242 174L242 226" marker-end="url(#kube-proxy-a)"/>
+  <text class="g" x="251" y="204">writes rules</text>
+  <rect class="m" x="42" y="272" width="138" height="68" rx="5"/>
+  <text class="c t" x="111" y="296">10.96.20.30:80</text>
+  <text class="c g" x="111" y="313">ClusterIP of</text>
+  <text class="c g" x="111" y="328">nginx-service</text>
+  <rect class="m" x="316" y="259" width="112" height="26" rx="5"/>
+  <text class="c mo" x="372" y="276">10.244.1.5:80</text>
+  <path class="e eb" d="M180 306L290 306Q296 306 296 300L296 278Q296 272 302 272L316 272" marker-end="url(#kube-proxy-ab)"/>
+  <rect class="m" x="316" y="293" width="112" height="26" rx="5"/>
+  <text class="c mo" x="372" y="310">10.244.2.7:80</text>
+  <path class="e eb" d="M180 306L316 306" marker-end="url(#kube-proxy-ab)"/>
+  <rect class="m" x="316" y="327" width="112" height="26" rx="5"/>
+  <text class="c mo" x="372" y="344">10.244.2.8:80</text>
+  <path class="e eb" d="M180 306L290 306Q296 306 296 312L296 334Q296 340 302 340L316 340" marker-end="url(#kube-proxy-ab)"/>
+  <text class="c g" x="238" y="282">② picks a backend,</text>
+  <text class="c g" x="238" y="298">rewrites address</text>
+  <path class="e eb" d="M384 259L384 174" marker-end="url(#kube-proxy-ab)"/>
+  <text class="g" x="393" y="204">③ delivers</text>
+  <rect class="p" x="506" y="226" width="200" height="164" rx="6"/>
+  <text class="t s" x="520" y="247">Node worker-2</text>
+  <rect class="n" x="534" y="263" width="158" height="44" rx="5"/>
+  <text class="c t" x="613" y="281.5">Backend Pod</text>
+  <text class="c g" x="613" y="298.5">10.244.2.7:80</text>
+  <rect class="n" x="534" y="323" width="158" height="44" rx="5"/>
+  <text class="c t" x="613" y="341.5">Backend Pod</text>
+  <text class="c g" x="613" y="358.5">10.244.2.8:80</text>
+  <path class="e eb" d="M428 306L474 306Q480 306 480 300L480 291Q480 285 486 285L534 285" marker-end="url(#kube-proxy-ab)"/>
+  <path class="e eb" d="M428 340L534 340" marker-end="url(#kube-proxy-ab)"/>
+  <text class="g" x="506" y="217">③ delivers over the Pod network</text>
+  <path class="e eb" d="M520 112L560 112" marker-end="url(#kube-proxy-ab)"/>
+  <text class="g" x="570" y="116">Packets</text>
+  <path class="e d" d="M520 136L560 136" marker-end="url(#kube-proxy-a)"/>
+  <text class="g" x="570" y="140">Rule updates</text>
+</svg>

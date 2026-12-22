@@ -6,23 +6,11 @@
 
 容器共享宿主机内核，隔离性弱于拥有独立内核的虚拟机，因此需要组合多种机制来限制容器的权限。
 
-```mermaid
-flowchart LR
-    subgraph VM ["虚拟机安全模型：<br/>独立内核（资源开销较大）"]
-        direction TB
-        Guest["Guest OS"]
-        Hyper["Hypervisor<br/>&lt;-- 隔离边界"]
-        Host["Host OS"]
-        Guest --> Hyper --> Host
-    end
+图 18-1 用蓝色标出两者的隔离边界。
 
-    subgraph Container ["容器安全模型：<br/>进程隔离（轻量但需加固）"]
-        direction TB
-        Proc["容器进程<br/>(共享内核)"]
-        Mech["内核机制 &lt;-- 隔离边界<br/>Namespace / Cgroups<br/>Capabilities / Seccomp"]
-        Proc --> Mech
-    end
-```
+![虚拟机以虚拟机管理程序为隔离边界，容器以宿主机内核的多种机制为隔离边界](./_images/container-isolation.svg)
+
+图 18-1：虚拟机与容器的隔离边界
 
 ## 本章内容
 

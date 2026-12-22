@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" id="container-lifecycle" role="img" aria-labelledby="container-lifecycle-title container-lifecycle-desc">
+  <title id="container-lifecycle-title">Container lifecycle state transitions</title>
+  <desc id="container-lifecycle-desc">docker create creates a container and docker start runs it; docker run does both. A running container can be paused with docker pause and resumed with docker unpause. It stops after docker stop, docker kill, or when its main process exits, and docker start runs it again. docker rm removes created and stopped containers. Running and paused containers require docker rm -f.</desc>
+  <style>
+    #container-lifecycle { max-width: 100%; height: auto }
+    #container-lifecycle text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #container-lifecycle .c { text-anchor: middle }
+    #container-lifecycle .r { text-anchor: end }
+    #container-lifecycle .s { font-size: 13px }
+    #container-lifecycle .g { font-size: 12px; fill: #525252 }
+    #container-lifecycle .t { font-weight: bold }
+    #container-lifecycle .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #container-lifecycle .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #container-lifecycle .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #container-lifecycle .b { fill: #EDF5FF; stroke: #4589FF }
+    #container-lifecycle .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #container-lifecycle .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #container-lifecycle .u { fill: #F6F2FF; stroke: #A56EFF }
+    #container-lifecycle .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #container-lifecycle .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #container-lifecycle .rd { fill: #A2191F }
+    #container-lifecycle .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #container-lifecycle .d { stroke-dasharray: 4 3 }
+    #container-lifecycle .er { stroke: #FA4D56 }
+    #container-lifecycle .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="container-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="container-lifecycle-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="container-lifecycle-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="352" fill="#FFFFFF"/>
+  <circle cx="64" cy="46" r="7" fill="#161616"/>
+  <path class="e" d="M64 53L64 164" marker-end="url(#container-lifecycle-a)"/>
+  <text class="mo" x="72" y="112">docker create</text>
+  <path class="e" d="M71 46L244 46Q250 46 250 52L250 164" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="115" y="36.5" width="90" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="160" y="50.5">docker run</text>
+  <path class="e" d="M278 164L278 52Q278 46 284 46L666 46Q672 46 672 52L672 164" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="334" y="36.5" width="282" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="475" y="50.5">docker stop, docker kill, or main process exit</text>
+  <path class="e" d="M636 164L636 106Q636 100 630 100L328 100Q322 100 322 106L322 164" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="427" y="90.5" width="104" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="479" y="104.5">docker start</text>
+  <rect class="n" x="8" y="164" width="112" height="52" rx="8"/>
+  <text class="c t" x="64" y="195">Created</text>
+  <rect class="k" x="232" y="164" width="116" height="52" rx="8"/>
+  <text class="c t" x="290" y="195">Running</text>
+  <rect class="n" x="474" y="164" width="100" height="52" rx="8"/>
+  <text class="c t" x="524" y="195">Paused</text>
+  <rect class="n" x="596" y="164" width="116" height="52" rx="8"/>
+  <text class="c t" x="654" y="185.5">Stopped</text>
+  <text class="c g" x="654" y="204.5">shown as Exited</text>
+  <path class="e" d="M120 190L231 190" marker-end="url(#container-lifecycle-a)"/>
+  <text class="c mo" x="176" y="182">docker start</text>
+  <path class="e" d="M348 179L473 179" marker-end="url(#container-lifecycle-a)"/>
+  <text class="c mo" x="411" y="172">docker pause</text>
+  <path class="e" d="M474 201L350 201" marker-end="url(#container-lifecycle-a)"/>
+  <text class="c mo" x="411" y="217">docker unpause</text>
+  <path class="e" d="M64 216L64 302" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="24" y="248.5" width="80" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="64" y="262.5">docker rm</text>
+  <path class="e" d="M290 216L290 302" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="238" y="248.5" width="104" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="290" y="262.5">docker rm -f</text>
+  <path class="e" d="M524 216L524 302" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="472" y="248.5" width="104" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="524" y="262.5">docker rm -f</text>
+  <path class="e" d="M654 216L654 302" marker-end="url(#container-lifecycle-a)"/>
+  <rect x="614" y="248.5" width="80" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="654" y="262.5">docker rm</text>
+  <rect class="m" x="8" y="304" width="704" height="38" rx="8"/>
+  <text class="c t" x="360" y="328">Deleted</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" id="layer-sharing" role="img" aria-labelledby="layer-sharing-title layer-sharing-desc">
+  <title id="layer-sharing-title">不分层与分层的存储占用</title>
+  <desc id="layer-sharing-desc">不分层时，三个应用各自保存一份 80MB 的 Ubuntu，加上 50MB、30MB、40MB 的应用，共 360MB。分层时，三个应用层共用一份 80MB 的 Ubuntu，共 200MB。</desc>
+  <style>
+    #layer-sharing { max-width: 100%; height: auto }
+    #layer-sharing text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #layer-sharing .c { text-anchor: middle }
+    #layer-sharing .r { text-anchor: end }
+    #layer-sharing .s { font-size: 13px }
+    #layer-sharing .g { font-size: 12px; fill: #525252 }
+    #layer-sharing .t { font-weight: bold }
+    #layer-sharing .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #layer-sharing .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #layer-sharing .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #layer-sharing .b { fill: #EDF5FF; stroke: #4589FF }
+    #layer-sharing .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #layer-sharing .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #layer-sharing .u { fill: #F6F2FF; stroke: #A56EFF }
+    #layer-sharing .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #layer-sharing .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #layer-sharing .rd { fill: #A2191F }
+    #layer-sharing .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #layer-sharing .d { stroke-dasharray: 4 3 }
+    #layer-sharing .er { stroke: #FA4D56 }
+    #layer-sharing .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="layer-sharing-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="layer-sharing-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="layer-sharing-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="330" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="344" height="280" rx="6"/>
+  <text class="t" x="22" y="31">不分层</text>
+  <text class="r" x="338" y="31">共 360MB</text>
+  <rect class="b" x="22" y="154" width="100" height="108" rx="3"/>
+  <text class="c" x="72" y="203.5">Ubuntu</text>
+  <text class="c" x="72" y="222.5">80MB</text>
+  <rect class="n" x="22" y="86.5" width="100" height="67.5" rx="3"/>
+  <text class="c" x="72" y="116.75">应用 A</text>
+  <text class="c" x="72" y="133.75">50MB</text>
+  <rect class="b" x="130" y="154" width="100" height="108" rx="3"/>
+  <text class="c" x="180" y="203.5">Ubuntu</text>
+  <text class="c" x="180" y="222.5">80MB</text>
+  <rect class="n" x="130" y="113.5" width="100" height="40.5" rx="3"/>
+  <text class="c" x="180" y="130.25">应用 B</text>
+  <text class="c" x="180" y="147.25">30MB</text>
+  <rect class="b" x="238" y="154" width="100" height="108" rx="3"/>
+  <text class="c" x="288" y="203.5">Ubuntu</text>
+  <text class="c" x="288" y="222.5">80MB</text>
+  <rect class="n" x="238" y="100" width="100" height="54" rx="3"/>
+  <text class="c" x="288" y="123.5">应用 C</text>
+  <text class="c" x="288" y="140.5">40MB</text>
+  <text class="c g" x="180" y="280">三份相同的基础系统</text>
+  <rect class="p" x="368" y="8" width="344" height="280" rx="6"/>
+  <text class="t" x="382" y="31">分层</text>
+  <text class="r" x="698" y="31">共 200MB</text>
+  <rect class="n" x="382" y="82.5" width="100" height="67.5" rx="3"/>
+  <text class="c" x="432" y="112.75">应用 A</text>
+  <text class="c" x="432" y="129.75">50MB</text>
+  <rect class="n" x="490" y="109.5" width="100" height="40.5" rx="3"/>
+  <text class="c" x="540" y="126.25">应用 B</text>
+  <text class="c" x="540" y="143.25">30MB</text>
+  <rect class="n" x="598" y="96" width="100" height="54" rx="3"/>
+  <text class="c" x="648" y="119.5">应用 C</text>
+  <text class="c" x="648" y="136.5">40MB</text>
+  <rect class="b" x="382" y="154" width="316" height="108" rx="3"/>
+  <text class="c" x="540" y="203.5">Ubuntu</text>
+  <text class="c" x="540" y="222.5">80MB，只保存一份</text>
+  <text class="c g" x="540" y="280">一份基础系统，三个镜像共用</text>
+  <text class="c g" x="360" y="316">方块的高度按大小绘制</text>
+</svg>

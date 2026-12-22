@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" id="f-onbuild-trigger" role="img" aria-labelledby="f-onbuild-trigger-title f-onbuild-trigger-desc">
+  <title id="f-onbuild-trigger-title">ONBUILD instructions fire once, in the direct child image</title>
+  <desc id="f-onbuild-trigger-desc">Building image A only records the ONBUILD instructions as triggers. Building image B, which is FROM A, runs those triggers before B’s own instructions. Building image C, which is FROM B, does not run them again.</desc>
+  <style>
+    #f-onbuild-trigger { max-width: 100%; height: auto }
+    #f-onbuild-trigger text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-onbuild-trigger .c { text-anchor: middle }
+    #f-onbuild-trigger .r { text-anchor: end }
+    #f-onbuild-trigger .s { font-size: 13px }
+    #f-onbuild-trigger .g { font-size: 12px; fill: #525252 }
+    #f-onbuild-trigger .t { font-weight: bold }
+    #f-onbuild-trigger .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-onbuild-trigger .s.mo { font-size: 12.5px }
+    #f-onbuild-trigger .t.mo { font-size: 13px }
+    #f-onbuild-trigger .rd { font-size: 13px; fill: #A2191F }
+    #f-onbuild-trigger .st { text-decoration: line-through; fill: #525252 }
+    #f-onbuild-trigger .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-onbuild-trigger .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-onbuild-trigger .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-onbuild-trigger .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-onbuild-trigger .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-onbuild-trigger .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-onbuild-trigger .d { stroke-dasharray: 4 3 }
+    #f-onbuild-trigger .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-onbuild-trigger .er { stroke: #FA4D56 }
+    #f-onbuild-trigger .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-onbuild-trigger-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-onbuild-trigger-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-onbuild-trigger-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="320" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="10" width="212" height="298" rx="7"/>
+  <text class="t" x="28" y="31">Image A</text>
+  <rect class="p" x="254" y="10" width="212" height="298" rx="7"/>
+  <text class="t" x="268" y="31">Image B</text>
+  <rect class="p" x="494" y="10" width="212" height="298" rx="7"/>
+  <text class="t" x="508" y="31">Image C</text>
+  <rect class="n" x="26" y="40" width="188" height="92" rx="5"/>
+  <text class="s mo" x="38" y="62">FROM node:24-alpine</text>
+  <text class="s mo" x="38" y="82">ONBUILD COPY …</text>
+  <text class="s mo" x="38" y="102">ONBUILD RUN …</text>
+  <text class="s mo" x="38" y="122">ONBUILD COPY …</text>
+  <rect class="n" x="266" y="40" width="188" height="92" rx="5"/>
+  <text class="s mo" x="278" y="62">FROM A</text>
+  <text class="g" x="278" y="82">No need to repeat the</text>
+  <text class="g" x="278" y="102">COPY and RUN steps</text>
+  <rect class="n" x="506" y="40" width="188" height="92" rx="5"/>
+  <text class="s mo" x="518" y="62">FROM B</text>
+  <rect class="n" x="26" y="162" width="188" height="72" rx="5"/>
+  <text class="c g" x="120" y="193.5">During the build</text>
+  <text class="c s" x="120" y="212.5">Recorded, not run</text>
+  <rect class="b" x="266" y="162" width="188" height="72" rx="5"/>
+  <text class="c g" x="360" y="184">During the build</text>
+  <text class="c t" x="360" y="203">Run the 3 triggers first,</text>
+  <text class="c s" x="360" y="222">then its own instructions</text>
+  <rect class="n" x="506" y="162" width="188" height="72" rx="5"/>
+  <text class="c g" x="600" y="193.5">During the build</text>
+  <text class="c s" x="600" y="212.5">Not triggered again</text>
+  <rect class="n" x="26" y="262" width="188" height="32" rx="5"/>
+  <text class="c s" x="120" y="283">Image holds 3 triggers</text>
+  <rect class="n" x="266" y="262" width="188" height="32" rx="5"/>
+  <text class="c s" x="360" y="283">Image holds no triggers</text>
+  <rect class="n" x="506" y="262" width="188" height="32" rx="5"/>
+  <text class="c s" x="600" y="283">Image holds no triggers</text>
+  <path class="e" d="M120 132L120 162" marker-end="url(#f-onbuild-trigger-a)"/>
+  <path class="e" d="M120 234L120 262" marker-end="url(#f-onbuild-trigger-a)"/>
+  <path class="e" d="M360 132L360 162" marker-end="url(#f-onbuild-trigger-a)"/>
+  <path class="e" d="M360 234L360 262" marker-end="url(#f-onbuild-trigger-a)"/>
+  <path class="e" d="M600 132L600 162" marker-end="url(#f-onbuild-trigger-a)"/>
+  <path class="e" d="M600 234L600 262" marker-end="url(#f-onbuild-trigger-a)"/>
+  <path class="e eb" d="M214 278L234 278Q240 278 240 272L240 204Q240 198 246 198L266 198" marker-end="url(#f-onbuild-trigger-ab)"/>
+  <path class="e d" d="M454 278L474 278Q480 278 480 272L480 204Q480 198 486 198L506 198" marker-end="url(#f-onbuild-trigger-a)"/>
+</svg>

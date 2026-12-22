@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" id="f-cmd-override" role="img" aria-labelledby="f-cmd-override-title f-cmd-override-desc">
+  <title id="f-cmd-override-title">docker run 指定的命令替换镜像的 CMD</title>
+  <desc id="f-cmd-override-desc">镜像的 CMD 是 /bin/bash。docker run 在镜像名之后写了 cat /etc/os-release，容器主进程就是 cat，CMD 整体不再使用。</desc>
+  <style>
+    #f-cmd-override { max-width: 100%; height: auto }
+    #f-cmd-override text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-cmd-override .c { text-anchor: middle }
+    #f-cmd-override .r { text-anchor: end }
+    #f-cmd-override .s { font-size: 13px }
+    #f-cmd-override .g { font-size: 12px; fill: #525252 }
+    #f-cmd-override .t { font-weight: bold }
+    #f-cmd-override .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-cmd-override .s.mo { font-size: 12.5px }
+    #f-cmd-override .t.mo { font-size: 13px }
+    #f-cmd-override .rd { font-size: 13px; fill: #A2191F }
+    #f-cmd-override .st { text-decoration: line-through; fill: #525252 }
+    #f-cmd-override .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-cmd-override .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-cmd-override .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-cmd-override .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-cmd-override .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-cmd-override .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-cmd-override .d { stroke-dasharray: 4 3 }
+    #f-cmd-override .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-cmd-override .er { stroke: #FA4D56 }
+    #f-cmd-override .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-cmd-override-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-cmd-override-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-cmd-override-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="262" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="324" height="104" rx="7"/>
+  <text class="t" x="28" y="36">镜像：CMD</text>
+  <rect class="p" x="382" y="12" width="324" height="104" rx="7"/>
+  <text class="t" x="396" y="36">docker run：镜像名之后的内容</text>
+  <rect class="n d" x="30" y="48" width="86.4" height="28" rx="4"/>
+  <text class="c g mo" x="73.2" y="67">/bin/bash</text>
+  <text class="g" x="30" y="102">没有指定命令时使用</text>
+  <rect class="b" x="398" y="48" width="40.8" height="28" rx="4"/>
+  <text class="c s mo" x="418.4" y="67">cat</text>
+  <rect class="b" x="444.8" y="48" width="132" height="28" rx="4"/>
+  <text class="c s mo" x="510.8" y="67">/etc/os-release</text>
+  <text class="g" x="398" y="102">镜像为 ubuntu:24.04</text>
+  <rect class="p" x="14" y="168" width="692" height="84" rx="7"/>
+  <text class="t" x="30" y="238">容器的主进程</text>
+  <rect class="b" x="398" y="186" width="40.8" height="28" rx="4"/>
+  <text class="c s mo" x="418.4" y="205">cat</text>
+  <rect class="b" x="444.8" y="186" width="132" height="28" rx="4"/>
+  <text class="c s mo" x="510.8" y="205">/etc/os-release</text>
+  <path class="e eb" d="M418.4 116L418.4 186" marker-end="url(#f-cmd-override-ab)"/>
+  <path class="e eb" d="M510.8 116L510.8 186" marker-end="url(#f-cmd-override-ab)"/>
+  <path class="e er d" d="M80 116L80 146"/>
+  <path d="M74 147L86 159M74 159L86 147" style="stroke:#FA4D56;stroke-width:2;fill:none"/>
+  <text class="rd" x="98" y="150">整体被替换，不再执行</text>
+</svg>

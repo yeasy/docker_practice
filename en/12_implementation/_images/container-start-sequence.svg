@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="498" viewBox="0 0 720 498" id="f-container-start-sequence" role="img" aria-labelledby="f-container-start-sequence-title f-container-start-sequence-desc">
+  <title id="f-container-start-sequence-title">The order of actions when a container starts</title>
+  <desc id="f-container-start-sequence-desc">Time runs downward for docker run -d nginx:1.30-alpine. The CLI, dockerd, and containerd are already running. The shim, runc, and the nginx process are created in turn. runc exits after starting nginx, and the shim keeps I/O open and watches for exit.</desc>
+  <style>
+    #f-container-start-sequence { max-width: 100%; height: auto }
+    #f-container-start-sequence text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-container-start-sequence .c { text-anchor: middle }
+    #f-container-start-sequence .r { text-anchor: end }
+    #f-container-start-sequence .s { font-size: 13px }
+    #f-container-start-sequence .g { font-size: 12px; fill: #525252 }
+    #f-container-start-sequence .t { font-weight: bold }
+    #f-container-start-sequence .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-container-start-sequence .s.mo { font-size: 12.5px }
+    #f-container-start-sequence .t.mo { font-size: 13px }
+    #f-container-start-sequence .rd { font-size: 13px; fill: #A2191F }
+    #f-container-start-sequence .st { text-decoration: line-through; fill: #525252 }
+    #f-container-start-sequence .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-container-start-sequence .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-container-start-sequence .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-container-start-sequence .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-container-start-sequence .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-container-start-sequence .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-container-start-sequence .d { stroke-dasharray: 4 3 }
+    #f-container-start-sequence .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-container-start-sequence .er { stroke: #FA4D56 }
+    #f-container-start-sequence .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-container-start-sequence-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-container-start-sequence-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-container-start-sequence-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="498" fill="#FFFFFF"/>
+  <path class="e d" d="M60 46L60 484"/>
+  <path class="e d" d="M186 46L186 484"/>
+  <path class="e d" d="M320 46L320 484"/>
+  <path class="e d" d="M446 265L446 484"/>
+  <path class="e d" d="M556 313L556 424"/>
+  <path class="e d" d="M660 407L660 484"/>
+  <rect class="n" x="16" y="12" width="88" height="34" rx="5"/>
+  <text class="c t" x="60" y="34">CLI</text>
+  <rect class="n" x="138" y="12" width="96" height="34" rx="5"/>
+  <text class="c t" x="186" y="34">dockerd</text>
+  <rect class="n" x="266" y="12" width="108" height="34" rx="5"/>
+  <text class="c t" x="320" y="34">containerd</text>
+  <rect class="n" x="400" y="231" width="92" height="34" rx="5"/>
+  <text class="c t" x="446" y="253">shim</text>
+  <rect class="n" x="514" y="279" width="84" height="34" rx="5"/>
+  <text class="c t" x="556" y="301">runc</text>
+  <rect class="b" x="614" y="373" width="92" height="34" rx="5"/>
+  <text class="c t" x="660" y="395">nginx</text>
+  <path class="e" d="M60 82L186 82" marker-end="url(#f-container-start-sequence-a)"/>
+  <circle class="n" cx="82.39" cy="68" r="10"/>
+  <text class="c g" x="82.39" y="72.5">1</text>
+  <text class="s" x="97.39" y="73">API request</text>
+  <rect class="n" x="91" y="98" width="190" height="48" rx="4"/>
+  <circle class="n" cx="107" cy="122" r="10"/>
+  <text class="c g" x="107" y="126.5">2</text>
+  <text class="s" x="123" y="118">Prepares files, network</text>
+  <text class="g" x="123" y="136">Pulls a missing image first</text>
+  <path class="e" d="M186 180L320 180" marker-end="url(#f-container-start-sequence-a)"/>
+  <text class="c s" x="253" y="172">OCI config (gRPC)</text>
+  <rect class="n" x="235" y="192" width="170" height="30" rx="4"/>
+  <circle class="n" cx="251" cy="207" r="10"/>
+  <text class="c g" x="251" y="211.5">3</text>
+  <text class="s" x="267" y="212">Creates OCI bundle</text>
+  <path class="e" d="M320 248L400 248" marker-end="url(#f-container-start-sequence-a)"/>
+  <circle class="n" cx="338.94" cy="235" r="10"/>
+  <text class="c g" x="338.94" y="239.5">4</text>
+  <text class="s" x="353.94" y="240">Starts</text>
+  <path class="e" d="M446 296L514 296" marker-end="url(#f-container-start-sequence-a)"/>
+  <circle class="n" cx="461.45" cy="283" r="10"/>
+  <text class="c g" x="461.45" y="287.5">5</text>
+  <text class="s" x="476.45" y="288">Calls</text>
+  <rect class="n" x="470" y="325" width="172" height="42" rx="4"/>
+  <circle class="n" cx="486" cy="346" r="10"/>
+  <text class="c g" x="486" y="350.5">6</text>
+  <text class="s" x="502" y="342">Creates namespaces</text>
+  <text class="g" x="502" y="360">and cgroups</text>
+  <path class="e" d="M556 390L614 390" marker-end="url(#f-container-start-sequence-a)"/>
+  <text class="c s" x="586" y="383">Starts</text>
+  <path d="M550 418L562 430M550 430L562 418" style="stroke:#8D8D8D;stroke-width:2;fill:none"/>
+  <circle class="n" cx="483.45" cy="424" r="10"/>
+  <text class="c g" x="483.45" y="428.5">7</text>
+  <text class="s" x="498.45" y="429">Exits</text>
+  <path class="e" d="M446 464L660 464" marker-start="url(#f-container-start-sequence-a)" marker-end="url(#f-container-start-sequence-a)"/>
+  <circle class="n" cx="473.27" cy="450" r="10"/>
+  <text class="c g" x="473.27" y="454.5">8</text>
+  <text class="s" x="488.27" y="455">Keeps I/O, watches exit</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" id="f-docker-desktop" role="img" aria-labelledby="f-docker-desktop-title f-docker-desktop-desc">
+  <title id="f-docker-desktop-title">Docker Desktop runs Docker Engine in a virtual machine</title>
+  <desc id="f-docker-desktop-desc">The Docker CLI, the program that uses a container port, and the project directory are on macOS or Windows. dockerd, containerd, runc, and the container run in a Linux VM. Socket mapping, port forwarding, and bind mounts cross the VM boundary, which usually makes bind-mount I/O slower.</desc>
+  <style>
+    #f-docker-desktop { max-width: 100%; height: auto }
+    #f-docker-desktop text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-docker-desktop .c { text-anchor: middle }
+    #f-docker-desktop .r { text-anchor: end }
+    #f-docker-desktop .s { font-size: 13px }
+    #f-docker-desktop .g { font-size: 12px; fill: #525252 }
+    #f-docker-desktop .t { font-weight: bold }
+    #f-docker-desktop .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-docker-desktop .s.mo { font-size: 12.5px }
+    #f-docker-desktop .t.mo { font-size: 13px }
+    #f-docker-desktop .rd { font-size: 13px; fill: #A2191F }
+    #f-docker-desktop .st { text-decoration: line-through; fill: #525252 }
+    #f-docker-desktop .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-docker-desktop .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-docker-desktop .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-docker-desktop .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-docker-desktop .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-docker-desktop .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-docker-desktop .d { stroke-dasharray: 4 3 }
+    #f-docker-desktop .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-docker-desktop .er { stroke: #FA4D56 }
+    #f-docker-desktop .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-docker-desktop-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-docker-desktop-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-docker-desktop-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="286" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="262" rx="7"/>
+  <text class="t" x="28" y="36">macOS / Windows</text>
+  <rect class="n" x="322" y="28" width="370" height="232" rx="7"/>
+  <text class="t" x="336" y="52">Linux VM</text>
+  <rect class="n" x="28" y="62" width="136" height="48" rx="5"/>
+  <text class="c t" x="96" y="91">Docker CLI</text>
+  <rect class="n" x="28" y="136" width="136" height="48" rx="5"/>
+  <text class="c t" x="96" y="155.5">Browser, apps</text>
+  <text class="c g" x="96" y="174.5">Use container ports</text>
+  <rect class="n" x="28" y="200" width="136" height="48" rx="5"/>
+  <text class="c t" x="96" y="219.5">Project directory</text>
+  <text class="c g" x="96" y="238.5">Files on the host</text>
+  <rect class="n" x="338" y="62" width="338" height="48" rx="5"/>
+  <text class="c t" x="507" y="81.5">dockerd → containerd → runc</text>
+  <text class="c g" x="507" y="100.5">Docker Engine</text>
+  <rect class="b" x="338" y="130" width="338" height="120" rx="5"/>
+  <text class="r t" x="662" y="195">Container</text>
+  <rect class="n" x="352" y="143" width="170" height="34" rx="5"/>
+  <text class="c s" x="437" y="165">Port</text>
+  <rect class="n" x="352" y="207" width="170" height="34" rx="5"/>
+  <text class="c s" x="437" y="229">Mount point</text>
+  <path class="e" d="M164 86L338 86" marker-end="url(#f-docker-desktop-a)"/>
+  <rect x="188.86" y="76.5" width="108.28" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="243" y="90.5">Socket mapping</text>
+  <path class="e" d="M164 160L352 160" marker-end="url(#f-docker-desktop-a)"/>
+  <rect x="185.35" y="150.5" width="115.3" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="243" y="164.5">Port forwarding</text>
+  <path class="e" d="M164 224L352 224" marker-end="url(#f-docker-desktop-a)"/>
+  <rect x="202.9" y="206" width="80.2" height="36" fill="#F7F8FA"/>
+  <text class="c s" x="243" y="220">Bind mount</text>
+  <text class="c g" x="243" y="237">Slower I/O</text>
+  <path class="e" d="M507 110L507 130" marker-end="url(#f-docker-desktop-a)"/>
+</svg>

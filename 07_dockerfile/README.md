@@ -25,7 +25,7 @@ Dockerfile 除了规定命令的执行顺序，还决定哪些改动落在同一
 
 Dockerfile 一般分为四部分：基础镜像信息、元数据、镜像操作指令和容器启动时执行的指令。指定基础镜像的 `FROM` 已在 [4.5 节](../04_image/4.5_build.md)介绍。
 
-注释以 `#` 开头，必须单独成行。写在指令后面的 `#` 会被当作参数，例如 `COPY . . # 复制源码` 会使构建失败；`RUN` 和 `CMD` 的 shell 格式例外，行尾的 `#` 由 Shell 按注释处理。
+注释以 `#` 开头，必须单独成行。写在指令后面的 `#` 会被当作参数，例如 `COPY . . # 复制源码` 会使构建失败；`RUN`、`CMD` 和 `ENTRYPOINT` 的 shell 格式例外，行尾的 `#` 由 Shell 按注释处理。
 
 可运行 `docker buildx build --check` 校验的[完整 Dockerfile 示例](https://github.com/yeasy/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile)与配套 `index.html` 保存在仓库中。它使用 `scratch`，因此结构检查不会解析远程基础镜像元数据。下面的围栏与该文件由测试强制保持一致。
 

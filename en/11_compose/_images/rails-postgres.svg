@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" id="f-rails-postgres" role="img" aria-labelledby="f-rails-postgres-title f-rails-postgres-desc">
+  <title id="f-rails-postgres-title">Compose architecture for Rails and PostgreSQL</title>
+  <desc id="f-rails-postgres-desc">The browser opens 127.0.0.1:3000 on the local machine, and the request goes to the Rails application in the web service. web reaches PostgreSQL on port 5432 through the service name db, which publishes no port. The project directory is bind-mounted at /myapp in web, and the database files are kept in the volume postgres_data.</desc>
+  <style>
+    #f-rails-postgres { max-width: 100%; height: auto }
+    #f-rails-postgres text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-rails-postgres .c { text-anchor: middle }
+    #f-rails-postgres .r { text-anchor: end }
+    #f-rails-postgres .s { font-size: 13px }
+    #f-rails-postgres .g { font-size: 12px; fill: #525252 }
+    #f-rails-postgres .t { font-weight: bold }
+    #f-rails-postgres .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-rails-postgres .s.mo { font-size: 12.5px }
+    #f-rails-postgres .t.mo { font-size: 13px }
+    #f-rails-postgres .rd { font-size: 13px; fill: #A2191F }
+    #f-rails-postgres .st { text-decoration: line-through; fill: #525252 }
+    #f-rails-postgres .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-rails-postgres .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-rails-postgres .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-rails-postgres .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-rails-postgres .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-rails-postgres .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-rails-postgres .d { stroke-dasharray: 4 3 }
+    #f-rails-postgres .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-rails-postgres .er { stroke: #FA4D56 }
+    #f-rails-postgres .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-rails-postgres-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-rails-postgres-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-rails-postgres-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="326" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="302" rx="7"/>
+  <text class="t" x="28" y="36">Local machine</text>
+  <rect class="n" x="220" y="30" width="472" height="146" rx="7"/>
+  <text class="t" x="234" y="54">Compose network</text>
+  <rect class="n" x="28" y="86" width="112" height="56" rx="5"/>
+  <text class="c t" x="84" y="119">Browser</text>
+  <rect class="n" x="236" y="72" width="184" height="84" rx="5"/>
+  <text class="c t" x="328" y="100">web service</text>
+  <text class="c s" x="328" y="119">Rails application</text>
+  <text class="c g" x="328" y="138">Listens on port 3000</text>
+  <rect class="n" x="492" y="72" width="184" height="84" rx="5"/>
+  <text class="c t" x="584" y="100">db service</text>
+  <text class="c s" x="584" y="119">PostgreSQL</text>
+  <text class="c g" x="584" y="138">No published port</text>
+  <path class="e" d="M140 114L236 114" marker-end="url(#f-rails-postgres-a)"/>
+  <text class="c g" x="178" y="93.5">127.0.0.1</text>
+  <text class="c g" x="178" y="108.5">:3000</text>
+  <path class="e" d="M420 114L492 114" marker-end="url(#f-rails-postgres-a)"/>
+  <text class="c g" x="456" y="105">db:5432</text>
+  <rect class="n" x="236" y="244" width="184" height="56" rx="5"/>
+  <text class="c t" x="328" y="267.5">Project directory</text>
+  <text class="c g" x="328" y="286.5">Source code on the host</text>
+  <path class="n" d="M492 245A92 9 0 0 1 676 245V293A92 9 0 0 1 492 293Z"/>
+  <path class="n" style="fill:none" d="M492 245A92 9 0 0 0 676 245"/>
+  <text class="c t" x="584" y="271">postgres_data</text>
+  <text class="c g" x="584" y="289">Volume</text>
+  <path class="e" d="M328 244L328 156" marker-end="url(#f-rails-postgres-a)"/>
+  <rect x="277.37" y="192" width="101.26" height="36" fill="#F7F8FA"/>
+  <text class="c s" x="328" y="206">Bind mount at</text>
+  <text class="c g mo" x="328" y="223">/myapp</text>
+  <path class="e" d="M584 236L584 156" marker-end="url(#f-rails-postgres-a)"/>
+  <rect x="509.46" y="192" width="149.08" height="36" fill="#F7F8FA"/>
+  <text class="c s" x="584" y="206">Mounted at</text>
+  <text class="c g mo" x="584" y="223">/var/lib/postgresql</text>
+</svg>

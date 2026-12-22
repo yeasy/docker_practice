@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="dockerfile-layers" role="img" aria-labelledby="dockerfile-layers-title dockerfile-layers-desc">
+  <title id="dockerfile-layers-title">How Dockerfile instructions map to image layers</title>
+  <desc id="dockerfile-layers-desc">From the bottom up, layer 1 is the Ubuntu base system from FROM, layer 2 holds the nginx files and package index installed by RUN, and layer 3 holds app.conf copied by COPY. All are read-only. Changing only app.conf rebuilds layer 3 and reuses the first two from the cache. Changing the RUN instruction rebuilds layers 2 and 3.</desc>
+  <style>
+    #dockerfile-layers { max-width: 100%; height: auto }
+    #dockerfile-layers text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #dockerfile-layers .c { text-anchor: middle }
+    #dockerfile-layers .r { text-anchor: end }
+    #dockerfile-layers .s { font-size: 13px }
+    #dockerfile-layers .g { font-size: 12px; fill: #525252 }
+    #dockerfile-layers .t { font-weight: bold }
+    #dockerfile-layers .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #dockerfile-layers .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #dockerfile-layers .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #dockerfile-layers .b { fill: #EDF5FF; stroke: #4589FF }
+    #dockerfile-layers .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #dockerfile-layers .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #dockerfile-layers .u { fill: #F6F2FF; stroke: #A56EFF }
+    #dockerfile-layers .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #dockerfile-layers .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #dockerfile-layers .rd { fill: #A2191F }
+    #dockerfile-layers .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #dockerfile-layers .d { stroke-dasharray: 4 3 }
+    #dockerfile-layers .er { stroke: #FA4D56 }
+    #dockerfile-layers .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="dockerfile-layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="dockerfile-layers-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="dockerfile-layers-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="276" fill="#FFFFFF"/>
+  <text class="c t" x="212" y="46">Image (every layer is read-only)</text>
+  <text class="c t" x="500" y="30">Change</text>
+  <text class="c t" x="500" y="48">only app.conf</text>
+  <text class="c t" x="638" y="30">Change the</text>
+  <text class="c t" x="638" y="48">RUN instruction</text>
+  <rect class="n" x="8" y="62" width="408" height="54" rx="4"/>
+  <text class="t" x="22" y="94">Layer 3</text>
+  <text class="mo" x="88" y="85">COPY app.conf /etc/nginx/</text>
+  <text class="s" x="88" y="104">the added configuration file</text>
+  <rect class="b" x="437" y="62" width="126" height="54" rx="4"/>
+  <text class="c" x="500" y="94">rebuilt</text>
+  <rect class="b" x="575" y="62" width="126" height="54" rx="4"/>
+  <text class="c" x="638" y="94">rebuilt</text>
+  <rect class="n" x="8" y="124" width="408" height="54" rx="4"/>
+  <text class="t" x="22" y="156">Layer 2</text>
+  <text class="mo" x="88" y="147">RUN apt-get … install -y nginx</text>
+  <text class="s" x="88" y="166">nginx files and the package index</text>
+  <rect class="n" x="437" y="124" width="126" height="54" rx="4"/>
+  <text class="c" x="500" y="156">from cache</text>
+  <rect class="b" x="575" y="124" width="126" height="54" rx="4"/>
+  <text class="c" x="638" y="156">rebuilt</text>
+  <rect class="n" x="8" y="186" width="408" height="54" rx="4"/>
+  <text class="t" x="22" y="218">Layer 1</text>
+  <text class="mo" x="88" y="209">FROM ubuntu:24.04</text>
+  <text class="s" x="88" y="228">Ubuntu base system</text>
+  <rect class="n" x="437" y="186" width="126" height="54" rx="4"/>
+  <text class="c" x="500" y="218">from cache</text>
+  <rect class="n" x="575" y="186" width="126" height="54" rx="4"/>
+  <text class="c" x="638" y="218">from cache</text>
+  <text class="g" x="8" y="268">Layers are added from the bottom up. When one changes, every layer above it is rebuilt.</text>
+</svg>

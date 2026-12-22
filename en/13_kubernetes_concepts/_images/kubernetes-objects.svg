@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" id="kubernetes-objects" role="img" aria-labelledby="kubernetes-objects-title kubernetes-objects-desc">
+  <title id="kubernetes-objects-title">How the main Kubernetes objects relate</title>
+  <desc id="kubernetes-objects-desc">A Deployment creates a ReplicaSet, which maintains three Pods labeled app: nginx on two nodes. A Service selects the Pods by the same label and forwards requests to them. The enlarged Pod shows an nginx container and an optional helper container that share an IP address, port space, and a volume.</desc>
+  <style>
+    #kubernetes-objects { max-width: 100%; height: auto }
+    #kubernetes-objects text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #kubernetes-objects .c { text-anchor: middle }
+    #kubernetes-objects .r { text-anchor: end }
+    #kubernetes-objects .s { font-size: 13px }
+    #kubernetes-objects .g { font-size: 12px; fill: #525252 }
+    #kubernetes-objects .t { font-weight: bold }
+    #kubernetes-objects .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #kubernetes-objects .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #kubernetes-objects .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #kubernetes-objects .b { fill: #EDF5FF; stroke: #4589FF }
+    #kubernetes-objects .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #kubernetes-objects .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #kubernetes-objects .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #kubernetes-objects .d { stroke-dasharray: 4 3 }
+    #kubernetes-objects .er { stroke: #FA4D56 }
+    #kubernetes-objects .eb { stroke: #4589FF }
+    #kubernetes-objects .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #kubernetes-objects .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="kubernetes-objects-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="kubernetes-objects-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="kubernetes-objects-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="424" fill="#FFFFFF"/>
+  <rect class="n" x="14" y="34" width="150" height="52" rx="5"/>
+  <text class="c t" x="89" y="56.5">Deployment</text>
+  <text class="c g" x="89" y="73.5">nginx-deployment</text>
+  <rect class="n" x="14" y="118" width="150" height="52" rx="5"/>
+  <text class="c t" x="89" y="140.5">ReplicaSet</text>
+  <text class="c g" x="89" y="157.5">keeps 3 replicas</text>
+  <path class="e" d="M89 86L89 118" marker-end="url(#kubernetes-objects-a)"/>
+  <text class="s" x="98" y="107">creates</text>
+  <rect class="p" x="264" y="14" width="192" height="142" rx="6"/>
+  <text class="t s" x="278" y="35">Node worker-1</text>
+  <rect class="p" x="264" y="168" width="192" height="92" rx="6"/>
+  <text class="t s" x="278" y="189">Node worker-2</text>
+  <rect class="n" x="278" y="44" width="164" height="46" rx="5"/>
+  <text class="t" x="292" y="72">Pod</text>
+  <rect class="b" x="344" y="55" width="88" height="24" rx="12"/>
+  <text class="c mo" x="388" y="71">app: nginx</text>
+  <path class="e" d="M164 144L216 144Q222 144 222 138L222 73Q222 67 228 67L278 67" marker-end="url(#kubernetes-objects-a)"/>
+  <path class="e" d="M556 130L504 130Q498 130 498 124L498 73Q498 67 492 67L442 67" marker-end="url(#kubernetes-objects-a)"/>
+  <rect class="n" x="278" y="98" width="164" height="46" rx="5"/>
+  <text class="t" x="292" y="126">Pod</text>
+  <rect class="b" x="344" y="109" width="88" height="24" rx="12"/>
+  <text class="c mo" x="388" y="125">app: nginx</text>
+  <path class="e" d="M164 144L216 144Q222 144 222 138L222 127Q222 121 228 121L278 121" marker-end="url(#kubernetes-objects-a)"/>
+  <path class="e" d="M556 130L504 130Q498 130 498 124L498 127Q498 121 492 121L442 121" marker-end="url(#kubernetes-objects-a)"/>
+  <rect class="n" x="278" y="198" width="164" height="46" rx="5"/>
+  <text class="t" x="292" y="226">Pod</text>
+  <rect class="b" x="344" y="209" width="88" height="24" rx="12"/>
+  <text class="c mo" x="388" y="225">app: nginx</text>
+  <path class="e" d="M164 144L216 144Q222 144 222 150L222 215Q222 221 228 221L278 221" marker-end="url(#kubernetes-objects-a)"/>
+  <path class="e" d="M556 130L504 130Q498 130 498 136L498 215Q498 221 492 221L442 221" marker-end="url(#kubernetes-objects-a)"/>
+  <text class="c s" x="193" y="137">creates</text>
+  <text class="c s" x="527" y="123">forwards</text>
+  <rect class="n" x="556" y="86" width="150" height="88" rx="5"/>
+  <text class="c t" x="631" y="107">Service</text>
+  <text class="c g" x="631" y="125">nginx-service</text>
+  <rect class="b" x="587" y="137" width="88" height="24" rx="12"/>
+  <text class="c mo" x="631" y="153">app: nginx</text>
+  <rect class="n" x="556" y="16" width="150" height="36" rx="5"/>
+  <text class="c" x="631" y="39">In-cluster client</text>
+  <path class="e" d="M631 52L631 86" marker-end="url(#kubernetes-objects-a)"/>
+  <text class="g" x="640" y="74">port 80</text>
+  <path class="l d" d="M278 244L14 290M442 244L706 290"/>
+  <rect class="p" x="14" y="290" width="692" height="120" rx="6"/>
+  <text class="t s" x="28" y="311">Inside a Pod</text>
+  <text class="r g" x="692" y="311">Containers share an IP address, port space, and volumes</text>
+  <rect class="n" x="28" y="323" width="184" height="46" rx="5"/>
+  <text class="c t" x="120" y="342.5">nginx container</text>
+  <text class="c g" x="120" y="359.5">listens on port 80</text>
+  <rect class="n" x="320" y="323" width="184" height="46" rx="5"/>
+  <text class="c t" x="412" y="342.5">Helper container</text>
+  <text class="c g" x="412" y="359.5">optional, such as a log collector</text>
+  <path class="e" d="M212 346L320 346" marker-start="url(#kubernetes-objects-a)" marker-end="url(#kubernetes-objects-a)"/>
+  <text class="c mo" x="266" y="338">localhost</text>
+  <path class="n" d="M568 330A62 9 0 0 1 692 330V362A62 9 0 0 1 568 362Z"/>
+  <path class="n" style="fill:none" d="M568 330A62 9 0 0 0 692 330"/>
+  <text class="c t" x="630" y="359">Volume</text>
+  <path class="e" d="M504 346L568 346" marker-end="url(#kubernetes-objects-a)"/>
+  <path class="e" d="M120 369L120 387Q120 393 126 393L624 393Q630 393 630 387L630 371" marker-end="url(#kubernetes-objects-a)"/>
+  <rect x="355" y="383.5" width="40" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="375" y="397.5">mount</text>
+</svg>

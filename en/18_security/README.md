@@ -6,23 +6,11 @@ This chapter covers Docker’s security mechanisms and explains how to harden th
 
 Containers share the host kernel, so they are less isolated than virtual machines, which have their own kernels. Restricting a container therefore takes a combination of mechanisms.
 
-```mermaid
-flowchart LR
-    subgraph VM ["Virtual machine security model:<br/>Separate kernel (higher resource cost)"]
-        direction TB
-        Guest["Guest OS"]
-        Hyper["Hypervisor<br/>&lt;-- Isolation boundary"]
-        Host["Host OS"]
-        Guest --> Hyper --> Host
-    end
+Figure 18-1 marks the isolation boundary of each in blue.
 
-    subgraph Container ["Container security model:<br/>Process isolation (lightweight but requires hardening)"]
-        direction TB
-        Proc["Container processes<br/>(shared kernel)"]
-        Mech["Kernel mechanisms &lt;-- Isolation boundary<br/>Namespace / Cgroups<br/>Capabilities / Seccomp"]
-        Proc --> Mech
-    end
-```
+![A virtual machine is isolated by its hypervisor, and a container is isolated by several mechanisms in the host kernel](./_images/container-isolation.svg)
+
+Figure 18-1. Isolation boundaries of virtual machines and containers
 
 ## Chapter Overview
 

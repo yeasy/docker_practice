@@ -16,10 +16,10 @@ This chapter covered network types, name resolution, port publishing, and isolat
 
 ### Further Reading
 
-- [Configuring DNS](9.1_dns.md) covers custom DNS settings.
+- [DNS Configuration](9.1_dns.md) covers custom DNS settings.
 - [Network Types](9.2_network_types.md) covers bridge, host, none, and other network modes.
-- [User-Defined Networks](9.3_custom_network.md) explains how to create and manage user-defined networks.
-- [Container Communication](9.4_container_linking.md) describes how containers communicate.
+- [Custom Networks](9.3_custom_network.md) explains how to create and manage user-defined networks.
+- [Connecting Containers](9.4_container_linking.md) describes how containers communicate.
 - [Publishing Ports](9.5_port_mapping.md) covers port publishing and firewalls.
 - [Network Isolation](9.6_network_isolation.md) covers dividing networks and communicating across them.
 - [Advanced Networking](9.7_advanced_networking.md) covers overlay networks and service discovery in Compose.

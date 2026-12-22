@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" id="tencent-cloud-container-service" role="img" aria-labelledby="tencent-cloud-container-service-title tencent-cloud-container-service-desc">
+  <title id="tencent-cloud-container-service-title">在腾讯云 TKE 上部署 my-app</title>
+  <desc id="tencent-cloud-container-service-desc">部署过程：开发机把镜像推送到集群外的 TCR，再用 kubectl 应用清单；TKE 集群中的 Deployment 运行 3 个 Pod，凭 tcr-secret 从 TCR 拉取镜像。访问过程：用户访问云负载均衡器的 80 端口，请求经 Service 转发到各 Pod 的 8080 端口。</desc>
+  <style>
+    #tencent-cloud-container-service { max-width: 100%; height: auto }
+    #tencent-cloud-container-service text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #tencent-cloud-container-service .c { text-anchor: middle }
+    #tencent-cloud-container-service .r { text-anchor: end }
+    #tencent-cloud-container-service .s { font-size: 13px }
+    #tencent-cloud-container-service .g { font-size: 12px; fill: #525252 }
+    #tencent-cloud-container-service .t { font-weight: bold }
+    #tencent-cloud-container-service .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #tencent-cloud-container-service .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #tencent-cloud-container-service .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #tencent-cloud-container-service .b { fill: #EDF5FF; stroke: #4589FF }
+    #tencent-cloud-container-service .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #tencent-cloud-container-service .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #tencent-cloud-container-service .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #tencent-cloud-container-service .d { stroke-dasharray: 4 3 }
+    #tencent-cloud-container-service .er { stroke: #FA4D56 }
+    #tencent-cloud-container-service .eb { stroke: #4589FF }
+    #tencent-cloud-container-service .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #tencent-cloud-container-service .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="tencent-cloud-container-service-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="tencent-cloud-container-service-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="tencent-cloud-container-service-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="336" fill="#FFFFFF"/>
+  <rect class="n" x="14" y="16" width="130" height="48" rx="5"/>
+  <text class="c t" x="79" y="36.5">开发机</text>
+  <text class="c g" x="79" y="53.5">docker build</text>
+  <path class="n" d="M488 19A102 9 0 0 1 692 19V61A102 9 0 0 1 488 61Z"/>
+  <path class="n" style="fill:none" d="M488 19A102 9 0 0 0 692 19"/>
+  <text class="c t" x="590" y="44.5">TCR</text>
+  <text class="c g" x="590" y="61.5">my-app:1.0 镜像</text>
+  <path class="e" d="M144 40L488 40" marker-end="url(#tencent-cloud-container-service-a)"/>
+  <rect x="267.1" y="30.5" width="97.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="316" y="44.5">① docker push</text>
+  <rect class="p" x="300" y="118" width="406" height="204" rx="6"/>
+  <text class="r t s" x="692" y="139">TKE 集群</text>
+  <path class="e" d="M79 64L79 84Q79 90 85 90L370 90Q376 90 376 96L376 118" marker-end="url(#tencent-cloud-container-service-a)"/>
+  <rect x="171.7" y="80.5" width="110.6" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="227" y="94.5">② kubectl apply</text>
+  <path class="e" d="M590 70L590 164" marker-end="url(#tencent-cloud-container-service-a)"/>
+  <rect x="502.1" y="88.5" width="175.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="590" y="102.5">③ 拉取镜像，凭 tcr-secret</text>
+  <rect class="n" x="474" y="164" width="218" height="144" rx="5"/>
+  <text class="t s" x="488" y="185">Deployment</text>
+  <text class="r g" x="678" y="185">my-app</text>
+  <rect class="n" x="314" y="215" width="122" height="50" rx="5"/>
+  <text class="c t" x="375" y="236.5">Service</text>
+  <text class="c g" x="375" y="253.5">my-app，80 端口</text>
+  <rect class="n" x="152" y="215" width="116" height="50" rx="5"/>
+  <text class="c t" x="210" y="236.5">负载均衡器</text>
+  <text class="c g" x="210" y="253.5">云服务，80 端口</text>
+  <rect class="n" x="24" y="222" width="96" height="36" rx="18"/>
+  <text class="c" x="72" y="245">用户</text>
+  <path class="e eb" d="M120 240L152 240" marker-end="url(#tencent-cloud-container-service-ab)"/>
+  <path class="e eb" d="M268 240L314 240" marker-end="url(#tencent-cloud-container-service-ab)"/>
+  <rect class="m" x="530" y="199" width="148" height="28" rx="5"/>
+  <text class="s" x="544" y="217">Pod</text>
+  <text class="r mo" x="666" y="217">:8080</text>
+  <path class="e eb" d="M436 240L494 240Q500 240 500 234L500 218Q500 212 506 212L530 212" marker-end="url(#tencent-cloud-container-service-ab)"/>
+  <rect class="m" x="530" y="233" width="148" height="28" rx="5"/>
+  <text class="s" x="544" y="251">Pod</text>
+  <text class="r mo" x="666" y="251">:8080</text>
+  <path class="e eb" d="M436 240L494 240Q500 240 500 246L500 240Q500 246 506 246L530 246" marker-end="url(#tencent-cloud-container-service-ab)"/>
+  <rect class="m" x="530" y="267" width="148" height="28" rx="5"/>
+  <text class="s" x="544" y="285">Pod</text>
+  <text class="r mo" x="666" y="285">:8080</text>
+  <path class="e eb" d="M436 240L494 240Q500 240 500 246L500 274Q500 280 506 280L530 280" marker-end="url(#tencent-cloud-container-service-ab)"/>
+</svg>

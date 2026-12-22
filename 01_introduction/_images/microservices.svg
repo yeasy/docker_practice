@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" id="microservices" role="img" aria-labelledby="microservices-title microservices-desc">
+  <title id="microservices-title">微服务架构示例</title>
+  <desc id="microservices-desc">前端容器（Node.js）调用 API 容器（Python）。API 容器和 Worker 容器（Go）都访问 Redis 容器和 PostgreSQL 容器。API 负载高时可以单独增加实例。</desc>
+  <style>
+    #microservices { max-width: 100%; height: auto }
+    #microservices text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #microservices .c { text-anchor: middle }
+    #microservices .r { text-anchor: end }
+    #microservices .s { font-size: 13px }
+    #microservices .g { font-size: 12px; fill: #525252 }
+    #microservices .t { font-weight: bold }
+    #microservices .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #microservices .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #microservices .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #microservices .b { fill: #EDF5FF; stroke: #4589FF }
+    #microservices .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #microservices .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #microservices .u { fill: #F6F2FF; stroke: #A56EFF }
+    #microservices .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #microservices .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #microservices .rd { fill: #A2191F }
+    #microservices .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #microservices .d { stroke-dasharray: 4 3 }
+    #microservices .er { stroke: #FA4D56 }
+    #microservices .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="microservices-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="microservices-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="microservices-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="236" fill="#FFFFFF"/>
+  <rect class="n" x="12" y="78" width="128" height="52" rx="5"/>
+  <text class="c t" x="76" y="99.5">前端容器</text>
+  <text class="c s" x="76" y="118.5">Node.js</text>
+  <rect class="b" x="222" y="66" width="140" height="52" rx="5"/>
+  <rect class="b" x="216" y="72" width="140" height="52" rx="5"/>
+  <rect class="b" x="210" y="78" width="140" height="52" rx="5"/>
+  <text class="c t" x="280" y="99.5">API 容器</text>
+  <text class="c s" x="280" y="118.5">Python</text>
+  <rect class="n" x="420" y="16" width="136" height="52" rx="5"/>
+  <text class="c t" x="488" y="47">Redis 容器</text>
+  <rect class="n" x="420" y="140" width="136" height="52" rx="5"/>
+  <text class="c t" x="488" y="171">PostgreSQL 容器</text>
+  <rect class="n" x="592" y="78" width="112" height="52" rx="5"/>
+  <text class="c t" x="648" y="99.5">Worker 容器</text>
+  <text class="c s" x="648" y="118.5">Go</text>
+  <path class="e" d="M140 104L208 104" marker-end="url(#microservices-a)"/>
+  <path class="e" d="M362 92L382 92Q388 92 388 86L388 48Q388 42 394 42L418 42" marker-end="url(#microservices-a)"/>
+  <path class="e" d="M350 116L382 116Q388 116 388 122L388 160Q388 166 394 166L418 166" marker-end="url(#microservices-a)"/>
+  <path class="e" d="M648 78L648 48Q648 42 642 42L558 42" marker-end="url(#microservices-a)"/>
+  <path class="e" d="M648 130L648 160Q648 166 642 166L558 166" marker-end="url(#microservices-a)"/>
+  <text class="c g" x="280" y="154">负载高时单独增加实例</text>
+  <text class="c g" x="360" y="222">每个服务运行在自己的容器中，语言、依赖和发布时间互不影响</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="354" viewBox="0 0 720 354" id="virtualization" role="img" aria-labelledby="virtualization-title virtualization-desc">
+  <title id="virtualization-title">虚拟机的层次结构</title>
+  <desc id="virtualization-desc">每台虚拟机包含应用、依赖库和一套带内核的客户机操作系统，运行在虚拟硬件上。Hypervisor、宿主机操作系统和硬件由所有虚拟机共用。</desc>
+  <style>
+    #virtualization { max-width: 100%; height: auto }
+    #virtualization text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #virtualization .c { text-anchor: middle }
+    #virtualization .r { text-anchor: end }
+    #virtualization .s { font-size: 13px }
+    #virtualization .g { font-size: 12px; fill: #525252 }
+    #virtualization .t { font-weight: bold }
+    #virtualization .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #virtualization .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #virtualization .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #virtualization .b { fill: #EDF5FF; stroke: #4589FF }
+    #virtualization .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #virtualization .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #virtualization .u { fill: #F6F2FF; stroke: #A56EFF }
+    #virtualization .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #virtualization .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #virtualization .rd { fill: #A2191F }
+    #virtualization .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #virtualization .d { stroke-dasharray: 4 3 }
+    #virtualization .er { stroke: #FA4D56 }
+    #virtualization .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="virtualization-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="virtualization-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="virtualization-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="354" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="222" height="204" rx="6"/>
+  <text class="c t" x="119" y="28">虚拟机 A</text>
+  <rect class="n" x="18" y="38" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="58">应用 A</text>
+  <rect class="n" x="18" y="74" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="94">依赖库</text>
+  <rect class="b" x="18" y="110" width="202" height="48" rx="4"/>
+  <text class="c" x="119" y="130">客户机操作系统</text>
+  <text class="c g" x="119" y="148">自带内核</text>
+  <rect class="n" x="18" y="164" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="184">虚拟硬件</text>
+  <rect class="p" x="238" y="8" width="222" height="204" rx="6"/>
+  <text class="c t" x="349" y="28">虚拟机 B</text>
+  <rect class="n" x="248" y="38" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="58">应用 B</text>
+  <rect class="n" x="248" y="74" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="94">依赖库</text>
+  <rect class="b" x="248" y="110" width="202" height="48" rx="4"/>
+  <text class="c" x="349" y="130">客户机操作系统</text>
+  <text class="c g" x="349" y="148">自带内核</text>
+  <rect class="n" x="248" y="164" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="184">虚拟硬件</text>
+  <rect class="n" x="8" y="222" width="452" height="48" rx="4"/>
+  <text class="c" x="234" y="242">Hypervisor</text>
+  <text class="c g" x="234" y="260">为每台虚拟机提供一套虚拟硬件</text>
+  <rect class="n" x="8" y="276" width="452" height="30" rx="4"/>
+  <text class="c" x="234" y="296">宿主机操作系统</text>
+  <rect class="n" x="8" y="312" width="452" height="30" rx="4"/>
+  <text class="c" x="234" y="332">物理硬件</text>
+  <path class="e" d="M470 14Q478 14 478 22V102.0Q478 110.0 486 110.0Q478 110.0 478 118.0V198Q478 206 470 206"/>
+  <path class="e" d="M470 224Q478 224 478 232V275.0Q478 283.0 486 283.0Q478 283.0 478 291.0V334Q478 342 470 342"/>
+  <text class="t" x="498" y="96">每台虚拟机各有一套</text>
+  <text class="s" x="498" y="117">应用、依赖库、</text>
+  <text class="s" x="498" y="136">完整的客户机操作系统</text>
+  <text class="t" x="498" y="278">所有虚拟机共用</text>
+</svg>

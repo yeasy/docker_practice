@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="248" viewBox="0 0 720 248" id="f-user-root-risk" role="img" aria-labelledby="f-user-root-risk-title f-user-root-risk-desc">
+  <title id="f-user-root-risk-title">Escape consequences when running as root or as a regular user</title>
+  <desc id="f-user-root-risk-desc">Root in the container is root on the host after an escape and can take full control. A regular user in the container is still a regular user on the host after an escape, with limited privileges.</desc>
+  <style>
+    #f-user-root-risk { max-width: 100%; height: auto }
+    #f-user-root-risk text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-user-root-risk .c { text-anchor: middle }
+    #f-user-root-risk .r { text-anchor: end }
+    #f-user-root-risk .s { font-size: 13px }
+    #f-user-root-risk .g { font-size: 12px; fill: #525252 }
+    #f-user-root-risk .t { font-weight: bold }
+    #f-user-root-risk .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-user-root-risk .s.mo { font-size: 12.5px }
+    #f-user-root-risk .t.mo { font-size: 13px }
+    #f-user-root-risk .rd { font-size: 13px; fill: #A2191F }
+    #f-user-root-risk .st { text-decoration: line-through; fill: #525252 }
+    #f-user-root-risk .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-user-root-risk .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-user-root-risk .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-user-root-risk .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-user-root-risk .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-user-root-risk .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-user-root-risk .d { stroke-dasharray: 4 3 }
+    #f-user-root-risk .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-user-root-risk .er { stroke: #FA4D56 }
+    #f-user-root-risk .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-user-root-risk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-user-root-risk-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-user-root-risk-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="248" fill="#FFFFFF"/>
+  <text class="c t" x="112" y="28">In the container</text>
+  <text class="c t" x="360" y="28">On the host after an escape</text>
+  <text class="c t" x="608" y="28">Result</text>
+  <rect class="p" x="14" y="42" width="692" height="94" rx="7"/>
+  <rect class="p" x="14" y="148" width="692" height="94" rx="7"/>
+  <text class="g" x="28" y="64">No USER instruction</text>
+  <text class="g" x="28" y="170">USER 1001:1001</text>
+  <rect class="n" x="28" y="76" width="168" height="46" rx="5"/>
+  <text class="c t" x="112" y="94.5">root</text>
+  <text class="c g" x="112" y="113.5">UID 0</text>
+  <rect class="x" x="276" y="76" width="168" height="46" rx="5"/>
+  <text class="c t" x="360" y="94.5">root</text>
+  <text class="c g" x="360" y="113.5">UID 0</text>
+  <rect class="x" x="524" y="76" width="168" height="46" rx="5"/>
+  <text class="c rd" x="608" y="104">Full control of the host</text>
+  <path class="e er" d="M196 99L276 99" marker-end="url(#f-user-root-risk-ar)"/>
+  <path class="e er" d="M444 99L524 99" marker-end="url(#f-user-root-risk-ar)"/>
+  <text class="c s" x="236" y="92">Escape</text>
+  <rect class="n" x="28" y="182" width="168" height="46" rx="5"/>
+  <text class="c t" x="112" y="200.5">Regular user</text>
+  <text class="c g" x="112" y="219.5">UID 1001</text>
+  <rect class="n" x="276" y="182" width="168" height="46" rx="5"/>
+  <text class="c t" x="360" y="200.5">Regular user</text>
+  <text class="c g" x="360" y="219.5">UID 1001</text>
+  <rect class="n" x="524" y="182" width="168" height="46" rx="5"/>
+  <text class="c s" x="608" y="200.5">Limited privileges</text>
+  <text class="c s" x="608" y="219.5">Hard to control the host</text>
+  <path class="e" d="M196 205L276 205" marker-end="url(#f-user-root-risk-a)"/>
+  <path class="e" d="M444 205L524 205" marker-end="url(#f-user-root-risk-a)"/>
+  <text class="c s" x="236" y="198">Escape</text>
+</svg>

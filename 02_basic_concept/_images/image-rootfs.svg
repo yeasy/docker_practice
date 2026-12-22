@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" id="image-rootfs" role="img" aria-labelledby="image-rootfs-title image-rootfs-desc">
+  <title id="image-rootfs-title">镜像提供用户空间，内核由宿主机提供</title>
+  <desc id="image-rootfs-desc">镜像 ubuntu:24.04 和 nginx:1.30 分别为容器 A 和容器 B 提供 root 文件系统，其中有应用程序、工具、库和配置文件。两个容器和宿主机自己的程序都使用同一个宿主机内核，镜像中不包含内核。</desc>
+  <style>
+    #image-rootfs { max-width: 100%; height: auto }
+    #image-rootfs text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #image-rootfs .c { text-anchor: middle }
+    #image-rootfs .r { text-anchor: end }
+    #image-rootfs .s { font-size: 13px }
+    #image-rootfs .g { font-size: 12px; fill: #525252 }
+    #image-rootfs .t { font-weight: bold }
+    #image-rootfs .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #image-rootfs .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #image-rootfs .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #image-rootfs .b { fill: #EDF5FF; stroke: #4589FF }
+    #image-rootfs .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #image-rootfs .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #image-rootfs .u { fill: #F6F2FF; stroke: #A56EFF }
+    #image-rootfs .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #image-rootfs .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #image-rootfs .rd { fill: #A2191F }
+    #image-rootfs .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #image-rootfs .d { stroke-dasharray: 4 3 }
+    #image-rootfs .er { stroke: #FA4D56 }
+    #image-rootfs .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="image-rootfs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="image-rootfs-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="image-rootfs-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="356" fill="#FFFFFF"/>
+  <rect class="b" x="302" y="8" width="176" height="44" rx="5"/>
+  <text class="c t" x="390" y="27">镜像</text>
+  <text class="c mo" x="390" y="44">ubuntu:24.04</text>
+  <path class="e eb" d="M390 52L390 102"/>
+  <rect class="b" x="512" y="8" width="176" height="44" rx="5"/>
+  <text class="c t" x="600" y="27">镜像</text>
+  <text class="c mo" x="600" y="44">nginx:1.30</text>
+  <path class="e eb" d="M600 52L600 102"/>
+  <rect x="432.8" y="70.5" width="124.4" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="495" y="84.5">提供 root 文件系统</text>
+  <rect class="p" x="8" y="102" width="704" height="138" rx="6"/>
+  <text class="t" x="22" y="126">用户空间</text>
+  <path class="e eb" d="M390 100L390 133" marker-end="url(#image-rootfs-ab)"/>
+  <path class="e eb" d="M600 100L600 133" marker-end="url(#image-rootfs-ab)"/>
+  <rect class="n" x="108" y="134" width="164" height="96" rx="5"/>
+  <text class="c t" x="190" y="168">宿主机的程序</text>
+  <text class="c s" x="190" y="187">宿主机自己的</text>
+  <text class="c s" x="190" y="206">root 文件系统</text>
+  <rect class="b" x="295" y="134" width="190" height="96" rx="5"/>
+  <text class="c t" x="390" y="168">容器 A</text>
+  <text class="c s" x="390" y="187">应用程序、工具</text>
+  <text class="c s" x="390" y="206">库、配置文件</text>
+  <rect class="b" x="505" y="134" width="190" height="96" rx="5"/>
+  <text class="c t" x="600" y="168">容器 B</text>
+  <text class="c s" x="600" y="187">应用程序、工具</text>
+  <text class="c s" x="600" y="206">库、配置文件</text>
+  <path class="e" d="M190 240L190 278" marker-end="url(#image-rootfs-a)"/>
+  <path class="e" d="M390 240L390 278" marker-end="url(#image-rootfs-a)"/>
+  <path class="e" d="M600 240L600 278" marker-end="url(#image-rootfs-a)"/>
+  <text class="c g" x="290" y="264">系统调用</text>
+  <rect class="p" x="8" y="280" width="704" height="68" rx="6"/>
+  <text class="t" x="22" y="319">内核空间</text>
+  <rect class="n" x="129" y="292" width="566" height="44" rx="5"/>
+  <text class="c t" x="412" y="309.5">宿主机的 Linux 内核</text>
+  <text class="c s" x="412" y="328.5">所有容器共用，镜像中不包含</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="copy-on-write" role="img" aria-labelledby="copy-on-write-title copy-on-write-desc">
+  <title id="copy-on-write-title">读取、修改和删除文件时各层的变化</title>
+  <desc id="copy-on-write-desc">读取文件时，从容器层开始逐层向下查找，在镜像层 1 找到 a。修改文件时，把 b 从镜像层 2 复制到容器层后修改，镜像层中的原文件不变。删除文件时，在容器层创建 whiteout 文件，镜像层 1 中的 c 仍然存在，但容器中看不到。</desc>
+  <style>
+    #copy-on-write { max-width: 100%; height: auto }
+    #copy-on-write text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #copy-on-write .c { text-anchor: middle }
+    #copy-on-write .r { text-anchor: end }
+    #copy-on-write .s { font-size: 13px }
+    #copy-on-write .g { font-size: 12px; fill: #525252 }
+    #copy-on-write .t { font-weight: bold }
+    #copy-on-write .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #copy-on-write .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #copy-on-write .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #copy-on-write .b { fill: #EDF5FF; stroke: #4589FF }
+    #copy-on-write .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #copy-on-write .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #copy-on-write .u { fill: #F6F2FF; stroke: #A56EFF }
+    #copy-on-write .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #copy-on-write .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #copy-on-write .rd { fill: #A2191F }
+    #copy-on-write .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #copy-on-write .d { stroke-dasharray: 4 3 }
+    #copy-on-write .er { stroke: #FA4D56 }
+    #copy-on-write .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="copy-on-write-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="copy-on-write-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="copy-on-write-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="372" fill="#FFFFFF"/>
+  <text class="t" x="8" y="83">容器中看到</text>
+  <rect class="b" x="8" y="113" width="704" height="54" rx="5"/>
+  <text class="t" x="20" y="145">容器层（可写）</text>
+  <rect class="p" x="8" y="203" width="704" height="54" rx="5"/>
+  <text class="t" x="20" y="235">镜像层 2（只读）</text>
+  <rect class="p" x="8" y="269" width="704" height="54" rx="5"/>
+  <text class="t" x="20" y="301">镜像层 1（只读）</text>
+  <text class="c t" x="246" y="28">读取 a</text>
+  <rect class="n" x="172" y="61" width="148" height="34" rx="17"/>
+  <text class="c s" x="246" y="83">a</text>
+  <text class="c t" x="420" y="28">修改 b</text>
+  <rect class="n" x="346" y="61" width="148" height="34" rx="17"/>
+  <text class="c s" x="420" y="83">修改后的 b</text>
+  <text class="c t" x="594" y="28">删除 c</text>
+  <rect class="n" x="520" y="61" width="148" height="34" rx="17"/>
+  <text class="c s" x="594" y="83">没有 c</text>
+  <path class="e" d="M158 44L712 44"/>
+  <rect class="n" x="191" y="279" width="110" height="34" rx="5"/>
+  <text class="c" x="246" y="301">a</text>
+  <path class="e eb" d="M246 95L246 277" marker-end="url(#copy-on-write-ab)"/>
+  <rect x="203" y="130.5" width="86" height="19" fill="#EDF5FF"/>
+  <text class="c g" x="246" y="144.5">没有，向下找</text>
+  <rect x="203" y="220.5" width="86" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="246" y="234.5">没有，向下找</text>
+  <rect class="n" x="365" y="213" width="110" height="34" rx="5"/>
+  <text class="c" x="420" y="235">b</text>
+  <rect class="k" x="365" y="123" width="110" height="34" rx="5"/>
+  <text class="c" x="420" y="145">b（副本）</text>
+  <path class="e eb" d="M420 213L420 159" marker-end="url(#copy-on-write-ab)"/>
+  <text class="g" x="428" y="190">复制后修改</text>
+  <path class="e" d="M420 123L420 97" marker-end="url(#copy-on-write-a)"/>
+  <rect class="n" x="539" y="279" width="110" height="34" rx="5"/>
+  <text class="c" x="594" y="301">c</text>
+  <rect class="x" x="524" y="123" width="140" height="34" rx="5"/>
+  <text class="c" x="594" y="145">whiteout 文件</text>
+  <path class="e er d" d="M594 157L594 277" marker-end="url(#copy-on-write-ar)"/>
+  <rect x="551.1" y="220.5" width="85.8" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="594" y="234.5">遮住下层的 c</text>
+  <text class="c g" x="246" y="346">在最先找到的层停止</text>
+  <text class="c g" x="420" y="346">镜像层中的 b 不变</text>
+  <text class="c g" x="594" y="346">镜像层中的 c 仍占空间</text>
+</svg>

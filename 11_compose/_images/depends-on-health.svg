@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="384" viewBox="0 0 720 384" id="f-depends-on-health" role="img" aria-labelledby="f-depends-on-health-title f-depends-on-health-desc">
+  <title id="f-depends-on-health-title">depends_on 简写形式与 service_healthy 的启动时机</title>
+  <desc id="f-depends-on-health-desc">简写形式下，db 和 redis 的容器启动后 web 就启动，此时两者可能尚未就绪。使用 service_healthy 时，web 等到 db 和 redis 的健康检查都通过后才启动。</desc>
+  <style>
+    #f-depends-on-health { max-width: 100%; height: auto }
+    #f-depends-on-health text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-depends-on-health .c { text-anchor: middle }
+    #f-depends-on-health .r { text-anchor: end }
+    #f-depends-on-health .s { font-size: 13px }
+    #f-depends-on-health .g { font-size: 12px; fill: #525252 }
+    #f-depends-on-health .t { font-weight: bold }
+    #f-depends-on-health .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-depends-on-health .s.mo { font-size: 12.5px }
+    #f-depends-on-health .t.mo { font-size: 13px }
+    #f-depends-on-health .rd { font-size: 13px; fill: #A2191F }
+    #f-depends-on-health .st { text-decoration: line-through; fill: #525252 }
+    #f-depends-on-health .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-depends-on-health .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-depends-on-health .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-depends-on-health .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-depends-on-health .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-depends-on-health .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-depends-on-health .d { stroke-dasharray: 4 3 }
+    #f-depends-on-health .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-depends-on-health .er { stroke: #FA4D56 }
+    #f-depends-on-health .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-depends-on-health-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-depends-on-health-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-depends-on-health-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="384" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="160" rx="7"/>
+  <text class="t" x="28" y="37">简写形式</text>
+  <text class="r g mo" x="692" y="37">depends_on: [db, redis]</text>
+  <text class="t mo" x="28" y="75">db</text>
+  <rect class="n d" x="120" y="56" width="310" height="28" rx="4"/>
+  <text class="c g" x="275" y="75">启动中</text>
+  <rect class="b" x="430" y="56" width="262" height="28" rx="4"/>
+  <text class="c s" x="561" y="75">就绪</text>
+  <text class="t mo" x="28" y="113">redis</text>
+  <rect class="n d" x="120" y="94" width="180" height="28" rx="4"/>
+  <text class="c g" x="210" y="113">启动中</text>
+  <rect class="b" x="300" y="94" width="392" height="28" rx="4"/>
+  <text class="c s" x="496" y="113">就绪</text>
+  <text class="t mo" x="28" y="151">web</text>
+  <path class="e er d" d="M160 52L160 132"/>
+  <rect class="x" x="160" y="132" width="532" height="28" rx="4"/>
+  <text class="c rd" x="426" y="151">已启动，此时 db、redis 可能尚未就绪</text>
+  <rect class="p" x="14" y="184" width="692" height="160" rx="7"/>
+  <text class="t" x="28" y="209">service_healthy</text>
+  <text class="r g mo" x="692" y="209">condition: service_healthy</text>
+  <text class="t mo" x="28" y="247">db</text>
+  <rect class="n d" x="120" y="228" width="310" height="28" rx="4"/>
+  <text class="c g" x="275" y="247">启动中</text>
+  <rect class="b" x="430" y="228" width="262" height="28" rx="4"/>
+  <text class="c s" x="561" y="247">healthy</text>
+  <text class="t mo" x="28" y="285">redis</text>
+  <rect class="n d" x="120" y="266" width="180" height="28" rx="4"/>
+  <text class="c g" x="210" y="285">启动中</text>
+  <rect class="b" x="300" y="266" width="392" height="28" rx="4"/>
+  <text class="c s" x="365" y="285">healthy</text>
+  <text class="t mo" x="28" y="323">web</text>
+  <rect class="n d" x="120" y="304" width="310" height="28" rx="4"/>
+  <text class="c g" x="275" y="323">等待 db 和 redis 都为 healthy</text>
+  <path class="e eb d" d="M430 224L430 304"/>
+  <rect class="b" x="430" y="304" width="262" height="28" rx="4"/>
+  <text class="c s" x="561" y="323">启动</text>
+  <path class="e" d="M120 362L692 362" marker-end="url(#f-depends-on-health-a)"/>
+  <text class="g" x="28" y="367">时间</text>
+</svg>

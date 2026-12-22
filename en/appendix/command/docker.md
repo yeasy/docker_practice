@@ -84,11 +84,23 @@ The `config`, `node`, `secret`, `service`, and `stack` commands appear in the `d
 
 ### Docker Commands at a Glance
 
-The upper part of Figure A-1 shows the container lifecycle. The lower part groups common commands by the objects they act on.
+Figure A-1 shows how common commands create and transfer images and change the state of containers.
 
-![Docker command overview](../../_images/cmd_logic.svg)
+![build, pull, and load produce images, create and run make containers from them, start, stop, kill, pause, and unpause change container state, and rm removes containers](../_images/cmd_logic.svg)
 
-Figure A-1. Container lifecycle and common Docker commands.
+Figure A-1. How Docker commands relate to images, container states, and registries
+
+The following table groups other common commands by the objects they act on:
+
+| Object | Commands |
+|------|------|
+| Containers | `ps`, `logs`, `exec`, `attach`, `cp`, `diff`, `inspect`, `port`, `stats`, `top`, `rename`, `update`, `wait` |
+| Images | `images`, `history`, `inspect`, `tag`, `rmi` |
+| Builds | `buildx`, `bake`, `builder` |
+| Networks and volumes | `network`, `volume` |
+| Multi-container applications | `compose` |
+| Daemon | `info`, `version`, `events`, `system` |
+| Swarm clusters | `swarm`, `node`, `service`, `stack`, `secret`, `config` |
 
 ### References
 

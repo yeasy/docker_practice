@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="516" viewBox="0 0 720 516" id="k8s_architecture" role="img" aria-labelledby="k8s_architecture-title k8s_architecture-desc">
+  <title id="k8s_architecture-title">Kubernetes cluster architecture</title>
+  <desc id="k8s_architecture-desc">The control plane contains kube-apiserver, etcd, kube-controller-manager, and kube-scheduler. Every component works through kube-apiserver, the only one that reads and writes etcd. Each worker node runs a kubelet, a container runtime, and kube-proxy. The numbers follow a new Deployment: submit, store, create Pod objects, choose nodes, fetch Pod specifications, create containers.</desc>
+  <style>
+    #k8s_architecture { max-width: 100%; height: auto }
+    #k8s_architecture text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #k8s_architecture .c { text-anchor: middle }
+    #k8s_architecture .r { text-anchor: end }
+    #k8s_architecture .s { font-size: 13px }
+    #k8s_architecture .g { font-size: 12px; fill: #525252 }
+    #k8s_architecture .t { font-weight: bold }
+    #k8s_architecture .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #k8s_architecture .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #k8s_architecture .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #k8s_architecture .b { fill: #EDF5FF; stroke: #4589FF }
+    #k8s_architecture .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #k8s_architecture .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #k8s_architecture .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #k8s_architecture .d { stroke-dasharray: 4 3 }
+    #k8s_architecture .er { stroke: #FA4D56 }
+    #k8s_architecture .eb { stroke: #4589FF }
+    #k8s_architecture .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #k8s_architecture .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="k8s_architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="k8s_architecture-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="k8s_architecture-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="516" fill="#FFFFFF"/>
+  <rect class="n" x="22" y="15" width="160" height="46" rx="5"/>
+  <text class="c t" x="102" y="34.5">kubectl</text>
+  <text class="c g" x="102" y="51.5">① submits a Deployment</text>
+  <rect class="p" x="14" y="80" width="692" height="166" rx="6"/>
+  <text class="t s" x="78" y="101">Control plane</text>
+  <path class="e" d="M64 61L64 186" marker-end="url(#k8s_architecture-a)"/>
+  <rect class="n" x="118" y="110" width="188" height="48" rx="5"/>
+  <text class="c t" x="212" y="130.5">kube-controller-manager</text>
+  <text class="c g" x="212" y="147.5">③ creates Pod objects</text>
+  <rect class="n" x="322" y="110" width="168" height="48" rx="5"/>
+  <text class="c t" x="406" y="130.5">kube-scheduler</text>
+  <text class="c g" x="406" y="147.5">④ chooses a node</text>
+  <path class="n" d="M532 109A80 9 0 0 1 692 109V153A80 9 0 0 1 532 153Z"/>
+  <path class="n" style="fill:none" d="M532 109A80 9 0 0 0 692 109"/>
+  <text class="c t" x="612" y="135.5">etcd</text>
+  <text class="c g" x="612" y="152.5">② stores cluster state</text>
+  <rect class="k" x="28" y="186" width="664" height="46" rx="5"/>
+  <text class="c t" x="360" y="205.5">kube-apiserver</text>
+  <text class="c g" x="360" y="222.5">Every component reads and writes cluster state through it</text>
+  <path class="e" d="M212 186L212 158" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
+  <path class="e" d="M406 186L406 158" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
+  <path class="e" d="M612 186L612 162" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
+  <rect class="p" x="14" y="274" width="340" height="228" rx="6"/>
+  <text class="c t s" x="184" y="295">Worker node 1</text>
+  <path class="e" d="M100 232L100 310" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
+  <path class="e" d="M268 232L268 310" marker-end="url(#k8s_architecture-a)"/>
+  <rect class="n" x="28" y="310" width="144" height="48" rx="5"/>
+  <text class="c t" x="100" y="330.5">kubelet</text>
+  <text class="c g" x="100" y="347.5">⑤ gets the Pod spec</text>
+  <rect class="n" x="196" y="310" width="144" height="48" rx="5"/>
+  <text class="c t" x="268" y="330.5">kube-proxy</text>
+  <text class="c g" x="268" y="347.5">watches Services</text>
+  <path class="e" d="M100 358L100 386" marker-end="url(#k8s_architecture-a)"/>
+  <text class="g" x="109" y="376">CRI</text>
+  <path class="e" d="M268 358L268 386" marker-end="url(#k8s_architecture-a)"/>
+  <text class="g" x="277" y="376">updates</text>
+  <rect class="n" x="28" y="386" width="144" height="48" rx="5"/>
+  <text class="c t" x="100" y="406.5">Container runtime</text>
+  <text class="c g" x="100" y="423.5">⑥ creates containers</text>
+  <rect class="n" x="196" y="386" width="144" height="48" rx="5"/>
+  <text class="c t" x="268" y="406.5">Network rules</text>
+  <text class="c g" x="268" y="423.5">forward Service traffic</text>
+  <path class="e" d="M100 434L100 460" marker-end="url(#k8s_architecture-a)"/>
+  <path class="e" d="M268 434L268 460" marker-end="url(#k8s_architecture-a)"/>
+  <rect class="n" x="28" y="460" width="312" height="32" rx="5"/>
+  <rect class="m" x="36" y="465" width="88" height="22" rx="4"/>
+  <text class="c s" x="80" y="481">Pod</text>
+  <rect class="m" x="140" y="465" width="88" height="22" rx="4"/>
+  <text class="c s" x="184" y="481">Pod</text>
+  <rect class="m" x="244" y="465" width="88" height="22" rx="4"/>
+  <text class="c s" x="288" y="481">Pod</text>
+  <rect class="p" x="366" y="274" width="340" height="228" rx="6"/>
+  <text class="c t s" x="536" y="295">Worker node 2</text>
+  <path class="e" d="M452 232L452 310" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
+  <path class="e" d="M620 232L620 310" marker-end="url(#k8s_architecture-a)"/>
+  <rect class="n" x="380" y="310" width="144" height="48" rx="5"/>
+  <text class="c t" x="452" y="330.5">kubelet</text>
+  <text class="c g" x="452" y="347.5">⑤ gets the Pod spec</text>
+  <rect class="n" x="548" y="310" width="144" height="48" rx="5"/>
+  <text class="c t" x="620" y="330.5">kube-proxy</text>
+  <text class="c g" x="620" y="347.5">watches Services</text>
+  <path class="e" d="M452 358L452 386" marker-end="url(#k8s_architecture-a)"/>
+  <text class="g" x="461" y="376">CRI</text>
+  <path class="e" d="M620 358L620 386" marker-end="url(#k8s_architecture-a)"/>
+  <text class="g" x="629" y="376">updates</text>
+  <rect class="n" x="380" y="386" width="144" height="48" rx="5"/>
+  <text class="c t" x="452" y="406.5">Container runtime</text>
+  <text class="c g" x="452" y="423.5">⑥ creates containers</text>
+  <rect class="n" x="548" y="386" width="144" height="48" rx="5"/>
+  <text class="c t" x="620" y="406.5">Network rules</text>
+  <text class="c g" x="620" y="423.5">forward Service traffic</text>
+  <path class="e" d="M452 434L452 460" marker-end="url(#k8s_architecture-a)"/>
+  <path class="e" d="M620 434L620 460" marker-end="url(#k8s_architecture-a)"/>
+  <rect class="n" x="380" y="460" width="312" height="32" rx="5"/>
+  <rect class="m" x="388" y="465" width="88" height="22" rx="4"/>
+  <text class="c s" x="432" y="481">Pod</text>
+  <rect class="m" x="492" y="465" width="88" height="22" rx="4"/>
+  <text class="c s" x="536" y="481">Pod</text>
+  <rect class="m" x="596" y="465" width="88" height="22" rx="4"/>
+  <text class="c s" x="640" y="481">Pod</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="284" viewBox="0 0 720 284" id="docker-stop-timeline" role="img" aria-labelledby="docker-stop-timeline-title docker-stop-timeline-desc">
+  <title id="docker-stop-timeline-title">docker stop 与 docker kill 的时间过程</title>
+  <desc id="docker-stop-timeline-desc">docker stop 先向主进程发送停止信号，默认为 SIGTERM。主进程处理信号后在 10 秒内退出，容器停止；如果 10 秒后仍未退出，Docker 发送 SIGKILL 强制终止，状态为 Exited (137)。docker kill 默认直接发送 SIGKILL，容器立即停止，状态为 Exited (137)。</desc>
+  <style>
+    #docker-stop-timeline { max-width: 100%; height: auto }
+    #docker-stop-timeline text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #docker-stop-timeline .c { text-anchor: middle }
+    #docker-stop-timeline .r { text-anchor: end }
+    #docker-stop-timeline .s { font-size: 13px }
+    #docker-stop-timeline .g { font-size: 12px; fill: #525252 }
+    #docker-stop-timeline .t { font-weight: bold }
+    #docker-stop-timeline .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #docker-stop-timeline .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #docker-stop-timeline .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #docker-stop-timeline .b { fill: #EDF5FF; stroke: #4589FF }
+    #docker-stop-timeline .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #docker-stop-timeline .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #docker-stop-timeline .u { fill: #F6F2FF; stroke: #A56EFF }
+    #docker-stop-timeline .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #docker-stop-timeline .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #docker-stop-timeline .rd { fill: #A2191F }
+    #docker-stop-timeline .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #docker-stop-timeline .d { stroke-dasharray: 4 3 }
+    #docker-stop-timeline .er { stroke: #FA4D56 }
+    #docker-stop-timeline .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="docker-stop-timeline-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="docker-stop-timeline-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="docker-stop-timeline-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="284" fill="#FFFFFF"/>
+  <path class="e" d="M176 34L706 34" marker-end="url(#docker-stop-timeline-a)"/>
+  <path class="e" d="M190 29L190 39"/>
+  <text class="c g" x="190" y="22">0 秒</text>
+  <path class="e" d="M560 29L560 39"/>
+  <text class="c g" x="560" y="22">10 秒（默认超时）</text>
+  <path class="e d" d="M560 40V276"/>
+  <rect class="p" x="8" y="48" width="704" height="70" rx="6"/>
+  <text class="mo" x="20" y="79">docker stop</text>
+  <text class="g" x="20" y="98">主进程响应信号</text>
+  <rect class="p" x="8" y="126" width="704" height="70" rx="6"/>
+  <text class="mo" x="20" y="157">docker stop</text>
+  <text class="g" x="20" y="176">主进程没有响应</text>
+  <rect class="p" x="8" y="204" width="704" height="70" rx="6"/>
+  <text class="mo" x="20" y="235">docker kill</text>
+  <text class="g" x="20" y="254">强制停止</text>
+  <path class="e d" d="M560 40V194"/>
+  <rect class="b" x="190" y="78" width="130" height="30" rx="3"/>
+  <text class="c s" x="255" y="98">清理后退出</text>
+  <path class="e" d="M190 56V110" style="stroke-width:2"/>
+  <text class="s" x="196" y="68">停止信号，默认 SIGTERM</text>
+  <text class="s" x="330" y="98">容器停止，不必等满 10 秒</text>
+  <rect class="b" x="190" y="156" width="370" height="30" rx="3"/>
+  <text class="c s" x="375" y="176">仍在运行</text>
+  <path class="e" d="M190 134V188" style="stroke-width:2"/>
+  <text class="s" x="196" y="146">停止信号，默认 SIGTERM</text>
+  <path class="e er" d="M560 134V188" style="stroke-width:2"/>
+  <text class="s rd" x="566" y="146">SIGKILL</text>
+  <text class="mo" x="570" y="176">Exited (137)</text>
+  <path class="e er" d="M190 212V266" style="stroke-width:2"/>
+  <text class="s rd" x="196" y="224">SIGKILL</text>
+  <text class="s" x="200" y="254">立即停止</text>
+  <text class="mo" x="260" y="254">Exited (137)</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="318" viewBox="0 0 720 318" id="memory-usage" role="img" aria-labelledby="memory-usage-title memory-usage-desc">
+  <title id="memory-usage-title">虚拟机方案与 Docker 方案的内存分配</title>
+  <desc id="memory-usage-desc">一台 64GB 内存的服务器运行 3 个应用。虚拟机方案中，宿主机系统和 Hypervisor 约占 4GB，3 套客户机操作系统各约 2GB，每个应用约 18GB，合计约 54GB。Docker 方案中，宿主机系统和 Docker Engine 约占 4GB，3 个应用共享约 60GB。</desc>
+  <style>
+    #memory-usage { max-width: 100%; height: auto }
+    #memory-usage text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #memory-usage .c { text-anchor: middle }
+    #memory-usage .r { text-anchor: end }
+    #memory-usage .s { font-size: 13px }
+    #memory-usage .g { font-size: 12px; fill: #525252 }
+    #memory-usage .t { font-weight: bold }
+    #memory-usage .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #memory-usage .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #memory-usage .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #memory-usage .b { fill: #EDF5FF; stroke: #4589FF }
+    #memory-usage .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #memory-usage .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #memory-usage .u { fill: #F6F2FF; stroke: #A56EFF }
+    #memory-usage .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #memory-usage .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #memory-usage .rd { fill: #A2191F }
+    #memory-usage .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #memory-usage .d { stroke-dasharray: 4 3 }
+    #memory-usage .er { stroke: #FA4D56 }
+    #memory-usage .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="memory-usage-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="memory-usage-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="memory-usage-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="318" fill="#FFFFFF"/>
+  <text class="t" x="40" y="26">虚拟机方案</text>
+  <text class="r" x="680" y="26">应用可用：约 54GB</text>
+  <rect class="m" x="40" y="36" width="40" height="56" rx="0"/>
+  <text class="c" x="60" y="69">4</text>
+  <rect class="m" x="80" y="36" width="20" height="56" rx="0"/>
+  <text class="c" x="90" y="69">2</text>
+  <rect class="b" x="100" y="36" width="180" height="56" rx="0"/>
+  <text class="c" x="190" y="59.5">应用 1</text>
+  <text class="c" x="190" y="78.5">约 18GB</text>
+  <rect class="m" x="280" y="36" width="20" height="56" rx="0"/>
+  <text class="c" x="290" y="69">2</text>
+  <rect class="b" x="300" y="36" width="180" height="56" rx="0"/>
+  <text class="c" x="390" y="59.5">应用 2</text>
+  <text class="c" x="390" y="78.5">约 18GB</text>
+  <rect class="m" x="480" y="36" width="20" height="56" rx="0"/>
+  <text class="c" x="490" y="69">2</text>
+  <rect class="b" x="500" y="36" width="180" height="56" rx="0"/>
+  <text class="c" x="590" y="59.5">应用 3</text>
+  <text class="c" x="590" y="78.5">约 18GB</text>
+  <path class="e" d="M90 94L90 116"/>
+  <path class="e" d="M290 94L290 116"/>
+  <path class="e" d="M490 94L490 116"/>
+  <path class="e" d="M90 116L490 116"/>
+  <rect x="202" y="106.5" width="196" height="19" fill="#FFFFFF"/>
+  <text class="c g" x="300" y="120.5">3 套客户机操作系统，各约 2GB</text>
+  <path class="e" d="M60 94L60 134Q60 140 66 140L72 140"/>
+  <text class="g" x="78" y="144">宿主机系统和 Hypervisor，约 4GB</text>
+  <text class="t" x="40" y="184">Docker 方案</text>
+  <text class="r" x="680" y="184">应用可用：约 60GB</text>
+  <rect class="m" x="40" y="194" width="40" height="56" rx="0"/>
+  <text class="c" x="60" y="227">4</text>
+  <rect class="b" x="80" y="194" width="600" height="56" rx="0"/>
+  <text class="c" x="180" y="218">应用 1</text>
+  <text class="c" x="380" y="218">应用 2</text>
+  <text class="c" x="580" y="218">应用 3</text>
+  <text class="c s" x="380" y="238">按需共享，没有固定边界</text>
+  <path class="e" d="M60 252L60 258Q60 264 66 264L72 264"/>
+  <text class="g" x="78" y="268">宿主机系统和 Docker Engine，约 4GB</text>
+  <path class="e" d="M40 288L680 288"/>
+  <path class="e" d="M40 284L40 292"/>
+  <text class="c g" x="40" y="308">0GB</text>
+  <path class="e" d="M200 284L200 292"/>
+  <text class="c g" x="200" y="308">16GB</text>
+  <path class="e" d="M360 284L360 292"/>
+  <text class="c g" x="360" y="308">32GB</text>
+  <path class="e" d="M520 284L520 292"/>
+  <text class="c g" x="520" y="308">48GB</text>
+  <path class="e" d="M680 284L680 292"/>
+  <text class="c g" x="680" y="308">64GB</text>
+</svg>

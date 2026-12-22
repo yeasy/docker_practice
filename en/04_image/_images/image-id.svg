@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="image-id" role="img" aria-labelledby="image-id-title image-id-desc">
+  <title id="image-id-title">What the image ID is taken from</title>
+  <desc id="image-id-desc">The tag ubuntu:24.04 points to an image index. The index lists a manifest for each platform, such as linux/amd64 and linux/arm64, and each manifest points to the configuration and layers for that platform. With the containerd image store, the image ID is the digest of the index and matches the registry. With the classic image store, it is the digest of the configuration for the local platform.</desc>
+  <style>
+    #image-id { max-width: 100%; height: auto }
+    #image-id text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #image-id .c { text-anchor: middle }
+    #image-id .r { text-anchor: end }
+    #image-id .s { font-size: 13px }
+    #image-id .g { font-size: 12px; fill: #525252 }
+    #image-id .t { font-weight: bold }
+    #image-id .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #image-id .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #image-id .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #image-id .b { fill: #EDF5FF; stroke: #4589FF }
+    #image-id .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #image-id .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #image-id .u { fill: #F6F2FF; stroke: #A56EFF }
+    #image-id .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #image-id .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #image-id .rd { fill: #A2191F }
+    #image-id .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #image-id .d { stroke-dasharray: 4 3 }
+    #image-id .er { stroke: #FA4D56 }
+    #image-id .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="image-id-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="image-id-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="image-id-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="372" fill="#FFFFFF"/>
+  <rect class="m" x="187" y="11" width="170" height="34" rx="17"/>
+  <text class="c mo" x="272" y="33">ubuntu:24.04</text>
+  <text class="r t" x="176" y="33">Tag</text>
+  <path class="e" d="M272 45L272 76" marker-end="url(#image-id-a)"/>
+  <rect class="k" x="147" y="77" width="250" height="54" rx="5"/>
+  <text class="c t" x="272" y="99.5">Image index</text>
+  <text class="c g" x="272" y="118.5">lists a manifest for each platform</text>
+  <path class="e" d="M272 131L272 143Q272 149 266 149L144 149Q138 149 138 155L138 168" marker-end="url(#image-id-a)"/>
+  <path class="e" d="M272 131L272 143Q272 149 278 149L400 149Q406 149 406 155L406 168" marker-end="url(#image-id-a)"/>
+  <rect class="p" x="8" y="170" width="260" height="194" rx="6"/>
+  <text class="c mo" x="138" y="191">linux/amd64</text>
+  <rect class="n" x="20" y="201" width="236" height="46" rx="5"/>
+  <text class="c t" x="138" y="219.5">Image manifest</text>
+  <text class="c g" x="138" y="238.5">lists the config and layer digests</text>
+  <path class="e" d="M76 247L76 276" marker-end="url(#image-id-a)"/>
+  <path class="e" d="M200 247L200 278" marker-end="url(#image-id-a)"/>
+  <rect class="n" x="32" y="278" width="100" height="62" rx="4"/>
+  <rect class="n" x="26" y="284" width="100" height="62" rx="4"/>
+  <rect class="n" x="20" y="290" width="100" height="62" rx="4"/>
+  <text class="c t" x="70" y="317">Layers</text>
+  <text class="c g" x="70" y="335">file contents</text>
+  <rect class="u" x="144" y="280" width="112" height="74" rx="5"/>
+  <text class="c t" x="200" y="304">Configuration</text>
+  <text class="c g" x="200" y="322">(config)</text>
+  <text class="c g" x="200" y="340">command, etc.</text>
+  <rect class="p" x="276" y="170" width="260" height="194" rx="6"/>
+  <text class="c mo" x="406" y="191">linux/arm64</text>
+  <rect class="n" x="288" y="201" width="236" height="46" rx="5"/>
+  <text class="c t" x="406" y="219.5">Image manifest</text>
+  <text class="c g" x="406" y="238.5">lists the config and layer digests</text>
+  <path class="e" d="M344 247L344 276" marker-end="url(#image-id-a)"/>
+  <path class="e" d="M468 247L468 278" marker-end="url(#image-id-a)"/>
+  <rect class="n" x="300" y="278" width="100" height="62" rx="4"/>
+  <rect class="n" x="294" y="284" width="100" height="62" rx="4"/>
+  <rect class="n" x="288" y="290" width="100" height="62" rx="4"/>
+  <text class="c t" x="338" y="317">Layers</text>
+  <text class="c g" x="338" y="335">file contents</text>
+  <rect class="u" x="412" y="280" width="112" height="74" rx="5"/>
+  <text class="c t" x="468" y="304">Configuration</text>
+  <text class="c g" x="468" y="322">(config)</text>
+  <text class="c g" x="468" y="340">command, etc.</text>
+  <path class="e d" d="M399 104L556 104"/>
+  <path class="e d" d="M526 317L556 317"/>
+  <rect class="k" x="556" y="64" width="156" height="80" rx="5"/>
+  <text class="c t" x="634" y="90">Image ID</text>
+  <text class="c g" x="634" y="113">containerd image store:</text>
+  <text class="c g" x="634" y="131">digest of the index</text>
+  <rect class="u" x="556" y="277" width="156" height="80" rx="5"/>
+  <text class="c t" x="634" y="303">Image ID</text>
+  <text class="c g" x="634" y="326">classic image store: digest</text>
+  <text class="c g" x="634" y="344">of the local config</text>
+</svg>

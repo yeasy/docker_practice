@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" id="f-copy-on-write" role="img" aria-labelledby="f-copy-on-write-title f-copy-on-write-desc">
+  <title id="f-copy-on-write-title">修改只读层中的文件时，先复制到容器层</title>
+  <desc id="f-copy-on-write-desc">修改前，容器读取的是镜像层中的 nginx.conf。修改时，整个文件先复制到容器层，再在容器层修改，之后读取的都是容器层的版本。镜像层的原文件仍在，但被遮蔽。</desc>
+  <style>
+    #f-copy-on-write { max-width: 100%; height: auto }
+    #f-copy-on-write text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-copy-on-write .c { text-anchor: middle }
+    #f-copy-on-write .r { text-anchor: end }
+    #f-copy-on-write .s { font-size: 13px }
+    #f-copy-on-write .g { font-size: 12px; fill: #525252 }
+    #f-copy-on-write .t { font-weight: bold }
+    #f-copy-on-write .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-copy-on-write .s.mo { font-size: 12.5px }
+    #f-copy-on-write .t.mo { font-size: 13px }
+    #f-copy-on-write .rd { font-size: 13px; fill: #A2191F }
+    #f-copy-on-write .st { text-decoration: line-through; fill: #525252 }
+    #f-copy-on-write .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-copy-on-write .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-copy-on-write .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-copy-on-write .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-copy-on-write .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-copy-on-write .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-copy-on-write .d { stroke-dasharray: 4 3 }
+    #f-copy-on-write .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-copy-on-write .er { stroke: #FA4D56 }
+    #f-copy-on-write .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-copy-on-write-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-copy-on-write-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-copy-on-write-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="302" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="300" height="278" rx="7"/>
+  <text class="t" x="28" y="36">修改前</text>
+  <rect class="p" x="326" y="12" width="380" height="278" rx="7"/>
+  <text class="t" x="340" y="36">修改时和修改后</text>
+  <rect class="n" x="114" y="48" width="184" height="32" rx="16"/>
+  <text class="c s" x="206" y="69">容器读取</text>
+  <rect class="n d" x="114" y="116" width="184" height="54" rx="5"/>
+  <text class="c g" x="206" y="148">没有这个文件</text>
+  <rect class="n" x="114" y="220" width="184" height="54" rx="5"/>
+  <text class="c t mo" x="206" y="242.5">/etc/nginx/nginx.conf</text>
+  <text class="c g" x="206" y="261.5">原文件</text>
+  <text class="t" x="28" y="139">容器层</text>
+  <text class="g" x="28" y="157">读写</text>
+  <text class="t" x="28" y="243">镜像层</text>
+  <text class="g" x="28" y="261">只读</text>
+  <path class="e" d="M276 220L276 80" marker-end="url(#f-copy-on-write-a)"/>
+  <rect class="n" x="500" y="48" width="184" height="32" rx="16"/>
+  <text class="c s" x="592" y="69">容器读取</text>
+  <rect class="b" x="500" y="116" width="184" height="54" rx="5"/>
+  <text class="c t mo" x="592" y="138.5">/etc/nginx/nginx.conf</text>
+  <text class="c g" x="592" y="157.5">修改后的版本</text>
+  <rect class="n d" x="500" y="220" width="184" height="54" rx="5"/>
+  <text class="c t mo" x="592" y="242.5">/etc/nginx/nginx.conf</text>
+  <text class="c g" x="592" y="261.5">原文件仍在，但被遮蔽</text>
+  <path class="e eb" d="M592 220L592 170" marker-end="url(#f-copy-on-write-ab)"/>
+  <path class="e eb" d="M592 116L592 80" marker-end="url(#f-copy-on-write-ab)"/>
+  <circle class="n" cx="352" cy="195" r="10"/>
+  <text class="c g" x="352" y="199.5">1</text>
+  <text class="s" x="370" y="200">复制整个文件</text>
+  <circle class="n" cx="352" cy="143" r="10"/>
+  <text class="c g" x="352" y="147.5">2</text>
+  <text class="s" x="370" y="148">在容器层修改</text>
+  <circle class="n" cx="352" cy="98" r="10"/>
+  <text class="c g" x="352" y="102.5">3</text>
+  <text class="s" x="370" y="103">读取修改后的版本</text>
+</svg>

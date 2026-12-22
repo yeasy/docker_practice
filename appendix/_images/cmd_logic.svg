@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="544" viewBox="0 0 720 544" id="cmd_logic" role="img" aria-labelledby="cmd_logic-title cmd_logic-desc">
+  <title id="cmd_logic-title">Docker 命令与镜像、容器状态和 Registry 的关系</title>
+  <desc id="cmd_logic-desc">上半部分以镜像为中心：build 由 Dockerfile 构建镜像，pull 和 push 与 Registry 交换镜像，save、load 和 import 在镜像与 tar 包之间转换。下半部分是容器状态：create 得到已创建的容器，run 创建并启动，start、stop、kill、pause、unpause 改变状态，rm 删除已创建或已停止的容器；commit 把容器的修改保存为镜像，export 导出容器的文件系统。</desc>
+  <style>
+    #cmd_logic { max-width: 100%; height: auto }
+    #cmd_logic text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #cmd_logic .c { text-anchor: middle }
+    #cmd_logic .r { text-anchor: end }
+    #cmd_logic .s { font-size: 13px }
+    #cmd_logic .g { font-size: 12px; fill: #525252 }
+    #cmd_logic .t { font-weight: bold }
+    #cmd_logic .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #cmd_logic .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #cmd_logic .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #cmd_logic .b { fill: #EDF5FF; stroke: #4589FF }
+    #cmd_logic .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #cmd_logic .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #cmd_logic .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #cmd_logic .d { stroke-dasharray: 4 3 }
+    #cmd_logic .er { stroke: #FA4D56 }
+    #cmd_logic .eb { stroke: #4589FF }
+    #cmd_logic .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #cmd_logic .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="cmd_logic-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="cmd_logic-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="cmd_logic-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="544" fill="#FFFFFF"/>
+  <rect class="n" x="14" y="23" width="144" height="46" rx="5"/>
+  <text class="c t" x="86" y="42.5">Dockerfile</text>
+  <text class="c g" x="86" y="59.5">构建说明</text>
+  <rect class="n" x="285" y="25" width="150" height="130" rx="5"/>
+  <text class="c t" x="360" y="86.5">镜像</text>
+  <text class="c g" x="360" y="103.5">保存在本机</text>
+  <rect class="n" x="562" y="25" width="144" height="130" rx="5"/>
+  <text class="c t" x="634" y="58.5">Registry</text>
+  <text class="c g" x="634" y="75.5">如 Docker Hub</text>
+  <text class="c mo" x="634" y="112">login · logout</text>
+  <text class="c mo" x="634" y="130">search</text>
+  <rect class="n" x="14" y="101" width="144" height="54" rx="5"/>
+  <text class="c t" x="86" y="124.5">tar 包</text>
+  <text class="c g" x="86" y="141.5">离线传输</text>
+  <path class="e" d="M158 46L285 46" marker-end="url(#cmd_logic-a)"/>
+  <rect x="201" y="36.5" width="40" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="221" y="50.5">build</text>
+  <path class="e" d="M285 113L158 113" marker-end="url(#cmd_logic-a)"/>
+  <rect x="204.2" y="103.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="221" y="117.5">save</text>
+  <path class="e" d="M158 142L285 142" marker-end="url(#cmd_logic-a)"/>
+  <rect x="169" y="132.5" width="104" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="221" y="146.5">load / import</text>
+  <path class="e" d="M435 72L562 72" marker-end="url(#cmd_logic-a)"/>
+  <rect x="481.2" y="62.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="498" y="76.5">push</text>
+  <path class="e" d="M562 106L435 106" marker-end="url(#cmd_logic-a)"/>
+  <rect x="481.2" y="96.5" width="33.6" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="498" y="110.5">pull</text>
+  <rect class="p" x="14" y="216" width="692" height="314" rx="6"/>
+  <text class="t" x="28" y="238">容器</text>
+  <rect class="n" x="45" y="305" width="130" height="50" rx="25"/>
+  <text class="c t" x="110" y="326.5">已创建</text>
+  <text class="c mo" x="110" y="343.5">created</text>
+  <rect class="b" x="295" y="305" width="130" height="50" rx="25"/>
+  <text class="c t" x="360" y="326.5">运行中</text>
+  <text class="c mo" x="360" y="343.5">running</text>
+  <rect class="n" x="547" y="305" width="130" height="50" rx="25"/>
+  <text class="c t" x="612" y="326.5">已暂停</text>
+  <text class="c mo" x="612" y="343.5">paused</text>
+  <rect class="n" x="295" y="455" width="130" height="50" rx="25"/>
+  <text class="c t" x="360" y="476.5">已停止</text>
+  <text class="c mo" x="360" y="493.5">exited</text>
+  <rect class="n d" x="45" y="455" width="130" height="50" rx="25"/>
+  <text class="c t" x="110" y="485">已删除</text>
+  <path class="e" d="M320 155L320 180Q320 186 314 186L136 186Q130 186 130 192L130 305" marker-end="url(#cmd_logic-a)"/>
+  <rect x="201.8" y="176.5" width="46.4" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="225" y="190.5">create</text>
+  <path class="e" d="M360 155L360 305" marker-end="url(#cmd_logic-a)"/>
+  <rect x="346.4" y="242.5" width="27.2" height="19" fill="#F7F8FA"/>
+  <text class="c mo" x="360" y="256.5">run</text>
+  <path class="e" d="M470 216L470 192Q470 186 464 186L406 186Q400 186 400 180L400 155" marker-end="url(#cmd_logic-a)"/>
+  <rect x="446.8" y="176.5" width="46.4" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="470" y="190.5">commit</text>
+  <path class="e" d="M60 216L60 155" marker-end="url(#cmd_logic-a)"/>
+  <rect x="36.8" y="176.5" width="46.4" height="19" fill="#FFFFFF"/>
+  <text class="c mo" x="60" y="190.5">export</text>
+  <path class="e" d="M175 330L295 330" marker-end="url(#cmd_logic-a)"/>
+  <rect x="215" y="320.5" width="40" height="19" fill="#F7F8FA"/>
+  <text class="c mo" x="235" y="334.5">start</text>
+  <path class="e" d="M425 320L547 320" marker-end="url(#cmd_logic-a)"/>
+  <text class="c mo" x="486" y="312">pause</text>
+  <path class="e" d="M547 340L425 340" marker-end="url(#cmd_logic-a)"/>
+  <text class="c mo" x="486" y="356">unpause</text>
+  <path class="e" d="M335 355L335 455" marker-end="url(#cmd_logic-a)"/>
+  <text class="r mo" x="326" y="393">stop / kill</text>
+  <text class="r g" x="326" y="411">或主进程退出</text>
+  <path class="e" d="M385 455L385 355" marker-end="url(#cmd_logic-a)"/>
+  <text class="mo" x="394" y="393">start / restart</text>
+  <text class="g" x="394" y="411">或按重启策略启动</text>
+  <path class="e" d="M295 480L175 480" marker-end="url(#cmd_logic-a)"/>
+  <rect x="224.6" y="470.5" width="20.8" height="19" fill="#F7F8FA"/>
+  <text class="c mo" x="235" y="484.5">rm</text>
+  <path class="e" d="M110 355L110 455" marker-end="url(#cmd_logic-a)"/>
+  <rect x="99.6" y="395.5" width="20.8" height="19" fill="#F7F8FA"/>
+  <text class="c mo" x="110" y="409.5">rm</text>
+  <text class="g" x="476" y="452">run 等于 create 加 start</text>
+  <text class="g" x="476" y="472">stop 先发停止信号，超时后强制终止</text>
+  <text class="g" x="476" y="492">kill 默认立即强制终止</text>
+  <text class="g" x="476" y="512">删除运行中的容器须用 rm -f</text>
+</svg>

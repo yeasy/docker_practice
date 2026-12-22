@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="462" viewBox="0 0 720 462" id="docker-run-flow" role="img" aria-labelledby="docker-run-flow-title docker-run-flow-desc">
+  <title id="docker-run-flow-title">What docker run does</title>
+  <desc id="docker-run-flow-desc">For docker run ubuntu:24.04 /bin/echo, Docker checks whether the image is available locally and downloads it from the registry if not. It creates the container by adding a writable layer above the read-only image layers, and the status is Created. It then sets up networking: a virtual interface, an IP address, and a connection to the Docker bridge. It starts the container and runs the command, and the status is Up. When the command finishes, the container stops with status Exited (0).</desc>
+  <style>
+    #docker-run-flow { max-width: 100%; height: auto }
+    #docker-run-flow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #docker-run-flow .c { text-anchor: middle }
+    #docker-run-flow .r { text-anchor: end }
+    #docker-run-flow .s { font-size: 13px }
+    #docker-run-flow .g { font-size: 12px; fill: #525252 }
+    #docker-run-flow .t { font-weight: bold }
+    #docker-run-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #docker-run-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #docker-run-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #docker-run-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #docker-run-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #docker-run-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #docker-run-flow .u { fill: #F6F2FF; stroke: #A56EFF }
+    #docker-run-flow .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #docker-run-flow .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #docker-run-flow .rd { fill: #A2191F }
+    #docker-run-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #docker-run-flow .d { stroke-dasharray: 4 3 }
+    #docker-run-flow .er { stroke: #FA4D56 }
+    #docker-run-flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="docker-run-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="docker-run-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="docker-run-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="462" fill="#FFFFFF"/>
+  <rect class="n" x="8" y="10" width="364" height="36" rx="18"/>
+  <text class="c" x="190" y="33">docker run ubuntu:24.04 /bin/echo 'Hello'</text>
+  <path class="e" d="M190 46L190 66" marker-end="url(#docker-run-flow-a)"/>
+  <path class="n" d="M21.5294 67H358.471L372 90L358.471 113H21.5294L8 90Z"/>
+  <text class="c" x="190" y="95">1. Is ubuntu:24.04 available locally?</text>
+  <path class="e" d="M372 90L476 90" marker-end="url(#docker-run-flow-a)"/>
+  <rect x="413.6" y="80.5" width="20.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="424" y="94.5">no</text>
+  <rect class="n" x="478" y="70" width="232" height="40" rx="5"/>
+  <text class="c" x="594" y="95">Download from the registry</text>
+  <path class="e" d="M190 113L190 156" marker-end="url(#docker-run-flow-a)"/>
+  <text class="s" x="200" y="128">yes</text>
+  <path class="e" d="M594 110L594 130Q594 136 588 136L192 136" marker-end="url(#docker-run-flow-a)"/>
+  <rect class="n" x="8" y="158" width="364" height="60" rx="5"/>
+  <text class="c t" x="190" y="183.5">2. Create the container</text>
+  <text class="c s" x="190" y="202.5">read-only image layers + a new writable layer</text>
+  <path class="e" d="M190 218L190 237" marker-end="url(#docker-run-flow-a)"/>
+  <rect class="n" x="8" y="238" width="364" height="60" rx="5"/>
+  <text class="c t" x="190" y="263.5">3. Set up networking</text>
+  <text class="c s" x="190" y="282.5">virtual interface, IP address, Docker bridge</text>
+  <path class="e" d="M190 298L190 317" marker-end="url(#docker-run-flow-a)"/>
+  <rect class="k" x="8" y="318" width="364" height="60" rx="5"/>
+  <text class="c t" x="190" y="343.5">4. Start the container</text>
+  <text class="c s" x="190" y="362.5">run the given command, /bin/echo</text>
+  <path class="e" d="M190 378L190 397" marker-end="url(#docker-run-flow-a)"/>
+  <rect class="n" x="8" y="398" width="364" height="60" rx="5"/>
+  <text class="c t" x="190" y="423.5">5. The container stops</text>
+  <text class="c s" x="190" y="442.5">the command finished and the main process exited</text>
+  <text class="c g" x="594" y="170">Status in docker ps -a</text>
+  <rect class="m" x="478" y="182" width="232" height="116" rx="5"/>
+  <text class="c mo" x="594" y="245">Created</text>
+  <rect class="m" x="478" y="318" width="232" height="60" rx="5"/>
+  <text class="c mo" x="594" y="353">Up</text>
+  <rect class="m" x="478" y="398" width="232" height="60" rx="5"/>
+  <text class="c mo" x="594" y="433">Exited (0)</text>
+  <path class="e" d="M594 298L594 316" marker-end="url(#docker-run-flow-a)"/>
+  <path class="e" d="M594 378L594 396" marker-end="url(#docker-run-flow-a)"/>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" id="layer-download" role="img" aria-labelledby="layer-download-title layer-download-desc">
+  <title id="layer-download-title">What happens to each layer of nginx:1.30-alpine</title>
+  <desc id="layer-download-desc">nginx:1.30-alpine has 8 layers. Layer 1, 881fc932939e, is the same as the only layer of alpine:3.24. It is already on the local host, so Docker skips it. Layers 2 through 8 are not present and are downloaded.</desc>
+  <style>
+    #layer-download { max-width: 100%; height: auto }
+    #layer-download text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #layer-download .c { text-anchor: middle }
+    #layer-download .r { text-anchor: end }
+    #layer-download .s { font-size: 13px }
+    #layer-download .g { font-size: 12px; fill: #525252 }
+    #layer-download .t { font-weight: bold }
+    #layer-download .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #layer-download .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #layer-download .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #layer-download .b { fill: #EDF5FF; stroke: #4589FF }
+    #layer-download .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #layer-download .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #layer-download .u { fill: #F6F2FF; stroke: #A56EFF }
+    #layer-download .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #layer-download .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #layer-download .rd { fill: #A2191F }
+    #layer-download .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #layer-download .d { stroke-dasharray: 4 3 }
+    #layer-download .er { stroke: #FA4D56 }
+    #layer-download .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="layer-download-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="layer-download-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="layer-download-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="356" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="300" height="340" rx="6"/>
+  <text class="c t" x="158" y="31">Registry</text>
+  <text class="c g" x="158" y="50">the 8 layers of nginx:1.30-alpine</text>
+  <rect class="p" x="412" y="8" width="300" height="340" rx="6"/>
+  <text class="c t" x="562" y="31">Local host</text>
+  <text class="c g" x="562" y="50">alpine:3.24 was pulled earlier</text>
+  <rect class="m" x="22" y="295" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="313">Layer 1</text>
+  <text class="mo" x="102" y="313">881fc932939e</text>
+  <rect class="m" x="426" y="295" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="313">Layer 1</text>
+  <text class="mo" x="506" y="313">881fc932939e</text>
+  <text class="r s" x="686" y="313">present</text>
+  <text class="c g" x="360" y="313">same, skipped</text>
+  <rect class="n" x="22" y="254" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="272">Layer 2</text>
+  <text class="mo" x="102" y="272">4f92eff53a2d</text>
+  <rect class="b" x="426" y="254" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="272">Layer 2</text>
+  <text class="mo" x="506" y="272">4f92eff53a2d</text>
+  <text class="r s" x="686" y="272">downloaded</text>
+  <path class="e" d="M296 267L424 267" marker-end="url(#layer-download-a)"/>
+  <rect class="n" x="22" y="223" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="241">Layer 3</text>
+  <text class="mo" x="102" y="241">ef7bd89cd7e7</text>
+  <rect class="b" x="426" y="223" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="241">Layer 3</text>
+  <text class="mo" x="506" y="241">ef7bd89cd7e7</text>
+  <text class="r s" x="686" y="241">downloaded</text>
+  <path class="e" d="M296 236L424 236" marker-end="url(#layer-download-a)"/>
+  <rect class="n" x="22" y="192" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="210">Layer 4</text>
+  <text class="mo" x="102" y="210">bc6d69485e49</text>
+  <rect class="b" x="426" y="192" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="210">Layer 4</text>
+  <text class="mo" x="506" y="210">bc6d69485e49</text>
+  <text class="r s" x="686" y="210">downloaded</text>
+  <path class="e" d="M296 205L424 205" marker-end="url(#layer-download-a)"/>
+  <rect class="n" x="22" y="161" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="179">Layer 5</text>
+  <text class="mo" x="102" y="179">5f0600ea5adb</text>
+  <rect class="b" x="426" y="161" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="179">Layer 5</text>
+  <text class="mo" x="506" y="179">5f0600ea5adb</text>
+  <text class="r s" x="686" y="179">downloaded</text>
+  <path class="e" d="M296 174L424 174" marker-end="url(#layer-download-a)"/>
+  <rect class="n" x="22" y="130" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="148">Layer 6</text>
+  <text class="mo" x="102" y="148">c189d51be3ff</text>
+  <rect class="b" x="426" y="130" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="148">Layer 6</text>
+  <text class="mo" x="506" y="148">c189d51be3ff</text>
+  <text class="r s" x="686" y="148">downloaded</text>
+  <path class="e" d="M296 143L424 143" marker-end="url(#layer-download-a)"/>
+  <rect class="n" x="22" y="99" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="117">Layer 7</text>
+  <text class="mo" x="102" y="117">e38ccb9e5447</text>
+  <rect class="b" x="426" y="99" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="117">Layer 7</text>
+  <text class="mo" x="506" y="117">e38ccb9e5447</text>
+  <text class="r s" x="686" y="117">downloaded</text>
+  <path class="e" d="M296 112L424 112" marker-end="url(#layer-download-a)"/>
+  <rect class="n" x="22" y="68" width="272" height="26" rx="4"/>
+  <text class="s" x="34" y="86">Layer 8</text>
+  <text class="mo" x="102" y="86">39a3c6f8fe82</text>
+  <rect class="b" x="426" y="68" width="272" height="26" rx="4"/>
+  <text class="s" x="438" y="86">Layer 8</text>
+  <text class="mo" x="506" y="86">39a3c6f8fe82</text>
+  <text class="r s" x="686" y="86">downloaded</text>
+  <path class="e" d="M296 81L424 81" marker-end="url(#layer-download-a)"/>
+  <text class="c g" x="562" y="338">shared with alpine:3.24</text>
+</svg>

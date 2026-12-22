@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" id="f-volume-lifecycle" role="img" aria-labelledby="f-volume-lifecycle-title f-volume-lifecycle-desc">
+  <title id="f-volume-lifecycle-title">数据卷的生命周期独立于容器</title>
+  <desc id="f-volume-lifecycle-desc">容器 1 把数据卷 my-data 挂载到 /app/data 并写入数据；删除容器 1 后数据卷保留；容器 2 挂载同一个数据卷，可以继续使用原来的数据。</desc>
+  <style>
+    #f-volume-lifecycle { max-width: 100%; height: auto }
+    #f-volume-lifecycle text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-volume-lifecycle .c { text-anchor: middle }
+    #f-volume-lifecycle .r { text-anchor: end }
+    #f-volume-lifecycle .s { font-size: 13px }
+    #f-volume-lifecycle .g { font-size: 12px; fill: #525252 }
+    #f-volume-lifecycle .t { font-weight: bold }
+    #f-volume-lifecycle .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-volume-lifecycle .s.mo { font-size: 12.5px }
+    #f-volume-lifecycle .t.mo { font-size: 13px }
+    #f-volume-lifecycle .rd { font-size: 13px; fill: #A2191F }
+    #f-volume-lifecycle .st { text-decoration: line-through; fill: #525252 }
+    #f-volume-lifecycle .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-volume-lifecycle .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-volume-lifecycle .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-volume-lifecycle .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-volume-lifecycle .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-volume-lifecycle .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-volume-lifecycle .d { stroke-dasharray: 4 3 }
+    #f-volume-lifecycle .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-volume-lifecycle .er { stroke: #FA4D56 }
+    #f-volume-lifecycle .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-volume-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-volume-lifecycle-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-volume-lifecycle-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="250" fill="#FFFFFF"/>
+  <text class="c t" x="104" y="30">运行容器 1</text>
+  <text class="c t" x="360" y="30">删除容器 1</text>
+  <text class="c t" x="616" y="30">创建容器 2</text>
+  <rect class="n" x="14" y="46" width="180" height="74" rx="5"/>
+  <text class="t" x="26" y="68">容器 1</text>
+  <rect class="n" x="24" y="78" width="160" height="30" rx="5"/>
+  <text class="c s" x="104" y="98" xml:space="preserve">挂载点  /app/data</text>
+  <rect class="n d" x="270" y="46" width="180" height="74" rx="5"/>
+  <text class="c g" x="360" y="88">容器和可写层已删除</text>
+  <rect class="n" x="526" y="46" width="180" height="74" rx="5"/>
+  <text class="t" x="538" y="68">容器 2</text>
+  <rect class="n" x="536" y="78" width="160" height="30" rx="5"/>
+  <text class="c s" x="616" y="98" xml:space="preserve">挂载点  /app/data</text>
+  <path class="e" d="M194 83L270 83" marker-end="url(#f-volume-lifecycle-a)"/>
+  <text class="c g" x="232" y="75">docker rm</text>
+  <path class="e" d="M450 83L526 83" marker-end="url(#f-volume-lifecycle-a)"/>
+  <text class="c g" x="488" y="75">docker run</text>
+  <rect class="k" x="14" y="184" width="692" height="52" rx="5"/>
+  <text class="c t" x="360" y="205.5">数据卷 my-data</text>
+  <text class="c g" x="360" y="224.5">持久化数据始终在这里</text>
+  <path class="e eb" d="M104 184L104 108" marker-start="url(#f-volume-lifecycle-ab)" marker-end="url(#f-volume-lifecycle-ab)"/>
+  <path class="e eb" d="M616 184L616 108" marker-start="url(#f-volume-lifecycle-ab)" marker-end="url(#f-volume-lifecycle-ab)"/>
+  <rect x="86" y="140.5" width="36" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="104" y="154.5">写入</text>
+  <rect x="585" y="140.5" width="62" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="616" y="154.5">继续读写</text>
+</svg>

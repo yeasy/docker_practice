@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="f-network-isolation" role="img" aria-labelledby="f-network-isolation-title f-network-isolation-desc">
+  <title id="f-network-isolation-title">Two networks separate the frontend from the database</title>
+  <desc id="f-network-isolation-desc">The load balancer and two web servers are only on the frontend network, and the database and Redis are only on the backend network. The API server is on both and is the only path between them. The web servers cannot reach the database directly.</desc>
+  <style>
+    #f-network-isolation { max-width: 100%; height: auto }
+    #f-network-isolation text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-network-isolation .c { text-anchor: middle }
+    #f-network-isolation .r { text-anchor: end }
+    #f-network-isolation .s { font-size: 13px }
+    #f-network-isolation .g { font-size: 12px; fill: #525252 }
+    #f-network-isolation .t { font-weight: bold }
+    #f-network-isolation .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-network-isolation .s.mo { font-size: 12.5px }
+    #f-network-isolation .t.mo { font-size: 13px }
+    #f-network-isolation .rd { font-size: 13px; fill: #A2191F }
+    #f-network-isolation .st { text-decoration: line-through; fill: #525252 }
+    #f-network-isolation .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-network-isolation .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-network-isolation .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-network-isolation .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-network-isolation .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-network-isolation .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-network-isolation .d { stroke-dasharray: 4 3 }
+    #f-network-isolation .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-network-isolation .er { stroke: #FA4D56 }
+    #f-network-isolation .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-network-isolation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-network-isolation-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-network-isolation-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="276" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="400" height="198" rx="7"/>
+  <text class="t" x="28" y="36">frontend network</text>
+  <rect class="p" x="442" y="12" width="264" height="198" rx="7"/>
+  <text class="r t" x="692" y="36">backend network</text>
+  <rect class="n" x="28" y="100" width="112" height="48" rx="5"/>
+  <text class="c t" x="84" y="129">Load balancer</text>
+  <rect class="n" x="192" y="60" width="106" height="46" rx="5"/>
+  <text class="c t" x="245" y="88">Web server 1</text>
+  <rect class="n" x="192" y="142" width="106" height="46" rx="5"/>
+  <text class="c t" x="245" y="170">Web server 2</text>
+  <rect class="k" x="352" y="86" width="152" height="76" rx="5"/>
+  <text class="c t" x="428" y="119.5">API server</text>
+  <text class="c g" x="428" y="138.5">On both networks</text>
+  <rect class="n" x="572" y="142" width="120" height="46" rx="5"/>
+  <text class="c t" x="632" y="170">Database</text>
+  <rect class="n" x="572" y="60" width="120" height="46" rx="5"/>
+  <text class="c t" x="632" y="88">Redis cache</text>
+  <path class="e" d="M140 124L160 124Q166 124 166 118L166 89Q166 83 172 83L192 83" marker-end="url(#f-network-isolation-a)"/>
+  <path class="e" d="M298 83L319 83Q325 83 325 89L325 118Q325 124 331 124L352 124" marker-end="url(#f-network-isolation-a)"/>
+  <path class="e" d="M140 124L160 124Q166 124 166 130L166 159Q166 165 172 165L192 165" marker-end="url(#f-network-isolation-a)"/>
+  <path class="e" d="M298 165L319 165Q325 165 325 159L325 130Q325 124 331 124L352 124" marker-end="url(#f-network-isolation-a)"/>
+  <path class="e" d="M504 124L532 124Q538 124 538 130L538 159Q538 165 544 165L572 165" marker-end="url(#f-network-isolation-a)"/>
+  <path class="e" d="M504 124L532 124Q538 124 538 118L538 89Q538 83 544 83L572 83" marker-end="url(#f-network-isolation-a)"/>
+  <path class="e er d" d="M245 188L245 236Q245 242 251 242L626 242Q632 242 632 236L632 188" marker-end="url(#f-network-isolation-ar)"/>
+  <rect x="313" y="232.5" width="250" height="19" fill="#FFFFFF"/>
+  <text class="c rd" x="438" y="246.5">No shared network, so no direct access</text>
+</svg>

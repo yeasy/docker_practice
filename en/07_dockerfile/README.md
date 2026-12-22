@@ -25,7 +25,7 @@ A Dockerfile specifies the order in which commands run and also determines which
 
 A typical Dockerfile identifies the base image, provides metadata, describes file system changes, and specifies how to start the container. [Section 4.5](../04_image/4.5_build.md) covers `FROM`, which sets the base image.
 
-Comments start with `#` and must be on their own line. A `#` after an instruction is treated as an argument, so `COPY . . # copy source` breaks the build. The shell forms of `RUN` and `CMD` are exceptions because the shell treats a trailing `#` as a comment.
+Comments start with `#` and must be on their own line. A `#` after an instruction is treated as an argument, so `COPY . . # copy source` breaks the build. The shell forms of `RUN`, `CMD`, and `ENTRYPOINT` are exceptions because the shell treats a trailing `#` as a comment.
 
 The repository contains a [complete sample Dockerfile](https://github.com/yeasy/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile) that you can validate with `docker buildx build --check`, along with its companion `index.html` file. The example uses `scratch`, so the structural check does not need to resolve remote base image metadata. Tests ensure that the code block below matches the file.
 

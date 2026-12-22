@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" id="f-mnt-namespace" role="img" aria-labelledby="f-mnt-namespace-title f-mnt-namespace-desc">
+  <title id="f-mnt-namespace-title">The root directory of a container is a directory on the host</title>
+  <desc id="f-mnt-namespace-desc">The host directory /var/lib/docker/overlay2/&lt;ID&gt;/merged/ becomes the container’s root directory, /. The bin, home, and var directories in the container are inside that directory and are unrelated to the host directories with the same names.</desc>
+  <style>
+    #f-mnt-namespace { max-width: 100%; height: auto }
+    #f-mnt-namespace text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-mnt-namespace .c { text-anchor: middle }
+    #f-mnt-namespace .r { text-anchor: end }
+    #f-mnt-namespace .s { font-size: 13px }
+    #f-mnt-namespace .g { font-size: 12px; fill: #525252 }
+    #f-mnt-namespace .t { font-weight: bold }
+    #f-mnt-namespace .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-mnt-namespace .s.mo { font-size: 12.5px }
+    #f-mnt-namespace .t.mo { font-size: 13px }
+    #f-mnt-namespace .rd { font-size: 13px; fill: #A2191F }
+    #f-mnt-namespace .st { text-decoration: line-through; fill: #525252 }
+    #f-mnt-namespace .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-mnt-namespace .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-mnt-namespace .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-mnt-namespace .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-mnt-namespace .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-mnt-namespace .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-mnt-namespace .d { stroke-dasharray: 4 3 }
+    #f-mnt-namespace .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-mnt-namespace .er { stroke: #FA4D56 }
+    #f-mnt-namespace .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-mnt-namespace-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-mnt-namespace-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-mnt-namespace-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="286" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="336" height="262" rx="7"/>
+  <text class="t" x="28" y="36">Host file system</text>
+  <rect class="p" x="454" y="12" width="252" height="262" rx="7"/>
+  <text class="t" x="468" y="36">File system in the container</text>
+  <text class="s mo" x="32" y="64">/</text>
+  <path class="e" d="M36 69L36 86"/>
+  <path class="e" d="M36 86L46 86"/>
+  <text class="s mo" x="50" y="90">bin/</text>
+  <path class="e" d="M36 86L36 112"/>
+  <path class="e" d="M36 112L46 112"/>
+  <text class="s mo" x="50" y="116">home/</text>
+  <path class="e" d="M36 112L36 138"/>
+  <path class="e" d="M36 138L46 138"/>
+  <text class="s mo" x="50" y="142">var/lib/docker/overlay2/</text>
+  <rect class="b" x="66" y="152" width="270" height="110" rx="5"/>
+  <path class="e" d="M54 147L54 167"/>
+  <path class="e" d="M54 167L66 167"/>
+  <text class="t mo" x="80" y="172">&lt;ID&gt;/merged/</text>
+  <path class="e" d="M88 176L88 192"/>
+  <path class="e" d="M88 192L98 192"/>
+  <text class="s mo" x="104" y="196">bin/</text>
+  <path class="e" d="M88 192L88 214"/>
+  <path class="e" d="M88 214L98 214"/>
+  <text class="s mo" x="104" y="218">home/</text>
+  <path class="e" d="M88 214L88 236"/>
+  <path class="e" d="M88 236L98 236"/>
+  <text class="s mo" x="104" y="240">var/</text>
+  <rect class="b" x="468" y="152" width="224" height="110" rx="5"/>
+  <text class="t mo" x="482" y="172">/</text>
+  <path class="e" d="M490 176L490 192"/>
+  <path class="e" d="M490 192L500 192"/>
+  <text class="s mo" x="506" y="196">bin/</text>
+  <path class="e" d="M490 192L490 214"/>
+  <path class="e" d="M490 214L500 214"/>
+  <text class="s mo" x="506" y="218">home/</text>
+  <path class="e" d="M490 214L490 236"/>
+  <path class="e" d="M490 236L500 236"/>
+  <text class="s mo" x="506" y="240">var/</text>
+  <path class="e eb" d="M336 207L468 207" marker-end="url(#f-mnt-namespace-ab)"/>
+  <text class="c s" x="402" y="179.5">becomes the</text>
+  <text class="c s" x="402" y="196.5">root directory</text>
+  <text class="c g" x="580" y="91.5">The host root and other</text>
+  <text class="c g" x="580" y="110.5">directories are not visible</text>
+</svg>

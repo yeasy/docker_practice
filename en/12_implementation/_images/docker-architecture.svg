@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" id="f-docker-architecture" role="img" aria-labelledby="f-docker-architecture-title f-docker-architecture-desc">
+  <title id="f-docker-architecture-title">Docker components and how they call each other</title>
+  <desc id="f-docker-architecture-desc">The Docker CLI sends API requests to dockerd, which calls containerd over gRPC. containerd starts one shim per container. The shim calls runc to create the container process. runc then exits, while the shim keeps the container’s I/O open and reports its exit status.</desc>
+  <style>
+    #f-docker-architecture { max-width: 100%; height: auto }
+    #f-docker-architecture text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-docker-architecture .c { text-anchor: middle }
+    #f-docker-architecture .r { text-anchor: end }
+    #f-docker-architecture .s { font-size: 13px }
+    #f-docker-architecture .g { font-size: 12px; fill: #525252 }
+    #f-docker-architecture .t { font-weight: bold }
+    #f-docker-architecture .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-docker-architecture .s.mo { font-size: 12.5px }
+    #f-docker-architecture .t.mo { font-size: 13px }
+    #f-docker-architecture .rd { font-size: 13px; fill: #A2191F }
+    #f-docker-architecture .st { text-decoration: line-through; fill: #525252 }
+    #f-docker-architecture .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-docker-architecture .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-docker-architecture .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-docker-architecture .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-docker-architecture .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-docker-architecture .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-docker-architecture .d { stroke-dasharray: 4 3 }
+    #f-docker-architecture .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-docker-architecture .er { stroke: #FA4D56 }
+    #f-docker-architecture .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-docker-architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-docker-architecture-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-docker-architecture-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="344" fill="#FFFFFF"/>
+  <rect class="n" x="14" y="12" width="190" height="58" rx="5"/>
+  <text class="c t" x="109" y="36.5">Docker CLI</text>
+  <text class="c g" x="109" y="55.5">Client</text>
+  <rect class="n" x="14" y="128" width="190" height="72" rx="5"/>
+  <text class="c t" x="109" y="151">dockerd</text>
+  <text class="c g" x="109" y="169">Daemon for images,</text>
+  <text class="c g" x="109" y="187">containers, networks, volumes</text>
+  <rect class="n" x="14" y="262" width="190" height="70" rx="5"/>
+  <text class="c t" x="109" y="284">containerd</text>
+  <text class="c g" x="109" y="302">High-level runtime for</text>
+  <text class="c g" x="109" y="320">container lifecycle, images</text>
+  <path class="e" d="M109 70L109 128" marker-end="url(#f-docker-architecture-a)"/>
+  <rect x="65.39" y="89.5" width="87.22" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="109" y="103.5">API request</text>
+  <path class="e" d="M109 200L109 262" marker-end="url(#f-docker-architecture-a)"/>
+  <rect x="72.41" y="221.5" width="73.18" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="109" y="235.5">gRPC call</text>
+  <rect class="p" x="268" y="12" width="438" height="320" rx="7"/>
+  <text class="t" x="282" y="36">One shim for each container</text>
+  <rect class="n" x="306" y="52" width="386" height="124" rx="5"/>
+  <rect class="n" x="320" y="72" width="104" height="52" rx="5"/>
+  <text class="c t" x="372" y="103">shim</text>
+  <rect class="n d" x="460" y="72" width="88" height="52" rx="5"/>
+  <text class="c t" x="504" y="93.5">runc</text>
+  <text class="c g" x="504" y="112.5">Then exits</text>
+  <rect class="b" x="584" y="72" width="94" height="52" rx="5"/>
+  <text class="c t" x="631" y="93.5">Container 1</text>
+  <text class="c g" x="631" y="112.5">Process</text>
+  <path class="e" d="M424 98L460 98" marker-end="url(#f-docker-architecture-a)"/>
+  <path class="e" d="M548 98L584 98" marker-end="url(#f-docker-architecture-a)"/>
+  <text class="c g" x="442" y="90">Calls</text>
+  <text class="c g" x="566" y="90">Starts</text>
+  <path class="e" d="M372 124L372 144Q372 150 378 150L625 150Q631 150 631 144L631 124" marker-start="url(#f-docker-architecture-a)" marker-end="url(#f-docker-architecture-a)"/>
+  <rect x="415.27" y="140.5" width="171.46" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="501" y="154.5">Keeps I/O, watches exit</text>
+  <path class="e" d="M204 297L232 297Q238 297 238 291L238 104Q238 98 244 98L320 98" marker-end="url(#f-docker-architecture-a)"/>
+  <rect class="n" x="306" y="196" width="386" height="124" rx="5"/>
+  <rect class="n" x="320" y="216" width="104" height="52" rx="5"/>
+  <text class="c t" x="372" y="247">shim</text>
+  <rect class="n d" x="460" y="216" width="88" height="52" rx="5"/>
+  <text class="c t" x="504" y="237.5">runc</text>
+  <text class="c g" x="504" y="256.5">Then exits</text>
+  <rect class="b" x="584" y="216" width="94" height="52" rx="5"/>
+  <text class="c t" x="631" y="237.5">Container 2</text>
+  <text class="c g" x="631" y="256.5">Process</text>
+  <path class="e" d="M424 242L460 242" marker-end="url(#f-docker-architecture-a)"/>
+  <path class="e" d="M548 242L584 242" marker-end="url(#f-docker-architecture-a)"/>
+  <text class="c g" x="442" y="234">Calls</text>
+  <text class="c g" x="566" y="234">Starts</text>
+  <path class="e" d="M372 268L372 288Q372 294 378 294L625 294Q631 294 631 288L631 268" marker-start="url(#f-docker-architecture-a)" marker-end="url(#f-docker-architecture-a)"/>
+  <rect x="415.27" y="284.5" width="171.46" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="501" y="298.5">Keeps I/O, watches exit</text>
+  <path class="e" d="M204 297L232 297Q238 297 238 291L238 248Q238 242 244 242L320 242" marker-end="url(#f-docker-architecture-a)"/>
+  <rect x="217" y="160.5" width="42" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="238" y="174.5">Starts</text>
+</svg>

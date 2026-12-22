@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" id="f-types-of-mounts" role="img" aria-labelledby="f-types-of-mounts-title f-types-of-mounts-desc">
+  <title id="f-types-of-mounts-title">绑定挂载、数据卷和 tmpfs 的数据位置</title>
+  <desc id="f-types-of-mounts-desc">容器内的三个挂载点分别来自宿主机：绑定挂载使用宿主机文件系统中的任意路径，数据卷使用 Docker 管理的目录，tmpfs 使用内存。没有挂载的路径写入容器可写层，随容器删除。</desc>
+  <style>
+    #f-types-of-mounts { max-width: 100%; height: auto }
+    #f-types-of-mounts text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-types-of-mounts .c { text-anchor: middle }
+    #f-types-of-mounts .r { text-anchor: end }
+    #f-types-of-mounts .s { font-size: 13px }
+    #f-types-of-mounts .g { font-size: 12px; fill: #525252 }
+    #f-types-of-mounts .t { font-weight: bold }
+    #f-types-of-mounts .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-types-of-mounts .s.mo { font-size: 12.5px }
+    #f-types-of-mounts .t.mo { font-size: 13px }
+    #f-types-of-mounts .rd { font-size: 13px; fill: #A2191F }
+    #f-types-of-mounts .st { text-decoration: line-through; fill: #525252 }
+    #f-types-of-mounts .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-types-of-mounts .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-types-of-mounts .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-types-of-mounts .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-types-of-mounts .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-types-of-mounts .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-types-of-mounts .d { stroke-dasharray: 4 3 }
+    #f-types-of-mounts .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-types-of-mounts .er { stroke: #FA4D56 }
+    #f-types-of-mounts .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-types-of-mounts-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-types-of-mounts-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-types-of-mounts-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="420" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="396" rx="7"/>
+  <text class="t" x="28" y="36">宿主机</text>
+  <rect class="n" x="28" y="46" width="664" height="130" rx="5"/>
+  <text class="t" x="42" y="71">容器</text>
+  <rect class="n d" x="124" y="56" width="554" height="32" rx="5"/>
+  <text class="c g" x="401" y="77">可写层：没有挂载的路径写入这里，随容器删除</text>
+  <rect class="n" x="42" y="104" width="200" height="54" rx="5"/>
+  <text class="c s" x="142" y="126.5">挂载点</text>
+  <text class="c g mo" x="142" y="145.5">/usr/share/nginx/html</text>
+  <rect class="n" x="260" y="104" width="200" height="54" rx="5"/>
+  <text class="c s" x="360" y="126.5">挂载点</text>
+  <text class="c g mo" x="360" y="145.5">/data</text>
+  <rect class="n" x="478" y="104" width="200" height="54" rx="5"/>
+  <text class="c s" x="578" y="126.5">挂载点</text>
+  <text class="c g mo" x="578" y="145.5">/run</text>
+  <rect class="n" x="28" y="262" width="446" height="132" rx="5"/>
+  <text class="t" x="42" y="384">宿主机文件系统</text>
+  <rect class="n" x="486" y="262" width="206" height="132" rx="5"/>
+  <text class="t" x="500" y="384">宿主机内存</text>
+  <rect class="b" x="42" y="276" width="200" height="82" rx="5"/>
+  <text class="c t" x="142" y="312.5">任意路径</text>
+  <text class="c g mo" x="142" y="331.5">/home/user/code</text>
+  <rect class="b" x="260" y="276" width="200" height="82" rx="5"/>
+  <text class="c t" x="360" y="303">Docker 管理的目录</text>
+  <text class="c g mo" x="360" y="322">/var/lib/docker/</text>
+  <text class="c g mo" x="360" y="341">volumes/my-vol/_data</text>
+  <rect class="b" x="498" y="276" width="182" height="82" rx="5"/>
+  <text class="c t" x="589" y="312.5">tmpfs</text>
+  <text class="c g" x="589" y="331.5">容器停止后数据丢失</text>
+  <path class="e eb" d="M142 276L142 158" marker-end="url(#f-types-of-mounts-ab)"/>
+  <rect x="111" y="209.5" width="62" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="142" y="223.5">绑定挂载</text>
+  <path class="e eb" d="M360 276L360 158" marker-end="url(#f-types-of-mounts-ab)"/>
+  <rect x="335.5" y="209.5" width="49" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="360" y="223.5">数据卷</text>
+  <path class="e eb" d="M578 276L578 158" marker-end="url(#f-types-of-mounts-ab)"/>
+  <rect x="538.94" y="209.5" width="78.12" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="578" y="223.5">tmpfs 挂载</text>
+</svg>

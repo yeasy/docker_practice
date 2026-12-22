@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="718" viewBox="0 0 720 718" id="learning-roadmap" role="img" aria-labelledby="learning-roadmap-title learning-roadmap-desc">
+  <title id="learning-roadmap-title">Suggested learning order</title>
+  <desc id="learning-roadmap-desc">The learning order from top to bottom: basic concepts; Dockerfiles and image builds; data management, networking, and Docker Compose in parallel; hands-on projects; container security, performance, and monitoring in parallel; production environments; and then Kubernetes fundamentals, advanced Kubernetes, and enterprise platform design.</desc>
+  <style>
+    #learning-roadmap { max-width: 100%; height: auto }
+    #learning-roadmap text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #learning-roadmap .c { text-anchor: middle }
+    #learning-roadmap .r { text-anchor: end }
+    #learning-roadmap .s { font-size: 13px }
+    #learning-roadmap .g { font-size: 12px; fill: #525252 }
+    #learning-roadmap .t { font-weight: bold }
+    #learning-roadmap .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #learning-roadmap .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #learning-roadmap .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #learning-roadmap .b { fill: #EDF5FF; stroke: #4589FF }
+    #learning-roadmap .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #learning-roadmap .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #learning-roadmap .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #learning-roadmap .d { stroke-dasharray: 4 3 }
+    #learning-roadmap .er { stroke: #FA4D56 }
+    #learning-roadmap .eb { stroke: #4589FF }
+    #learning-roadmap .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #learning-roadmap .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="learning-roadmap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="learning-roadmap-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="learning-roadmap-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="718" fill="#FFFFFF"/>
+  <rect class="n" x="130" y="14" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="35.5">Basic concepts</text>
+  <text class="c g" x="360" y="52.5">containers vs. VMs · three core concepts · basic commands</text>
+  <path class="e" d="M360 64L360 90" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="n" x="130" y="90" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="111.5">Dockerfiles and image builds</text>
+  <text class="c g" x="360" y="128.5">instructions · multi-stage builds · image optimization</text>
+  <path class="e" d="M360 140L360 147Q360 153 354 153L130 153Q124 153 124 159L124 166" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M360 140L360 166" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M360 140L360 147Q360 153 366 153L590 153Q596 153 596 159L596 166" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="b" x="14" y="166" width="220" height="66" rx="5"/>
+  <text class="c t" x="124" y="195.5">Data management</text>
+  <text class="c g" x="124" y="212.5">volumes · bind mounts · tmpfs</text>
+  <rect class="b" x="250" y="166" width="220" height="66" rx="5"/>
+  <text class="c t" x="360" y="195.5">Networking</text>
+  <text class="c g" x="360" y="212.5">bridge · overlay · custom networks</text>
+  <rect class="b" x="486" y="166" width="220" height="66" rx="5"/>
+  <text class="c t" x="596" y="187">Docker Compose</text>
+  <text class="c g" x="596" y="204">YAML · multi-container apps</text>
+  <text class="c g" x="596" y="221">development workflows</text>
+  <path class="e" d="M124 232L124 239Q124 245 130 245L354 245Q360 245 360 251L360 258" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M360 232L360 258" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M596 232L596 239Q596 245 590 245L366 245Q360 245 360 251L360 258" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="n" x="130" y="258" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="279.5">Hands-on projects</text>
+  <text class="c g" x="360" y="296.5">web apps · databases · microservices · local dev environments</text>
+  <path class="e" d="M360 308L360 315Q360 321 354 321L130 321Q124 321 124 327L124 334" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M360 308L360 334" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M360 308L360 315Q360 321 366 321L590 321Q596 321 596 327L596 334" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="b" x="14" y="334" width="220" height="66" rx="5"/>
+  <text class="c t" x="124" y="355">Container security</text>
+  <text class="c g" x="124" y="372">scanning · vulnerabilities</text>
+  <text class="c g" x="124" y="389">image signing · SBOM</text>
+  <rect class="b" x="250" y="334" width="220" height="66" rx="5"/>
+  <text class="c t" x="360" y="355">Performance</text>
+  <text class="c g" x="360" y="372">image size · memory · CPU</text>
+  <text class="c g" x="360" y="389">diagnostic tools</text>
+  <rect class="b" x="486" y="334" width="220" height="66" rx="5"/>
+  <text class="c t" x="596" y="355">Monitoring and logging</text>
+  <text class="c g" x="596" y="372">Prometheus · Grafana</text>
+  <text class="c g" x="596" y="389">ELK Stack</text>
+  <path class="e" d="M124 400L124 407Q124 413 130 413L354 413Q360 413 360 419L360 426" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M360 400L360 426" marker-end="url(#learning-roadmap-a)"/>
+  <path class="e" d="M596 400L596 407Q596 413 590 413L366 413Q360 413 360 419L360 426" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="n" x="130" y="426" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="447.5">Production environments</text>
+  <text class="c g" x="360" y="464.5">CI/CD · registries · centralized logs · alerting</text>
+  <path class="e" d="M360 476L360 502" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="n" x="130" y="502" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="523.5">Kubernetes fundamentals</text>
+  <text class="c g" x="360" y="540.5">Pods, Services, Deployments · resources · storage · network policies</text>
+  <path class="e" d="M360 552L360 578" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="n" x="130" y="578" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="599.5">Advanced Kubernetes</text>
+  <text class="c g" x="360" y="616.5">StatefulSets, DaemonSets · operators · clusters · service mesh</text>
+  <path class="e" d="M360 628L360 654" marker-end="url(#learning-roadmap-a)"/>
+  <rect class="n" x="130" y="654" width="460" height="50" rx="5"/>
+  <text class="c t" x="360" y="675.5">Enterprise platform design</text>
+  <text class="c g" x="360" y="692.5">multi-cluster · GitOps · cost optimization · open source</text>
+</svg>

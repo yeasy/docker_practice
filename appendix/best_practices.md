@@ -235,7 +235,7 @@ RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
     pip install --requirement /tmp/requirements.txt
 ```
 
-下载公开的远程文件时，官方文档推荐使用 `ADD`，因为它能在远程文件变化时使缓存失效，还可以用 `--checksum` 校验内容。`ADD` 不会解压从 URL 下载的压缩包，所以应在单独的构建阶段中下载和解压，避免压缩包留在最终镜像里：
+下载公开的远程文件时，官方文档推荐使用 `ADD`，因为它能在远程文件变化时使缓存失效，还可以用 `--checksum` 校验内容。从 URL 下载的压缩包默认不解压。Dockerfile 语法 1.17 起可加 `--unpack=true` 直接解压（见 [7.3 节](../07_dockerfile/7.3_add.md)）；使用旧语法时，应在单独的构建阶段中下载和解压，避免压缩包留在最终镜像里：
 
 ```docker
 FROM alpine:3.24 AS src

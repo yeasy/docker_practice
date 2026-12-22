@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="788" viewBox="0 0 720 788" id="raft" role="img" aria-labelledby="raft-title raft-desc">
+  <title id="raft-title">Leader election and log replication in Raft</title>
+  <desc id="raft-desc">A sequence diagram with three members. Election: node1 misses heartbeats, becomes a candidate, requests votes from node2 and node3, wins a majority, becomes the leader, and sends regular heartbeats. Replication: the leader appends a client write to its log and sends it to the other members. Although node3 is unreachable, node1 and node2 form a majority, so the leader commits the entry, replies to the client, and tells node2 to commit. When node3 recovers, it catches up.</desc>
+  <style>
+    #raft { max-width: 100%; height: auto }
+    #raft text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #raft .c { text-anchor: middle }
+    #raft .r { text-anchor: end }
+    #raft .s { font-size: 13px }
+    #raft .g { font-size: 12px; fill: #525252 }
+    #raft .t { font-weight: bold }
+    #raft .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #raft .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #raft .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #raft .b { fill: #EDF5FF; stroke: #4589FF }
+    #raft .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #raft .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #raft .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #raft .d { stroke-dasharray: 4 3 }
+    #raft .er { stroke: #FA4D56 }
+    #raft .eb { stroke: #4589FF }
+    #raft .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #raft .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="raft-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="raft-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="raft-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="788" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="60" width="692" height="306" rx="6"/>
+  <rect class="p" x="14" y="378" width="692" height="376" rx="6"/>
+  <path class="l" d="M246 46V754"/>
+  <path class="l" d="M440 46V754"/>
+  <path class="l" d="M634 46V754"/>
+  <path class="l" d="M72 448V754"/>
+  <rect class="m" x="188" y="14" width="116" height="32" rx="5"/>
+  <text class="c t" x="246" y="35">node1</text>
+  <rect class="m" x="382" y="14" width="116" height="32" rx="5"/>
+  <text class="c t" x="440" y="35">node2</text>
+  <rect class="m" x="576" y="14" width="116" height="32" rx="5"/>
+  <text class="c t" x="634" y="35">node3</text>
+  <text class="t s" x="28" y="82">1 Leader election</text>
+  <text class="t s" x="28" y="400">2 Log replication</text>
+  <rect class="n" x="194" y="79" width="104" height="26" rx="13"/>
+  <text class="c" x="246" y="97">Follower</text>
+  <rect class="n" x="388" y="79" width="104" height="26" rx="13"/>
+  <text class="c" x="440" y="97">Follower</text>
+  <rect class="n" x="582" y="79" width="104" height="26" rx="13"/>
+  <text class="c" x="634" y="97">Follower</text>
+  <rect class="n" x="158" y="118" width="176" height="44" rx="5"/>
+  <text class="c s" x="246" y="136.5">No heartbeat: candidate</text>
+  <text class="c g" x="246" y="153.5">new term, votes for itself</text>
+  <path class="e" d="M246 190L439 190" marker-end="url(#raft-a)"/>
+  <rect x="300.6" y="170.5" width="84.8" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="183.5">request vote</text>
+  <path class="e" d="M246 214L633 214" marker-end="url(#raft-a)"/>
+  <rect x="494.6" y="194.5" width="84.8" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="207.5">request vote</text>
+  <path class="e" d="M440 240L247 240" marker-end="url(#raft-a)"/>
+  <rect x="307" y="220.5" width="72" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="233.5">grant vote</text>
+  <path class="e" d="M634 264L247 264" marker-end="url(#raft-a)"/>
+  <rect x="501" y="244.5" width="72" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="257.5">grant vote</text>
+  <rect class="k" x="158" y="279" width="176" height="34" rx="5"/>
+  <text class="c s" x="246" y="301">Majority won: leader</text>
+  <path class="e" d="M246 336L439 336" marker-end="url(#raft-a)"/>
+  <rect x="310.2" y="316.5" width="65.6" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="329.5">heartbeat</text>
+  <path class="e" d="M246 354L633 354" marker-end="url(#raft-a)"/>
+  <rect x="504.2" y="334.5" width="65.6" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="347.5">heartbeat</text>
+  <rect class="m" x="28" y="420" width="88" height="28" rx="5"/>
+  <text class="c t" x="72" y="439">Client</text>
+  <path class="e" d="M72 470L245 470" marker-end="url(#raft-a)"/>
+  <rect x="139" y="450.5" width="40" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="159" y="463.5">write</text>
+  <rect class="b" x="211" y="480" width="22" height="21" rx="3"/>
+  <text class="c s" x="222" y="495">1</text>
+  <rect class="b" x="235" y="480" width="22" height="21" rx="3"/>
+  <text class="c s" x="246" y="495">2</text>
+  <rect class="n d" x="259" y="480" width="22" height="21" rx="3"/>
+  <text class="c s" x="270" y="495">3</text>
+  <text class="g" x="290" y="494">appended, not committed</text>
+  <path class="e" d="M246 528L439 528" marker-end="url(#raft-a)"/>
+  <rect x="300.6" y="508.5" width="84.8" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="521.5">append entry</text>
+  <path class="e er d" d="M246 552L590 552" marker-end="url(#raft-ar)"/>
+  <rect x="494.6" y="532.5" width="84.8" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="545.5">append entry</text>
+  <path d="M596 546l12 12m0-12l-12 12" stroke="#FA4D56" stroke-width="1.6" fill="none"/>
+  <rect x="612.8" y="566.5" width="78.4" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="652" y="580.5">unreachable</text>
+  <rect class="b" x="405" y="562" width="22" height="21" rx="3"/>
+  <text class="c s" x="416" y="577">1</text>
+  <rect class="b" x="429" y="562" width="22" height="21" rx="3"/>
+  <text class="c s" x="440" y="577">2</text>
+  <rect class="n d" x="453" y="562" width="22" height="21" rx="3"/>
+  <text class="c s" x="464" y="577">3</text>
+  <rect class="b" x="611" y="590" width="22" height="21" rx="3"/>
+  <text class="c s" x="622" y="605">1</text>
+  <rect class="b" x="635" y="590" width="22" height="21" rx="3"/>
+  <text class="c s" x="646" y="605">2</text>
+  <path class="e" d="M440 602L247 602" marker-end="url(#raft-a)"/>
+  <rect x="319.8" y="582.5" width="46.4" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="595.5">stored</text>
+  <rect class="b" x="211" y="612" width="22" height="21" rx="3"/>
+  <text class="c s" x="222" y="627">1</text>
+  <rect class="b" x="235" y="612" width="22" height="21" rx="3"/>
+  <text class="c s" x="246" y="627">2</text>
+  <rect class="b" x="259" y="612" width="22" height="21" rx="3"/>
+  <text class="c s" x="270" y="627">3</text>
+  <text class="g" x="290" y="626">stored on 2 of 3: commit</text>
+  <path class="e" d="M246 652L73 652" marker-end="url(#raft-a)"/>
+  <rect x="148.6" y="632.5" width="20.8" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="159" y="645.5">OK</text>
+  <path class="e" d="M246 672L439 672" marker-end="url(#raft-a)"/>
+  <rect x="300.6" y="652.5" width="84.8" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="343" y="665.5">commit index</text>
+  <rect class="b" x="405" y="680" width="22" height="21" rx="3"/>
+  <text class="c s" x="416" y="695">1</text>
+  <rect class="b" x="429" y="680" width="22" height="21" rx="3"/>
+  <text class="c s" x="440" y="695">2</text>
+  <rect class="b" x="453" y="680" width="22" height="21" rx="3"/>
+  <text class="c s" x="464" y="695">3</text>
+  <path class="e" d="M246 720L633 720" marker-end="url(#raft-a)"/>
+  <rect x="507.4" y="700.5" width="59.2" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="537" y="713.5">catch up</text>
+  <rect class="b" x="599" y="727" width="22" height="21" rx="3"/>
+  <text class="c s" x="610" y="742">1</text>
+  <rect class="b" x="623" y="727" width="22" height="21" rx="3"/>
+  <text class="c s" x="634" y="742">2</text>
+  <rect class="b" x="647" y="727" width="22" height="21" rx="3"/>
+  <text class="c s" x="658" y="742">3</text>
+  <rect class="n d" x="246" y="762" width="22" height="18" rx="3"/>
+  <text class="g" x="274" y="776">Uncommitted entry</text>
+  <rect class="b" x="440" y="762" width="22" height="18" rx="3"/>
+  <text class="g" x="468" y="776">Committed entry</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150" id="image-name" role="img" aria-labelledby="image-name-title image-name-desc">
+  <title id="image-name-title">镜像名称的组成</title>
+  <desc id="image-name-desc">docker.io/library/ubuntu:24.04 由四部分组成：Registry 地址 docker.io，可省略，默认 docker.io；用户名 library，可省略，默认 library；仓库名 ubuntu，必须指定；标签 24.04，可省略，默认 latest。</desc>
+  <style>
+    #image-name { max-width: 100%; height: auto }
+    #image-name text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #image-name .c { text-anchor: middle }
+    #image-name .r { text-anchor: end }
+    #image-name .s { font-size: 13px }
+    #image-name .g { font-size: 12px; fill: #525252 }
+    #image-name .t { font-weight: bold }
+    #image-name .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #image-name .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #image-name .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #image-name .b { fill: #EDF5FF; stroke: #4589FF }
+    #image-name .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #image-name .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #image-name .u { fill: #F6F2FF; stroke: #A56EFF }
+    #image-name .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #image-name .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #image-name .rd { fill: #A2191F }
+    #image-name .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #image-name .d { stroke-dasharray: 4 3 }
+    #image-name .er { stroke: #FA4D56 }
+    #image-name .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="image-name-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="image-name-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="image-name-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="150" fill="#FFFFFF"/>
+  <rect class="n d" x="23" y="12" width="170" height="48" rx="5"/>
+  <text class="c mo" style="font-size:18px" x="108" y="42">docker.io</text>
+  <path class="e" d="M108 60L108 82"/>
+  <text class="c t" x="108" y="100">Registry 地址</text>
+  <text class="c g" x="108" y="120">可省略，默认 docker.io</text>
+  <rect class="n d" x="217" y="12" width="150" height="48" rx="5"/>
+  <text class="c mo" style="font-size:18px" x="292" y="42">library</text>
+  <path class="e" d="M292 60L292 82"/>
+  <text class="c t" x="292" y="100">用户名</text>
+  <text class="c g" x="292" y="120">可省略，默认 library</text>
+  <rect class="b" x="391" y="12" width="142" height="48" rx="5"/>
+  <text class="c mo" style="font-size:18px" x="462" y="42">ubuntu</text>
+  <path class="e" d="M462 60L462 82"/>
+  <text class="c t" x="462" y="100">仓库名</text>
+  <text class="c g" x="462" y="120">必须指定</text>
+  <rect class="n d" x="554" y="12" width="144" height="48" rx="5"/>
+  <text class="c mo" style="font-size:18px" x="626" y="42">24.04</text>
+  <path class="e" d="M626 60L626 82"/>
+  <text class="c t" x="626" y="100">标签</text>
+  <text class="c g" x="626" y="120">可省略，默认 latest</text>
+  <text class="c mo" style="font-size:18px" x="205" y="42">/</text>
+  <text class="c mo" style="font-size:18px" x="379" y="42">/</text>
+  <text class="c mo" style="font-size:18px" x="543.5" y="42">:</text>
+</svg>

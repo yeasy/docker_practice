@@ -333,62 +333,11 @@ DevOps 工程化
 
 ### 知识点依赖关系
 
-下图从上到下表示建议的学习顺序，同一行并列的主题可以同时学习。
+图 A-2 从上到下表示建议的学习顺序，同一行并列的蓝色主题可以同时学习。
 
-```text
-基础概念
-├── 容器与虚拟机
-├── Docker 三大概念
-└── 基础命令
-    ↓
-Dockerfile 和镜像构建
-├── Dockerfile 指令
-├── 多阶段构建
-└── 镜像优化
-    ↓ ↓ ↓
-数据管理       网络配置       Docker Compose
-├── Volume     ├── Bridge     ├── YAML 编写
-├── Bind Mount ├── Overlay    ├── 多容器编排
-└── tmpfs      └── 自定义网络 └── 开发工作流
-    ↓              ↓              ↓
-    └─────────────────────────────┘
-          实战项目开发
-          ├── Web 应用容器化
-          ├── 数据库容器化
-          ├── 微服务架构
-          └── 本地开发环境
-              ↓
-容器安全      性能优化      监控和日志
-├── 镜像扫描  ├── 大小优化  ├── Prometheus
-├── 漏洞管理  ├── 内存优化  ├── Grafana
-├── 镜像签名  ├── CPU 优化  └── ELK Stack
-└── SBOM      └── 诊断工具
-    ↓          ↓          ↓
-    └─────────────────────┘
-          生产环境
-          ├── CI/CD 流程
-          ├── 镜像仓库
-          ├── 日志集中
-          └── 告警系统
-              ↓
-Kubernetes 基础
-├── Pod / Service / Deployment
-├── 资源管理
-├── 存储管理
-└── 网络策略
-    ↓
-Kubernetes 进阶
-├── StatefulSet / DaemonSet
-├── Operator 开发
-├── 集群管理
-└── 服务网格
-    ↓
-企业级平台设计
-├── 多集群管理
-├── GitOps 工作流
-├── 成本优化
-└── 开源贡献
-```
+![学习顺序：基础概念、镜像构建、数据与网络和 Compose、实战项目、安全与性能和监控、生产环境、Kubernetes、企业级平台设计](./_images/learning-roadmap.svg)
+
+图 A-2：Docker 学习顺序
 
 ### 推荐学习资源
 
@@ -447,7 +396,7 @@ Docker Certified Associate（DCA）由 Mirantis 负责，考试信息见[官方�
 
 #### Kubernetes 认证
 
-Kubernetes 的三项认证由 CNCF 和 Linux 基金会提供，均为 2 小时的在线实操考试，费用 445 美元，有效期 2 年。考试大纲见 [cncf/curriculum](https://github.com/cncf/curriculum)。
+Kubernetes 的三项实操认证（CKA、CKAD、CKS）由 CNCF 和 Linux 基金会提供，考试均为 2 小时，在线进行，费用 445 美元，有效期 2 年。考试大纲见 [cncf/curriculum](https://github.com/cncf/curriculum)。
 
 | 认证 | 主要内容 | 及格分数 |
 |------|----------|----------|

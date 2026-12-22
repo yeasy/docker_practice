@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="448" viewBox="0 0 720 448" id="docker-on-linux" role="img" aria-labelledby="docker-on-linux-title docker-on-linux-desc">
+  <title id="docker-on-linux-title">Docker components on Linux</title>
+  <desc id="docker-on-linux-desc">The docker CLI and Docker Compose send requests to dockerd over a REST API. dockerd calls containerd, containerd calls runc, and runc starts the container process and exits. containerd pulls images from a registry. Container processes run directly on the Linux kernel, using namespaces, cgroups, and OverlayFS.</desc>
+  <style>
+    #docker-on-linux { max-width: 100%; height: auto }
+    #docker-on-linux text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #docker-on-linux .c { text-anchor: middle }
+    #docker-on-linux .r { text-anchor: end }
+    #docker-on-linux .s { font-size: 13px }
+    #docker-on-linux .g { font-size: 12px; fill: #525252 }
+    #docker-on-linux .t { font-weight: bold }
+    #docker-on-linux .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #docker-on-linux .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #docker-on-linux .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #docker-on-linux .b { fill: #EDF5FF; stroke: #4589FF }
+    #docker-on-linux .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #docker-on-linux .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #docker-on-linux .u { fill: #F6F2FF; stroke: #A56EFF }
+    #docker-on-linux .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #docker-on-linux .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #docker-on-linux .rd { fill: #A2191F }
+    #docker-on-linux .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #docker-on-linux .d { stroke-dasharray: 4 3 }
+    #docker-on-linux .er { stroke: #FA4D56 }
+    #docker-on-linux .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="docker-on-linux-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="docker-on-linux-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="docker-on-linux-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="448" fill="#FFFFFF"/>
+  <rect class="n" x="16" y="14" width="132" height="36" rx="5"/>
+  <text class="c t" x="82" y="37">docker CLI</text>
+  <rect class="n" x="158" y="14" width="140" height="36" rx="5"/>
+  <text class="c t" x="228" y="37">Docker Compose</text>
+  <rect class="m" x="322" y="14" width="120" height="36" rx="5"/>
+  <text class="c t" x="382" y="37">Registry</text>
+  <rect class="p" x="8" y="102" width="704" height="116" rx="6"/>
+  <text class="r t" x="698" y="122">Docker Engine</text>
+  <rect class="n" x="22" y="121" width="196" height="86" rx="5"/>
+  <text class="c t" x="120" y="150">dockerd</text>
+  <text class="c s" x="120" y="169">API server; manages images,</text>
+  <text class="c s" x="120" y="188">containers, networks, volumes</text>
+  <rect class="n" x="284" y="121" width="196" height="86" rx="5"/>
+  <text class="c t" x="382" y="150">containerd</text>
+  <text class="c s" x="382" y="169">pulls and stores images,</text>
+  <text class="c s" x="382" y="188">manages container lifecycle</text>
+  <rect class="n" x="550" y="133" width="152" height="74" rx="5"/>
+  <text class="c t" x="626" y="156">runc</text>
+  <text class="c s" x="626" y="175">creates the container,</text>
+  <text class="c s" x="626" y="194">then exits</text>
+  <path class="e" d="M82 50L82 120" marker-end="url(#docker-on-linux-a)"/>
+  <path class="e" d="M228 50L228 78Q228 84 222 84L166 84Q160 84 160 90L160 120" marker-end="url(#docker-on-linux-a)"/>
+  <text class="c s" x="121" y="84">REST API</text>
+  <path class="e" d="M218 164L282 164" marker-end="url(#docker-on-linux-a)"/>
+  <rect x="231" y="140.5" width="40" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="251" y="154.5">calls</text>
+  <path class="e" d="M480 164L548 164" marker-end="url(#docker-on-linux-a)"/>
+  <rect x="495" y="140.5" width="40" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="515" y="154.5">calls</text>
+  <path class="e" d="M382 50L382 119" marker-end="url(#docker-on-linux-a)"/>
+  <rect x="342.8" y="74.5" width="78.4" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="382" y="88.5">pull images</text>
+  <path class="e" d="M626 207L626 234Q626 240 620 240L171 240Q165 240 165 246L165 260" marker-end="url(#docker-on-linux-a)"/>
+  <path class="e" d="M500 240L449 240Q443 240 443 246L443 260" marker-end="url(#docker-on-linux-a)"/>
+  <rect x="483.4" y="230.5" width="123.2" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="545" y="244.5">starts the process</text>
+  <rect class="n" x="48" y="262" width="234" height="48" rx="5"/>
+  <text class="c t" x="165" y="282">Container A</text>
+  <text class="c g" x="165" y="300">application process, libraries</text>
+  <path class="e" d="M165 310L165 346" marker-end="url(#docker-on-linux-a)"/>
+  <rect class="n" x="326" y="262" width="234" height="48" rx="5"/>
+  <text class="c t" x="443" y="282">Container B</text>
+  <text class="c g" x="443" y="300">application process, libraries</text>
+  <path class="e" d="M443 310L443 346" marker-end="url(#docker-on-linux-a)"/>
+  <text class="c g" x="304" y="332">use the kernel directly</text>
+  <rect class="p" x="8" y="348" width="704" height="92" rx="6"/>
+  <text class="t" x="20" y="369">Linux kernel</text>
+  <rect class="n" x="20" y="379" width="216" height="48" rx="5"/>
+  <text class="c t" x="128" y="399">Namespaces</text>
+  <text class="c g" x="128" y="417">isolate processes, networks, mounts</text>
+  <rect class="n" x="252" y="379" width="216" height="48" rx="5"/>
+  <text class="c t" x="360" y="399">cgroups</text>
+  <text class="c g" x="360" y="417">limit CPU, memory, and I/O</text>
+  <rect class="n" x="484" y="379" width="216" height="48" rx="5"/>
+  <text class="c t" x="592" y="399">OverlayFS</text>
+  <text class="c g" x="592" y="417">layered storage</text>
+</svg>

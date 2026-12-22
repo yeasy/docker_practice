@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" id="f-net-namespace" role="img" aria-labelledby="f-net-namespace-title f-net-namespace-desc">
+  <title id="f-net-namespace-title">每个网络命名空间有自己的网卡、IP 地址和端口</title>
+  <desc id="f-net-namespace-desc">宿主机、容器 A 和容器 B 各有一个网络命名空间。三者的 eth0 地址不同，80 端口互不占用。每个容器通过一对 veth 接口连接宿主机的 docker0 网桥。</desc>
+  <style>
+    #f-net-namespace { max-width: 100%; height: auto }
+    #f-net-namespace text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-net-namespace .c { text-anchor: middle }
+    #f-net-namespace .r { text-anchor: end }
+    #f-net-namespace .s { font-size: 13px }
+    #f-net-namespace .g { font-size: 12px; fill: #525252 }
+    #f-net-namespace .t { font-weight: bold }
+    #f-net-namespace .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-net-namespace .s.mo { font-size: 12.5px }
+    #f-net-namespace .t.mo { font-size: 13px }
+    #f-net-namespace .rd { font-size: 13px; fill: #A2191F }
+    #f-net-namespace .st { text-decoration: line-through; fill: #525252 }
+    #f-net-namespace .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-net-namespace .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-net-namespace .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-net-namespace .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-net-namespace .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-net-namespace .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-net-namespace .d { stroke-dasharray: 4 3 }
+    #f-net-namespace .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-net-namespace .er { stroke: #FA4D56 }
+    #f-net-namespace .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-net-namespace-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-net-namespace-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-net-namespace-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="330" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="126" rx="7"/>
+  <text class="t" x="28" y="36">宿主机</text>
+  <text class="r g" x="692" y="36">网络命名空间</text>
+  <rect class="n" x="28" y="52" width="158" height="34" rx="5"/>
+  <text class="c s" x="107" y="74" xml:space="preserve">eth0  192.168.1.10</text>
+  <rect class="b" x="198" y="52" width="110" height="34" rx="5"/>
+  <text class="c s" x="253" y="74">端口 80 可用</text>
+  <rect class="n" x="28" y="96" width="664" height="30" rx="5"/>
+  <text class="c t" x="360" y="116" xml:space="preserve">docker0 网桥  172.17.0.1</text>
+  <rect class="p" x="14" y="200" width="336" height="118" rx="7"/>
+  <rect class="n" x="98" y="212" width="168" height="34" rx="5"/>
+  <text class="c s" x="182" y="234" xml:space="preserve">eth0  172.17.0.2</text>
+  <rect class="b" x="98" y="256" width="168" height="34" rx="5"/>
+  <text class="c s" x="182" y="278">端口 80 可用</text>
+  <text class="t" x="28" y="309">容器 A</text>
+  <text class="r g" x="336" y="309">网络命名空间</text>
+  <path class="e" d="M182 212L182 126" marker-start="url(#f-net-namespace-a)" marker-end="url(#f-net-namespace-a)"/>
+  <rect x="152.95" y="159.5" width="58.1" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="182" y="173.5">veth 对</text>
+  <rect class="p" x="370" y="200" width="336" height="118" rx="7"/>
+  <rect class="n" x="454" y="212" width="168" height="34" rx="5"/>
+  <text class="c s" x="538" y="234" xml:space="preserve">eth0  172.17.0.3</text>
+  <rect class="b" x="454" y="256" width="168" height="34" rx="5"/>
+  <text class="c s" x="538" y="278">端口 80 可用</text>
+  <text class="t" x="384" y="309">容器 B</text>
+  <text class="r g" x="692" y="309">网络命名空间</text>
+  <path class="e" d="M538 212L538 126" marker-start="url(#f-net-namespace-a)" marker-end="url(#f-net-namespace-a)"/>
+  <rect x="508.95" y="159.5" width="58.1" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="538" y="173.5">veth 对</text>
+</svg>

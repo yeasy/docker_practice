@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="436" viewBox="0 0 720 436" id="secure-runtimes" role="img" aria-labelledby="secure-runtimes-title secure-runtimes-desc">
+  <title id="secure-runtimes-title">Which kernel handles an application’s system calls</title>
+  <desc id="secure-runtimes-desc">Standard container: the host kernel handles the application’s system calls directly, with namespaces and control groups for isolation. Kata Containers: the application runs in a lightweight virtual machine whose own kernel handles the calls, above a hypervisor on the host kernel. gVisor: Sentry, a user-space kernel, intercepts and handles the calls and makes only a small set of host system calls, restricted by seccomp.</desc>
+  <style>
+    #secure-runtimes { max-width: 100%; height: auto }
+    #secure-runtimes text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #secure-runtimes .c { text-anchor: middle }
+    #secure-runtimes .r { text-anchor: end }
+    #secure-runtimes .s { font-size: 13px }
+    #secure-runtimes .g { font-size: 12px; fill: #525252 }
+    #secure-runtimes .t { font-weight: bold }
+    #secure-runtimes .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #secure-runtimes .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #secure-runtimes .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #secure-runtimes .b { fill: #EDF5FF; stroke: #4589FF }
+    #secure-runtimes .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #secure-runtimes .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #secure-runtimes .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #secure-runtimes .d { stroke-dasharray: 4 3 }
+    #secure-runtimes .er { stroke: #FA4D56 }
+    #secure-runtimes .eb { stroke: #4589FF }
+    #secure-runtimes .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #secure-runtimes .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="secure-runtimes-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="secure-runtimes-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="secure-runtimes-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="436" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="14" width="220" height="304" rx="6"/>
+  <text class="c t" x="124" y="36">Standard container</text>
+  <text class="c g" x="124" y="54">runc</text>
+  <rect class="p" x="250" y="14" width="220" height="304" rx="6"/>
+  <text class="c t" x="360" y="36">Kata Containers</text>
+  <text class="c g" x="360" y="54">lightweight VM</text>
+  <rect class="p" x="486" y="14" width="220" height="304" rx="6"/>
+  <text class="c t" x="596" y="36">gVisor</text>
+  <text class="c g" x="596" y="54">runsc</text>
+  <rect class="n d" x="34" y="72" width="180" height="80" rx="5"/>
+  <text class="c g" x="124" y="143">namespaces, cgroups</text>
+  <rect class="n" x="59" y="83" width="130" height="38" rx="5"/>
+  <text class="c t" x="124" y="107">Application</text>
+  <path class="e" d="M124 152L124 346" marker-end="url(#secure-runtimes-a)"/>
+  <rect x="81.6" y="216.5" width="84.8" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="124" y="230.5">system calls</text>
+  <rect class="n d" x="268" y="72" width="184" height="150" rx="5"/>
+  <rect class="n" x="295" y="83" width="130" height="38" rx="5"/>
+  <text class="c t" x="360" y="107">Application</text>
+  <path class="e" d="M360 121L360 152" marker-end="url(#secure-runtimes-a)"/>
+  <text class="g" x="368" y="141">system calls</text>
+  <rect class="b" x="285" y="152" width="150" height="48" rx="5"/>
+  <text class="c t" x="360" y="172.5">VM kernel</text>
+  <text class="c g" x="360" y="189.5">one per Pod</text>
+  <text class="r g" x="442" y="214">VM</text>
+  <path class="e" d="M360 222L360 250" marker-end="url(#secure-runtimes-a)"/>
+  <rect class="n" x="268" y="250" width="184" height="48" rx="5"/>
+  <text class="c t" x="360" y="270.5">Hypervisor</text>
+  <text class="c g" x="360" y="287.5">QEMU, Firecracker, …</text>
+  <path class="e" d="M360 298L360 346" marker-end="url(#secure-runtimes-a)"/>
+  <rect class="n" x="531" y="83" width="130" height="38" rx="5"/>
+  <text class="c t" x="596" y="107">Application</text>
+  <path class="e" d="M596 121L596 152" marker-end="url(#secure-runtimes-a)"/>
+  <text class="g" x="604" y="141">intercepted calls</text>
+  <rect class="b" x="521" y="152" width="150" height="48" rx="5"/>
+  <text class="c t" x="596" y="172.5">Sentry</text>
+  <text class="c g" x="596" y="189.5">user-space kernel</text>
+  <path class="e" d="M596 200L596 346" marker-end="url(#secure-runtimes-a)"/>
+  <rect x="534.4" y="246" width="123.2" height="36" fill="#F7F8FA"/>
+  <text class="c s" x="596" y="260">a few system calls</text>
+  <text class="c s" x="596" y="277">limited by seccomp</text>
+  <rect class="n" x="14" y="346" width="692" height="50" rx="5"/>
+  <text class="c t" x="478" y="376">Host kernel</text>
+  <rect class="b" x="24" y="354" width="200" height="34" rx="5"/>
+  <text class="c s" x="124" y="376">handles the calls directly</text>
+  <rect class="b" x="234" y="410" width="22" height="16" rx="3"/>
+  <text class="g" x="264" y="423">kernel that handles the application’s calls</text>
+</svg>

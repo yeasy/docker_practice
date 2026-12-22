@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" id="prometheus" role="img" aria-labelledby="prometheus-title prometheus-desc">
+  <title id="prometheus-title">Prometheus 监控系统的组件</title>
+  <desc id="prometheus-desc">箭头表示请求方向。Prometheus 每 15 秒主动抓取 node-exporter、cAdvisor 和 Pushgateway 的指标，短任务先把指标推送到 Pushgateway。Grafana 向 Prometheus 查询数据；触发的告警由 Prometheus 发给 Alertmanager，经去重、分组后发送到接收端。</desc>
+  <style>
+    #prometheus { max-width: 100%; height: auto }
+    #prometheus text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #prometheus .c { text-anchor: middle }
+    #prometheus .r { text-anchor: end }
+    #prometheus .s { font-size: 13px }
+    #prometheus .g { font-size: 12px; fill: #525252 }
+    #prometheus .t { font-weight: bold }
+    #prometheus .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #prometheus .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #prometheus .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #prometheus .b { fill: #EDF5FF; stroke: #4589FF }
+    #prometheus .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #prometheus .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #prometheus .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #prometheus .d { stroke-dasharray: 4 3 }
+    #prometheus .er { stroke: #FA4D56 }
+    #prometheus .eb { stroke: #4589FF }
+    #prometheus .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #prometheus .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="prometheus-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="prometheus-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="prometheus-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="352" fill="#FFFFFF"/>
+  <rect class="n" x="14" y="20" width="168" height="50" rx="5"/>
+  <text class="c t" x="98" y="41.5">node-exporter</text>
+  <text class="c g" x="98" y="58.5">宿主机指标，9100 端口</text>
+  <rect class="n" x="14" y="100" width="168" height="50" rx="5"/>
+  <text class="c t" x="98" y="121.5">cAdvisor</text>
+  <text class="c g" x="98" y="138.5">容器指标，8080 端口</text>
+  <rect class="n" x="14" y="180" width="168" height="50" rx="5"/>
+  <text class="c t" x="98" y="201.5">Pushgateway</text>
+  <text class="c g" x="98" y="218.5">暂存短任务的指标</text>
+  <rect class="n" x="33" y="290" width="130" height="36" rx="18"/>
+  <text class="c" x="98" y="313">短任务</text>
+  <path class="e" d="M98 290L98 230" marker-end="url(#prometheus-a)"/>
+  <text class="s" x="107" y="265">推送</text>
+  <rect class="k" x="294" y="86" width="164" height="78" rx="5"/>
+  <text class="c t" x="376" y="113">Prometheus</text>
+  <text class="c g" x="376" y="130">存储时间序列，9090 端口</text>
+  <text class="c g" x="376" y="147">按规则判断是否告警</text>
+  <path class="e" d="M294 125L222 125Q216 125 216 119L216 51Q216 45 210 45L182 45" marker-end="url(#prometheus-a)"/>
+  <path class="e" d="M294 125L182 125" marker-end="url(#prometheus-a)"/>
+  <path class="e" d="M294 125L222 125Q216 125 216 131L216 199Q216 205 210 205L182 205" marker-end="url(#prometheus-a)"/>
+  <text class="c s" x="256" y="112">抓取</text>
+  <text class="c g" x="256" y="143">每 15 秒</text>
+  <rect class="n" x="538" y="20" width="168" height="50" rx="5"/>
+  <text class="c t" x="622" y="41.5">Grafana</text>
+  <text class="c g" x="622" y="58.5">绘制图表，3000 端口</text>
+  <rect class="n" x="538" y="180" width="168" height="50" rx="5"/>
+  <text class="c t" x="622" y="201.5">Alertmanager</text>
+  <text class="c g" x="622" y="218.5">去重、分组，9093 端口</text>
+  <rect class="n" x="557" y="290" width="130" height="36" rx="18"/>
+  <text class="c" x="622" y="313">告警接收端</text>
+  <path class="e" d="M538 45L382 45Q376 45 376 51L376 86" marker-end="url(#prometheus-a)"/>
+  <rect x="445" y="35.5" width="34" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="462" y="49.5">查询</text>
+  <path class="e" d="M376 164L376 199Q376 205 382 205L538 205" marker-end="url(#prometheus-a)"/>
+  <rect x="425.5" y="195.5" width="73" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="462" y="209.5">触发的告警</text>
+  <path class="e" d="M622 230L622 290" marker-end="url(#prometheus-a)"/>
+  <text class="s" x="631" y="265">发送通知</text>
+  <text class="c g" x="376" y="313">箭头从发起请求的一方指向接收方</text>
+</svg>

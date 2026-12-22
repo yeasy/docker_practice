@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" id="f-port-publishing" role="img" aria-labelledby="f-port-publishing-title f-port-publishing-desc">
+  <title id="f-port-publishing-title">Two paths to a published container port</title>
+  <desc id="f-port-publishing-desc">With -p 8080:80, requests from external hosts match a DNAT rule in the kernel, which rewrites the destination to 172.17.0.2:80, and the container sees the client’s IP address. Requests from the host to 127.0.0.1:8080 are forwarded by docker-proxy in user space, and the container sees the gateway 172.17.0.1 as the source.</desc>
+  <style>
+    #f-port-publishing { max-width: 100%; height: auto }
+    #f-port-publishing text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-port-publishing .c { text-anchor: middle }
+    #f-port-publishing .r { text-anchor: end }
+    #f-port-publishing .s { font-size: 13px }
+    #f-port-publishing .g { font-size: 12px; fill: #525252 }
+    #f-port-publishing .t { font-weight: bold }
+    #f-port-publishing .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-port-publishing .s.mo { font-size: 12.5px }
+    #f-port-publishing .t.mo { font-size: 13px }
+    #f-port-publishing .rd { font-size: 13px; fill: #A2191F }
+    #f-port-publishing .st { text-decoration: line-through; fill: #525252 }
+    #f-port-publishing .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-port-publishing .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-port-publishing .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-port-publishing .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-port-publishing .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-port-publishing .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-port-publishing .d { stroke-dasharray: 4 3 }
+    #f-port-publishing .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-port-publishing .er { stroke: #FA4D56 }
+    #f-port-publishing .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-port-publishing-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-port-publishing-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-port-publishing-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="280" fill="#FFFFFF"/>
+  <rect class="p" x="190" y="12" width="516" height="256" rx="7"/>
+  <text class="t" x="204" y="36">Host, -p 8080:80</text>
+  <rect class="n" x="526" y="28" width="166" height="226" rx="5"/>
+  <text class="c t" x="609" y="52">Container</text>
+  <text class="c g mo" x="609" y="70">172.17.0.2:80</text>
+  <rect class="n" x="540" y="86" width="138" height="56" rx="5"/>
+  <text class="c g" x="609" y="109.5">Source it sees</text>
+  <text class="c s" x="609" y="128.5">Client IP</text>
+  <rect class="n" x="540" y="186" width="138" height="56" rx="5"/>
+  <text class="c g" x="609" y="209.5">Source it sees</text>
+  <text class="c s" x="609" y="228.5">172.17.0.1 (gateway)</text>
+  <rect class="n" x="14" y="84" width="140" height="60" rx="5"/>
+  <text class="c t" x="84" y="109.5">External host</text>
+  <text class="c g" x="84" y="128.5">To host IP:8080</text>
+  <rect class="b" x="290" y="78" width="186" height="72" rx="5"/>
+  <text class="c t" x="383" y="101">Firewall DNAT rule</text>
+  <text class="c g" x="383" y="119">Forwards in the kernel</text>
+  <text class="c g" x="383" y="137">To 172.17.0.2:80</text>
+  <rect class="n" x="200" y="184" width="140" height="60" rx="5"/>
+  <text class="c t" x="270" y="209.5">Local program</text>
+  <text class="c g" x="270" y="228.5">To 127.0.0.1:8080</text>
+  <rect class="n" x="366" y="178" width="136" height="72" rx="5"/>
+  <text class="c t" x="434" y="201">docker-proxy</text>
+  <text class="c g" x="434" y="219">User-space process</text>
+  <text class="c g" x="434" y="237">for non-DNAT traffic</text>
+  <path class="e" d="M154 114L290 114" marker-end="url(#f-port-publishing-a)"/>
+  <path class="e" d="M476 114L540 114" marker-end="url(#f-port-publishing-a)"/>
+  <path class="e" d="M340 214L366 214" marker-end="url(#f-port-publishing-a)"/>
+  <path class="e" d="M502 214L540 214" marker-end="url(#f-port-publishing-a)"/>
+</svg>

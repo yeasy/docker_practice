@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" id="process-isolation" role="img" aria-labelledby="process-isolation-title process-isolation-desc">
+  <title id="process-isolation-title">An ordinary process and a process in a container</title>
+  <desc id="process-isolation-desc">An ordinary process sees every process, network interface, and port on the host, plus the host root directory and hostname. A process in a container is isolated by the PID, NET, MNT, and UTS namespaces, so it sees only the processes in its container, its own network stack, a root directory from the image, and its own hostname. Both run on the same host kernel. cgroups limit the resources available.</desc>
+  <style>
+    #process-isolation { max-width: 100%; height: auto }
+    #process-isolation text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #process-isolation .c { text-anchor: middle }
+    #process-isolation .r { text-anchor: end }
+    #process-isolation .s { font-size: 13px }
+    #process-isolation .g { font-size: 12px; fill: #525252 }
+    #process-isolation .t { font-weight: bold }
+    #process-isolation .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #process-isolation .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #process-isolation .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #process-isolation .b { fill: #EDF5FF; stroke: #4589FF }
+    #process-isolation .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #process-isolation .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #process-isolation .u { fill: #F6F2FF; stroke: #A56EFF }
+    #process-isolation .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #process-isolation .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #process-isolation .rd { fill: #A2191F }
+    #process-isolation .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #process-isolation .d { stroke-dasharray: 4 3 }
+    #process-isolation .er { stroke: #FA4D56 }
+    #process-isolation .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="process-isolation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="process-isolation-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="process-isolation-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="310" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="292" height="216" rx="6"/>
+  <text class="c t" x="154" y="32">Ordinary process</text>
+  <rect class="p" x="420" y="8" width="292" height="216" rx="6"/>
+  <text class="c t" x="566" y="32">Process in a container</text>
+  <text class="c g" x="360" y="32">Namespace</text>
+  <rect class="n" x="22" y="45" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="67">all processes on the host</text>
+  <rect class="b" x="434" y="45" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="67">only those in the container</text>
+  <text class="c t" x="360" y="61">PID</text>
+  <text class="c g" x="360" y="77">processes</text>
+  <rect class="n" x="22" y="87" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="109">host interfaces and ports</text>
+  <rect class="b" x="434" y="87" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="109">its own IP address and ports</text>
+  <text class="c t" x="360" y="103">NET</text>
+  <text class="c g" x="360" y="119">network</text>
+  <rect class="n" x="22" y="129" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="151">the host root directory</text>
+  <rect class="b" x="434" y="129" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="151">a root directory from the image</text>
+  <text class="c t" x="360" y="145">MNT</text>
+  <text class="c g" x="360" y="161">file system</text>
+  <rect class="n" x="22" y="171" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="193">the host’s hostname</text>
+  <rect class="b" x="434" y="171" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="193">its own hostname</text>
+  <text class="c t" x="360" y="187">UTS</text>
+  <text class="c g" x="360" y="203">hostname</text>
+  <path class="e" d="M154 224L154 252" marker-end="url(#process-isolation-a)"/>
+  <path class="e" d="M566 224L566 252" marker-end="url(#process-isolation-a)"/>
+  <rect class="n" x="8" y="253" width="704" height="48" rx="5"/>
+  <text class="c t" x="360" y="272.5">The same host kernel</text>
+  <text class="c s" x="360" y="291.5">namespaces control what a process can see; cgroups limit what it can use</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" id="vm-vs-container" role="img" aria-labelledby="vm-vs-container-title vm-vs-container-desc">
+  <title id="vm-vs-container-title">Virtual machines and containers: which kernel handles system calls</title>
+  <desc id="vm-vs-container-desc">In virtual machines, system calls from app A and app B go to separate guest kernels, then through the hypervisor and host OS to the hardware. In containers, system calls from both apps go to the same host kernel and then to the hardware.</desc>
+  <style>
+    #vm-vs-container { max-width: 100%; height: auto }
+    #vm-vs-container text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #vm-vs-container .c { text-anchor: middle }
+    #vm-vs-container .r { text-anchor: end }
+    #vm-vs-container .s { font-size: 13px }
+    #vm-vs-container .g { font-size: 12px; fill: #525252 }
+    #vm-vs-container .t { font-weight: bold }
+    #vm-vs-container .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #vm-vs-container .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #vm-vs-container .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #vm-vs-container .b { fill: #EDF5FF; stroke: #4589FF }
+    #vm-vs-container .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #vm-vs-container .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #vm-vs-container .u { fill: #F6F2FF; stroke: #A56EFF }
+    #vm-vs-container .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #vm-vs-container .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #vm-vs-container .rd { fill: #A2191F }
+    #vm-vs-container .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #vm-vs-container .d { stroke-dasharray: 4 3 }
+    #vm-vs-container .er { stroke: #FA4D56 }
+    #vm-vs-container .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="vm-vs-container-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="vm-vs-container-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="vm-vs-container-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="316" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="344" height="300" rx="6"/>
+  <text class="c t" x="180" y="31">Virtual machines</text>
+  <rect class="p" x="368" y="8" width="344" height="300" rx="6"/>
+  <text class="c t" x="540" y="31">Containers</text>
+  <rect class="n d" x="20" y="42" width="154" height="126" rx="5"/>
+  <rect class="n" x="30" y="49" width="134" height="30" rx="4"/>
+  <text class="c" x="97" y="69">App A</text>
+  <path class="e" d="M97 79L97 114" marker-end="url(#vm-vs-container-a)"/>
+  <rect x="57.8" y="85.5" width="78.4" height="19" fill="#FFFFFF"/>
+  <text class="c g" x="97" y="99.5">system call</text>
+  <rect class="b" x="30" y="115" width="134" height="46" rx="4"/>
+  <text class="c t" x="97" y="143">Guest kernel A</text>
+  <path class="e" d="M97 168L97 196" marker-end="url(#vm-vs-container-a)"/>
+  <rect class="n d" x="186" y="42" width="154" height="126" rx="5"/>
+  <rect class="n" x="196" y="49" width="134" height="30" rx="4"/>
+  <text class="c" x="263" y="69">App B</text>
+  <path class="e" d="M263 79L263 114" marker-end="url(#vm-vs-container-a)"/>
+  <rect x="223.8" y="85.5" width="78.4" height="19" fill="#FFFFFF"/>
+  <text class="c g" x="263" y="99.5">system call</text>
+  <rect class="b" x="196" y="115" width="134" height="46" rx="4"/>
+  <text class="c t" x="263" y="143">Guest kernel B</text>
+  <path class="e" d="M263 168L263 196" marker-end="url(#vm-vs-container-a)"/>
+  <rect class="n" x="20" y="197" width="320" height="46" rx="4"/>
+  <text class="c" x="180" y="225">Hypervisor and host OS</text>
+  <path class="e" d="M180 243L180 262" marker-end="url(#vm-vs-container-a)"/>
+  <rect class="n" x="20" y="263" width="320" height="34" rx="4"/>
+  <text class="c" x="180" y="285">Hardware</text>
+  <rect class="n d" x="380" y="42" width="154" height="44" rx="5"/>
+  <rect class="n" x="390" y="49" width="134" height="30" rx="4"/>
+  <text class="c" x="457" y="69">App A</text>
+  <path class="e" d="M457 86L457 178" marker-end="url(#vm-vs-container-a)"/>
+  <rect x="417.8" y="122.5" width="78.4" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="457" y="136.5">system call</text>
+  <rect class="n d" x="546" y="42" width="154" height="44" rx="5"/>
+  <rect class="n" x="556" y="49" width="134" height="30" rx="4"/>
+  <text class="c" x="623" y="69">App B</text>
+  <path class="e" d="M623 86L623 178" marker-end="url(#vm-vs-container-a)"/>
+  <rect x="583.8" y="122.5" width="78.4" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="623" y="136.5">system call</text>
+  <rect class="b" x="380" y="180" width="320" height="60" rx="4"/>
+  <text class="c t" x="540" y="205.5">Host kernel</text>
+  <text class="c s" x="540" y="224.5">shared by both containers</text>
+  <path class="e" d="M540 240L540 262" marker-end="url(#vm-vs-container-a)"/>
+  <rect class="n" x="380" y="263" width="320" height="34" rx="4"/>
+  <text class="c" x="540" y="285">Hardware</text>
+</svg>

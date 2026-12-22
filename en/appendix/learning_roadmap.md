@@ -333,62 +333,11 @@ DevOps engineering
 
 ### Topic Dependencies
 
-The diagram shows a suggested learning order from top to bottom. You can study topics in the same row in parallel.
+Figure A-2 shows a suggested learning order from top to bottom. You can study the blue topics in the same row in parallel.
 
-```text
-Basic concepts
-├── Containers vs. virtual machines
-├── Three core Docker concepts
-└── Basic commands
-    ↓
-Dockerfiles and image builds
-├── Dockerfile instructions
-├── Multi-stage builds
-└── Image optimization
-    ↓ ↓ ↓
-Data management   Network configuration     Docker Compose
-├── Volume        ├── Bridge              ├── Writing YAML
-├── Bind Mount    ├── Overlay             ├── Multi-container orchestration
-└── tmpfs         └── Custom networks     └── Development workflows
-    ↓                 ↓                       ↓
-    └─────────────────────────────────────────┘
-          Hands-on development projects
-          ├── Containerizing web applications
-          ├── Containerizing databases
-          ├── Microservices architecture
-          └── Local development environments
-              ↓
-Container security           Performance optimization   Monitoring and logging
-├── Image scanning           ├── Image size reduction   ├── Prometheus
-├── Vulnerability management ├── Memory optimization    ├── Grafana
-├── Image signing            ├── CPU optimization       └── ELK Stack
-└── SBOM                     └── Diagnostic tools
-    ↓                            ↓                          ↓
-    └───────────────────────────────────────────────────────┘
-          Production environments
-          ├── CI/CD pipelines
-          ├── Image registries
-          ├── Centralized logging
-          └── Alerting systems
-              ↓
-Kubernetes fundamentals
-├── Pod / Service / Deployment
-├── Resource management
-├── Storage management
-└── Network policies
-    ↓
-Advanced Kubernetes
-├── StatefulSet / DaemonSet
-├── Operator development
-├── Cluster management
-└── Service mesh
-    ↓
-Enterprise platform design
-├── Multi-cluster management
-├── GitOps workflows
-├── Cost optimization
-└── Open source contributions
-```
+![Learning order: basic concepts, image builds, data management with networking and Compose, hands-on projects, security with performance and monitoring, production environments, Kubernetes, and enterprise platform design](./_images/learning-roadmap.svg)
+
+Figure A-2. Suggested learning order
 
 ### Recommended Learning Resources
 
@@ -447,7 +396,7 @@ Preparation tips:
 
 #### Kubernetes Certification
 
-CNCF and the Linux Foundation offer three Kubernetes certifications. Each exam is a two-hour, hands-on online test that costs USD 445, and each certification is valid for two years. The exam curricula are in [cncf/curriculum](https://github.com/cncf/curriculum).
+CNCF and the Linux Foundation offer three hands-on Kubernetes certifications: CKA, CKAD, and CKS. Each exam is a two-hour online test that costs USD 445, and each certification is valid for two years. The exam curricula are in [cncf/curriculum](https://github.com/cncf/curriculum).
 
 | Certification | Main topics | Passing score |
 |------|----------|----------|

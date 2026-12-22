@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" id="process-isolation" role="img" aria-labelledby="process-isolation-title process-isolation-desc">
+  <title id="process-isolation-title">普通进程与容器中的进程</title>
+  <desc id="process-isolation-desc">普通进程看到宿主机的全部进程、网卡和端口、根目录和主机名。容器中的进程由 PID、NET、MNT、UTS 四种 Namespace 隔离，只看到容器内的进程、容器自己的网络栈、镜像提供的根目录和自己的主机名。两者运行在同一个宿主机内核上，cgroups 限制能使用的资源。</desc>
+  <style>
+    #process-isolation { max-width: 100%; height: auto }
+    #process-isolation text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #process-isolation .c { text-anchor: middle }
+    #process-isolation .r { text-anchor: end }
+    #process-isolation .s { font-size: 13px }
+    #process-isolation .g { font-size: 12px; fill: #525252 }
+    #process-isolation .t { font-weight: bold }
+    #process-isolation .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #process-isolation .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #process-isolation .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #process-isolation .b { fill: #EDF5FF; stroke: #4589FF }
+    #process-isolation .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #process-isolation .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #process-isolation .u { fill: #F6F2FF; stroke: #A56EFF }
+    #process-isolation .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #process-isolation .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #process-isolation .rd { fill: #A2191F }
+    #process-isolation .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #process-isolation .d { stroke-dasharray: 4 3 }
+    #process-isolation .er { stroke: #FA4D56 }
+    #process-isolation .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="process-isolation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="process-isolation-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="process-isolation-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="310" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="292" height="216" rx="6"/>
+  <text class="c t" x="154" y="32">普通进程</text>
+  <rect class="p" x="420" y="8" width="292" height="216" rx="6"/>
+  <text class="c t" x="566" y="32">容器中的进程</text>
+  <text class="c g" x="360" y="32">Namespace</text>
+  <rect class="n" x="22" y="45" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="67">宿主机上的全部进程</text>
+  <rect class="b" x="434" y="45" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="67">只有容器内的进程</text>
+  <text class="c t" x="360" y="61">PID</text>
+  <text class="c g" x="360" y="77">进程</text>
+  <rect class="n" x="22" y="87" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="109">宿主机的网卡和端口</text>
+  <rect class="b" x="434" y="87" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="109">独立的网卡、IP 地址和端口</text>
+  <text class="c t" x="360" y="103">NET</text>
+  <text class="c g" x="360" y="119">网络</text>
+  <rect class="n" x="22" y="129" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="151">宿主机的根目录</text>
+  <rect class="b" x="434" y="129" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="151">镜像提供的根目录</text>
+  <text class="c t" x="360" y="145">MNT</text>
+  <text class="c g" x="360" y="161">文件系统</text>
+  <rect class="n" x="22" y="171" width="264" height="34" rx="4"/>
+  <text class="c" x="154" y="193">宿主机的主机名</text>
+  <rect class="b" x="434" y="171" width="264" height="34" rx="4"/>
+  <text class="c" x="566" y="193">容器自己的主机名</text>
+  <text class="c t" x="360" y="187">UTS</text>
+  <text class="c g" x="360" y="203">主机名</text>
+  <path class="e" d="M154 224L154 252" marker-end="url(#process-isolation-a)"/>
+  <path class="e" d="M566 224L566 252" marker-end="url(#process-isolation-a)"/>
+  <rect class="n" x="8" y="253" width="704" height="48" rx="5"/>
+  <text class="c t" x="360" y="272.5">同一个宿主机内核</text>
+  <text class="c s" x="360" y="291.5">Namespace 决定进程能看到什么，cgroups 限制它能使用多少资源</text>
+</svg>

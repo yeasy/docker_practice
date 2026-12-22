@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="registry-hierarchy" role="img" aria-labelledby="registry-hierarchy-title registry-hierarchy-desc">
+  <title id="registry-hierarchy-title">The registry, repository, and tag hierarchy</title>
+  <desc id="registry-hierarchy-desc">Docker Hub is a registry that contains many repositories, such as nginx and mysql. The nginx repository has tags such as latest, 1.31, 1.30, and alpine. The mysql repository has tags such as latest, 9.7, and 8.4. The image name nginx:1.30 refers to the 1.30 tag in the nginx repository.</desc>
+  <style>
+    #registry-hierarchy { max-width: 100%; height: auto }
+    #registry-hierarchy text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #registry-hierarchy .c { text-anchor: middle }
+    #registry-hierarchy .r { text-anchor: end }
+    #registry-hierarchy .s { font-size: 13px }
+    #registry-hierarchy .g { font-size: 12px; fill: #525252 }
+    #registry-hierarchy .t { font-weight: bold }
+    #registry-hierarchy .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #registry-hierarchy .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #registry-hierarchy .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #registry-hierarchy .b { fill: #EDF5FF; stroke: #4589FF }
+    #registry-hierarchy .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #registry-hierarchy .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #registry-hierarchy .u { fill: #F6F2FF; stroke: #A56EFF }
+    #registry-hierarchy .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #registry-hierarchy .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #registry-hierarchy .rd { fill: #A2191F }
+    #registry-hierarchy .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #registry-hierarchy .d { stroke-dasharray: 4 3 }
+    #registry-hierarchy .er { stroke: #FA4D56 }
+    #registry-hierarchy .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="registry-hierarchy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="registry-hierarchy-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="registry-hierarchy-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="306" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="704" height="232" rx="6"/>
+  <text class="t" x="22" y="32">Registry</text>
+  <text class="s" x="88" y="32">such as Docker Hub</text>
+  <rect class="n" x="20" y="46" width="680" height="86" rx="6"/>
+  <text class="g" x="34" y="84">Repository</text>
+  <text class="t" x="34" y="104">mysql</text>
+  <rect class="m" x="192" y="69" width="104" height="40" rx="20"/>
+  <text class="c mo" x="244" y="94">latest</text>
+  <rect class="m" x="306" y="69" width="104" height="40" rx="20"/>
+  <text class="c mo" x="358" y="94">9.7</text>
+  <rect class="m" x="420" y="69" width="104" height="40" rx="20"/>
+  <text class="c mo" x="472" y="94">8.4</text>
+  <text class="c" x="558" y="94">⋯</text>
+  <text class="g" x="140" y="94">Tags</text>
+  <rect class="n" x="20" y="142" width="680" height="86" rx="6"/>
+  <text class="g" x="34" y="180">Repository</text>
+  <text class="t" x="34" y="200">nginx</text>
+  <rect class="m" x="192" y="165" width="104" height="40" rx="20"/>
+  <text class="c mo" x="244" y="190">latest</text>
+  <rect class="m" x="306" y="165" width="104" height="40" rx="20"/>
+  <text class="c mo" x="358" y="190">1.31</text>
+  <rect class="k" x="420" y="165" width="104" height="40" rx="20"/>
+  <text class="c mo" x="472" y="190">1.30</text>
+  <rect class="m" x="534" y="165" width="104" height="40" rx="20"/>
+  <text class="c mo" x="586" y="190">alpine</text>
+  <text class="c" x="672" y="190">⋯</text>
+  <text class="g" x="140" y="190">Tags</text>
+  <path class="e eb" d="M472 270L472 207" marker-end="url(#registry-hierarchy-ab)"/>
+  <text class="c mo" x="472" y="288">nginx:1.30</text>
+  <text class="s" x="22" y="288">An image name joins a repository name and a tag:</text>
+</svg>

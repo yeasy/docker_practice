@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" id="image-push-pull" role="img" aria-labelledby="image-push-pull-title image-push-pull-desc">
+  <title id="image-push-pull-title">镜像构建、推送与拉取流程</title>
+  <desc id="image-push-pull-desc">开发者机器用 docker build 构建镜像，用 docker push 推送到 Registry，只上传 Registry 中没有的层。Registry 存储镜像。生产服务器用 docker pull 请求镜像，Registry 返回本地缺少的层，生产服务器再用 docker run 运行容器。</desc>
+  <style>
+    #image-push-pull { max-width: 100%; height: auto }
+    #image-push-pull text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #image-push-pull .c { text-anchor: middle }
+    #image-push-pull .r { text-anchor: end }
+    #image-push-pull .s { font-size: 13px }
+    #image-push-pull .g { font-size: 12px; fill: #525252 }
+    #image-push-pull .t { font-weight: bold }
+    #image-push-pull .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #image-push-pull .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #image-push-pull .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #image-push-pull .b { fill: #EDF5FF; stroke: #4589FF }
+    #image-push-pull .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #image-push-pull .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #image-push-pull .u { fill: #F6F2FF; stroke: #A56EFF }
+    #image-push-pull .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #image-push-pull .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #image-push-pull .rd { fill: #A2191F }
+    #image-push-pull .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #image-push-pull .d { stroke-dasharray: 4 3 }
+    #image-push-pull .er { stroke: #FA4D56 }
+    #image-push-pull .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="image-push-pull-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="image-push-pull-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="image-push-pull-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="330" fill="#FFFFFF"/>
+  <path d="M110 44V322" style="stroke:#C6C6C6;fill:none"/>
+  <rect class="m" x="22" y="8" width="176" height="36" rx="5"/>
+  <text class="c t" x="110" y="31">开发者机器</text>
+  <path d="M360 44V322" style="stroke:#C6C6C6;fill:none"/>
+  <rect class="m" x="272" y="8" width="176" height="36" rx="5"/>
+  <text class="c t" x="360" y="31">Registry</text>
+  <path d="M610 44V322" style="stroke:#C6C6C6;fill:none"/>
+  <rect class="m" x="522" y="8" width="176" height="36" rx="5"/>
+  <text class="c t" x="610" y="31">生产服务器</text>
+  <rect class="n" x="22" y="61" width="176" height="46" rx="5"/>
+  <text class="c mo" x="110" y="81">docker build</text>
+  <text class="c g" x="110" y="99">构建镜像</text>
+  <path class="e" d="M110 146L358 146" marker-end="url(#image-push-pull-a)"/>
+  <text class="c mo" x="235" y="138">docker push</text>
+  <text class="c g" x="235" y="163">上传 Registry 中没有的层</text>
+  <rect class="b" x="272" y="170" width="176" height="32" rx="5"/>
+  <text class="c" x="360" y="191">存储镜像</text>
+  <path class="e" d="M610 226L362 226" marker-end="url(#image-push-pull-a)"/>
+  <text class="c mo" x="485" y="218">docker pull</text>
+  <path class="e e d" d="M360 258L608 258" marker-end="url(#image-push-pull-a)"/>
+  <text class="c g" x="485" y="250">返回本地缺少的层</text>
+  <rect class="n" x="522" y="271" width="176" height="46" rx="5"/>
+  <text class="c mo" x="610" y="291">docker run</text>
+  <text class="c g" x="610" y="309">运行容器</text>
+</svg>

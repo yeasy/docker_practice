@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="f-cgroups-limits" role="img" aria-labelledby="f-cgroups-limits-title f-cgroups-limits-desc">
+  <title id="f-cgroups-limits-title">Resource use without and with cgroup limits</title>
+  <desc id="f-cgroups-limits-desc">Without limits, container A can use all CPU and memory on the host, leaving nothing for B and C. With limits, A can use at most 2 cores and 1 GB, and B and C at most 1 core and 1 GB each, so no single container can exhaust the host.</desc>
+  <style>
+    #f-cgroups-limits { max-width: 100%; height: auto }
+    #f-cgroups-limits text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-cgroups-limits .c { text-anchor: middle }
+    #f-cgroups-limits .r { text-anchor: end }
+    #f-cgroups-limits .s { font-size: 13px }
+    #f-cgroups-limits .g { font-size: 12px; fill: #525252 }
+    #f-cgroups-limits .t { font-weight: bold }
+    #f-cgroups-limits .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-cgroups-limits .s.mo { font-size: 12.5px }
+    #f-cgroups-limits .t.mo { font-size: 13px }
+    #f-cgroups-limits .rd { font-size: 13px; fill: #A2191F }
+    #f-cgroups-limits .st { text-decoration: line-through; fill: #525252 }
+    #f-cgroups-limits .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-cgroups-limits .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-cgroups-limits .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-cgroups-limits .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-cgroups-limits .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-cgroups-limits .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-cgroups-limits .d { stroke-dasharray: 4 3 }
+    #f-cgroups-limits .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-cgroups-limits .er { stroke: #FA4D56 }
+    #f-cgroups-limits .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-cgroups-limits-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-cgroups-limits-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-cgroups-limits-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="306" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="130" rx="7"/>
+  <text class="t" x="28" y="37">No limits (default)</text>
+  <text class="r g" x="692" y="37">A full bar is everything the host has</text>
+  <text class="s" x="28" y="75">CPU</text>
+  <text class="s" x="28" y="115">Memory</text>
+  <rect class="p" x="14" y="164" width="692" height="130" rx="7"/>
+  <text class="t" x="28" y="189">Limits set with cgroups</text>
+  <text class="r g" x="692" y="189">A full bar is everything the host has</text>
+  <text class="s" x="28" y="227">CPU</text>
+  <text class="s" x="28" y="267">Memory</text>
+  <rect class="x" x="92" y="54" width="600" height="30" rx="4"/>
+  <text class="c rd" x="392" y="74">Used up by container A, nothing left for B and C</text>
+  <rect class="x" x="92" y="94" width="600" height="30" rx="4"/>
+  <text class="c rd" x="392" y="114">Used up by container A, nothing left for B and C</text>
+  <rect class="b" x="92" y="206" width="236" height="30" rx="4"/>
+  <text class="c s" x="210" y="226">A: 2 cores</text>
+  <rect class="b" x="332" y="206" width="116" height="30" rx="4"/>
+  <text class="c s" x="390" y="226">B: 1 core</text>
+  <rect class="b" x="452" y="206" width="116" height="30" rx="4"/>
+  <text class="c s" x="510" y="226">C: 1 core</text>
+  <rect class="n d" x="572" y="206" width="120" height="30" rx="4"/>
+  <text class="c g" x="632" y="226">Remaining</text>
+  <rect class="b" x="92" y="246" width="156" height="30" rx="4"/>
+  <text class="c s" x="170" y="266">A: 1 GB</text>
+  <rect class="b" x="252" y="246" width="156" height="30" rx="4"/>
+  <text class="c s" x="330" y="266">B: 1 GB</text>
+  <rect class="b" x="412" y="246" width="156" height="30" rx="4"/>
+  <text class="c s" x="490" y="266">C: 1 GB</text>
+  <rect class="n d" x="572" y="246" width="120" height="30" rx="4"/>
+  <text class="c g" x="632" y="266">Remaining</text>
+</svg>

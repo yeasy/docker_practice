@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="234" viewBox="0 0 720 234" id="f-bind-mount" role="img" aria-labelledby="f-bind-mount-title f-bind-mount-desc">
+  <title id="f-bind-mount-title">A bind mount gives the host and container the same files</title>
+  <desc id="f-bind-mount-desc">The host directory /home/user/code/ is mounted at /usr/share/nginx/html/ in the container. Both paths refer to the same files: index.html, style.css, and app.js. A change on either side is visible on the other, and files the image had in that directory are hidden.</desc>
+  <style>
+    #f-bind-mount { max-width: 100%; height: auto }
+    #f-bind-mount text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-bind-mount .c { text-anchor: middle }
+    #f-bind-mount .r { text-anchor: end }
+    #f-bind-mount .s { font-size: 13px }
+    #f-bind-mount .g { font-size: 12px; fill: #525252 }
+    #f-bind-mount .t { font-weight: bold }
+    #f-bind-mount .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-bind-mount .s.mo { font-size: 12.5px }
+    #f-bind-mount .t.mo { font-size: 13px }
+    #f-bind-mount .rd { font-size: 13px; fill: #A2191F }
+    #f-bind-mount .st { text-decoration: line-through; fill: #525252 }
+    #f-bind-mount .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-bind-mount .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-bind-mount .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-bind-mount .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-bind-mount .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-bind-mount .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-bind-mount .d { stroke-dasharray: 4 3 }
+    #f-bind-mount .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-bind-mount .er { stroke: #FA4D56 }
+    #f-bind-mount .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-bind-mount-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-bind-mount-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-bind-mount-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="234" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="304" height="210" rx="7"/>
+  <text class="t" x="28" y="36">Host</text>
+  <rect class="p" x="402" y="12" width="304" height="210" rx="7"/>
+  <text class="t" x="416" y="36">Container</text>
+  <rect class="b" x="28" y="46" width="276" height="158" rx="5"/>
+  <text class="t mo" x="42" y="70">/home/user/code/</text>
+  <rect class="n d" x="416" y="46" width="276" height="158" rx="5"/>
+  <text class="t mo" x="430" y="70">/usr/share/nginx/html/</text>
+  <rect class="n" x="42" y="82" width="248" height="30" rx="5"/>
+  <text class="c s mo" x="166" y="102">index.html</text>
+  <rect class="n d" x="430" y="82" width="248" height="30" rx="5"/>
+  <text class="c s mo" x="554" y="102">index.html</text>
+  <rect class="n" x="42" y="120" width="248" height="30" rx="5"/>
+  <text class="c s mo" x="166" y="140">style.css</text>
+  <rect class="n d" x="430" y="120" width="248" height="30" rx="5"/>
+  <text class="c s mo" x="554" y="140">style.css</text>
+  <rect class="n" x="42" y="158" width="248" height="30" rx="5"/>
+  <text class="c s mo" x="166" y="178">app.js</text>
+  <rect class="n d" x="430" y="158" width="248" height="30" rx="5"/>
+  <text class="c s mo" x="554" y="178">app.js</text>
+  <path class="e eb" d="M304 125L416 125" marker-start="url(#f-bind-mount-ab)" marker-end="url(#f-bind-mount-ab)"/>
+  <text class="c s" x="360" y="92.5">Bind mount</text>
+  <text class="c g" x="360" y="109.5">same files</text>
+</svg>

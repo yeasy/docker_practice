@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="238" viewBox="0 0 720 238" id="f-shared-base-layer" role="img" aria-labelledby="f-shared-base-layer-title f-shared-base-layer-desc">
+  <title id="f-shared-base-layer-title">Two images share one copy of the base layers</title>
+  <desc id="f-shared-base-layer-desc">nginx:1.30-alpine and myapp:1.0 each have their own layers on top of the layers of alpine:3.24, which are stored on disk only once.</desc>
+  <style>
+    #f-shared-base-layer { max-width: 100%; height: auto }
+    #f-shared-base-layer text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-shared-base-layer .c { text-anchor: middle }
+    #f-shared-base-layer .r { text-anchor: end }
+    #f-shared-base-layer .s { font-size: 13px }
+    #f-shared-base-layer .g { font-size: 12px; fill: #525252 }
+    #f-shared-base-layer .t { font-weight: bold }
+    #f-shared-base-layer .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-shared-base-layer .s.mo { font-size: 12.5px }
+    #f-shared-base-layer .t.mo { font-size: 13px }
+    #f-shared-base-layer .rd { font-size: 13px; fill: #A2191F }
+    #f-shared-base-layer .st { text-decoration: line-through; fill: #525252 }
+    #f-shared-base-layer .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-shared-base-layer .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-shared-base-layer .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-shared-base-layer .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-shared-base-layer .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-shared-base-layer .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-shared-base-layer .d { stroke-dasharray: 4 3 }
+    #f-shared-base-layer .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-shared-base-layer .er { stroke: #FA4D56 }
+    #f-shared-base-layer .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-shared-base-layer-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-shared-base-layer-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-shared-base-layer-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="238" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="336" height="214" rx="7"/>
+  <text class="t" x="28" y="36">nginx:1.30-alpine</text>
+  <rect class="n" x="28" y="50" width="308" height="46" rx="5"/>
+  <text class="c s" x="182" y="78">Layers of this image only</text>
+  <path class="e" d="M182 96L182 154" marker-end="url(#f-shared-base-layer-a)"/>
+  <rect class="p" x="370" y="12" width="336" height="214" rx="7"/>
+  <text class="t" x="384" y="36">myapp:1.0</text>
+  <rect class="n" x="384" y="50" width="308" height="46" rx="5"/>
+  <text class="c s" x="538" y="78">Layers of this image only</text>
+  <path class="e" d="M538 96L538 154" marker-end="url(#f-shared-base-layer-a)"/>
+  <rect x="148.92" y="112.5" width="66.16" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="182" y="126.5">Based on</text>
+  <rect x="504.92" y="112.5" width="66.16" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="538" y="126.5">Based on</text>
+  <rect class="k" x="28" y="154" width="664" height="56" rx="5"/>
+  <text class="c t" x="360" y="177.5">Layers of alpine:3.24</text>
+  <text class="c g" x="360" y="196.5">One shared copy saves disk space and download time</text>
+</svg>

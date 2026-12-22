@@ -84,11 +84,23 @@
 
 ### 一张图总结 Docker 的命令
 
-图 A-1 上半部分是命令触发的事件与容器状态变化，下半部分按操作对象归类常用命令。
+图 A-1 展示常用命令如何生成和传送镜像、改变容器状态。
 
-![Docker 命令总结](../../_images/cmd_logic.jpg)
+![build、pull、load 得到镜像，create 和 run 由镜像创建容器，start、stop、kill、pause、unpause 改变容器状态，rm 删除容器](../_images/cmd_logic.svg)
 
-图 A-1：容器生命周期与 Docker 常用命令
+图 A-1：Docker 命令与镜像、容器状态和 Registry 的关系
+
+图中没有列出的常用命令，按操作对象归类如下：
+
+| 操作对象 | 命令 |
+|------|------|
+| 容器 | `ps`、`logs`、`exec`、`attach`、`cp`、`diff`、`inspect`、`port`、`stats`、`top`、`rename`、`update`、`wait` |
+| 镜像 | `images`、`history`、`inspect`、`tag`、`rmi` |
+| 构建 | `buildx`、`bake`、`builder` |
+| 网络和数据卷 | `network`、`volume` |
+| 多容器应用 | `compose` |
+| 守护进程 | `info`、`version`、`events`、`system` |
+| Swarm 集群 | `swarm`、`node`、`service`、`stack`、`secret`、`config` |
 
 ### 参考
 

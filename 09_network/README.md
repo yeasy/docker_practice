@@ -6,28 +6,7 @@
 
 在 Linux 上，Docker 启动时会创建默认网桥 `docker0`，未指定网络的容器都连接到它：
 
-```mermaid
-graph TD
-    subgraph Host [宿主机]
-        eth0[物理网卡 eth0<br>192.168.1.100]
-        docker0[docker0 网桥<br>172.17.0.1]
-
-        subgraph Containers
-            subgraph ContainerA [容器 A]
-                eth0_A[eth0<br>172.17.0.2]
-            end
-            subgraph ContainerB [容器 B]
-                eth0_B[eth0<br>172.17.0.3]
-            end
-        end
-
-        eth0 <--> docker0
-        docker0 <--> eth0_A
-        docker0 <--> eth0_B
-    end
-
-    Internet((互联网)) <--> eth0
-```
+![容器 A 和容器 B 通过 veth 对连接宿主机的 docker0 网桥，访问互联网的流量经宿主机转发，从物理网卡 eth0 发出](./_images/bridge-overview.svg)
 
 ## 本章内容
 

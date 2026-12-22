@@ -235,7 +235,7 @@ RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
     pip install --requirement /tmp/requirements.txt
 ```
 
-For public remote files, the official documentation recommends `ADD`, because it invalidates the cache when the remote file changes and can verify the content with `--checksum`. `ADD` does not extract archives downloaded from a URL. Download and extract them in a separate build stage so that the archive does not end up in the final image:
+For public remote files, the official documentation recommends `ADD`, because it invalidates the cache when the remote file changes and can verify the content with `--checksum`. By default, `ADD` does not extract archives downloaded from a URL. With Dockerfile syntax 1.17 or later, add `--unpack=true` to extract them directly (see [Section 7.3](../07_dockerfile/7.3_add.md)). With older syntax, download and extract them in a separate build stage so that the archive does not end up in the final image:
 
 ```docker
 FROM alpine:3.24 AS src

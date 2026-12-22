@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="394" viewBox="0 0 720 394" id="f-volume-vs-layer" role="img" aria-labelledby="f-volume-vs-layer-title f-volume-vs-layer-desc">
+  <title id="f-volume-vs-layer-title">声明 VOLUME 前后，数据写到哪里</title>
+  <desc id="f-volume-vs-layer-desc">两行都没有在启动时指定挂载。没有 VOLUME 时，数据写入容器的可写层，删除容器后丢失；声明 VOLUME 后，Docker 自动创建匿名卷，数据写入卷，删除容器后卷保留。使用 --rm 或 docker rm -v 时匿名卷会一起删除。</desc>
+  <style>
+    #f-volume-vs-layer { max-width: 100%; height: auto }
+    #f-volume-vs-layer text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-volume-vs-layer .c { text-anchor: middle }
+    #f-volume-vs-layer .r { text-anchor: end }
+    #f-volume-vs-layer .s { font-size: 13px }
+    #f-volume-vs-layer .g { font-size: 12px; fill: #525252 }
+    #f-volume-vs-layer .t { font-weight: bold }
+    #f-volume-vs-layer .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-volume-vs-layer .s.mo { font-size: 12.5px }
+    #f-volume-vs-layer .t.mo { font-size: 13px }
+    #f-volume-vs-layer .rd { font-size: 13px; fill: #A2191F }
+    #f-volume-vs-layer .st { text-decoration: line-through; fill: #525252 }
+    #f-volume-vs-layer .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-volume-vs-layer .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-volume-vs-layer .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-volume-vs-layer .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-volume-vs-layer .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-volume-vs-layer .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-volume-vs-layer .d { stroke-dasharray: 4 3 }
+    #f-volume-vs-layer .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-volume-vs-layer .er { stroke: #FA4D56 }
+    #f-volume-vs-layer .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-volume-vs-layer-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-volume-vs-layer-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-volume-vs-layer-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="394" fill="#FFFFFF"/>
+  <text class="c t" x="313" y="28">运行时</text>
+  <text class="c t" x="597" y="28">执行 docker rm 之后</text>
+  <rect class="p" x="14" y="42" width="692" height="132" rx="7"/>
+  <rect class="p" x="14" y="188" width="692" height="194" rx="7"/>
+  <text class="t" x="28" y="103.5">没有 VOLUME</text>
+  <text class="g" x="28" y="122.5">启动时也未指定挂载</text>
+  <text class="t" x="28" y="280.5">声明 VOLUME</text>
+  <text class="g" x="28" y="299.5">启动时未指定挂载</text>
+  <rect class="n" x="176" y="56" width="274" height="104" rx="5"/>
+  <text class="t" x="188" y="78">容器</text>
+  <rect class="n" x="188" y="90" width="250" height="56" rx="5"/>
+  <text class="c s" x="313" y="113.5">可写层</text>
+  <text class="c g" x="313" y="132.5">数据库文件、上传文件</text>
+  <rect class="x" x="488" y="56" width="204" height="104" rx="5"/>
+  <text class="c rd" x="590" y="113">数据随可写层一起删除</text>
+  <path class="e er" d="M450 108L488 108" marker-end="url(#f-volume-vs-layer-ar)"/>
+  <rect class="n" x="176" y="202" width="274" height="68" rx="5"/>
+  <text class="t" x="188" y="224">容器</text>
+  <rect class="n" x="268" y="214" width="170" height="44" rx="5"/>
+  <text class="c s" x="353" y="231.5">挂载点</text>
+  <text class="c g mo" x="353" y="250.5">/var/lib/mysql</text>
+  <rect class="b" x="176" y="324" width="274" height="46" rx="5"/>
+  <text class="c t" x="313" y="342.5">匿名卷</text>
+  <text class="c g" x="313" y="361.5">数据库文件</text>
+  <path class="e" d="M353 324L353 258" marker-start="url(#f-volume-vs-layer-a)" marker-end="url(#f-volume-vs-layer-a)"/>
+  <rect x="302.5" y="287.5" width="101" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="353" y="301.5">自动创建并挂载</text>
+  <rect class="n d" x="488" y="202" width="204" height="68" rx="5"/>
+  <text class="c g" x="590" y="241">容器已删除</text>
+  <rect class="b" x="488" y="324" width="204" height="46" rx="5"/>
+  <text class="c t" x="590" y="342.5">匿名卷保留</text>
+  <text class="c g" x="590" y="361.5">使用 --rm 时一起删除</text>
+  <path class="e eb" d="M450 347L488 347" marker-end="url(#f-volume-vs-layer-ab)"/>
+  <path class="e" d="M450 236L488 236" marker-end="url(#f-volume-vs-layer-a)"/>
+</svg>

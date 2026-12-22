@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" id="env-consistency" role="img" aria-labelledby="env-consistency-title env-consistency-desc">
+  <title id="env-consistency-title">Shipping code compared with shipping an image</title>
+  <desc id="env-consistency-desc">When only code is shipped, development uses Python 3.14 on Ubuntu 24.04 and production uses Python 3.11 on Ubuntu 22.04, so the same code runs in one and fails in the other. When an image is shipped, the code, runtime, system files, and libraries travel together and the application runs in both.</desc>
+  <style>
+    #env-consistency { max-width: 100%; height: auto }
+    #env-consistency text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #env-consistency .c { text-anchor: middle }
+    #env-consistency .r { text-anchor: end }
+    #env-consistency .s { font-size: 13px }
+    #env-consistency .g { font-size: 12px; fill: #525252 }
+    #env-consistency .t { font-weight: bold }
+    #env-consistency .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #env-consistency .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #env-consistency .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #env-consistency .b { fill: #EDF5FF; stroke: #4589FF }
+    #env-consistency .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #env-consistency .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #env-consistency .u { fill: #F6F2FF; stroke: #A56EFF }
+    #env-consistency .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #env-consistency .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #env-consistency .rd { fill: #A2191F }
+    #env-consistency .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #env-consistency .d { stroke-dasharray: 4 3 }
+    #env-consistency .er { stroke: #FA4D56 }
+    #env-consistency .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="env-consistency-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="env-consistency-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="env-consistency-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="420" fill="#FFFFFF"/>
+  <text class="c t" x="268" y="26">Development</text>
+  <text class="c t" x="570" y="26">Production</text>
+  <rect class="p" x="8" y="42" width="704" height="178" rx="6"/>
+  <text class="t" x="22" y="114">Ship code only</text>
+  <text class="g" x="22" y="136">Each environment</text>
+  <text class="g" x="22" y="153">installs its own</text>
+  <text class="g" x="22" y="170">dependencies</text>
+  <rect class="n" x="158" y="56" width="220" height="108" rx="6"/>
+  <rect class="b" x="170" y="63" width="196" height="26" rx="4"/>
+  <text class="c" x="268" y="81">Application code</text>
+  <text class="c" x="268" y="108">Python 3.14</text>
+  <text class="c" x="268" y="129">Ubuntu 24.04 </text>
+  <text class="c" x="268" y="150">One set of libraries</text>
+  <path class="e" d="M268 164L268 184" marker-end="url(#env-consistency-a)"/>
+  <rect class="n" x="158" y="185" width="220" height="26" rx="4"/>
+  <text class="c" x="268" y="203">Runs successfully</text>
+  <rect class="n" x="460" y="56" width="220" height="108" rx="6"/>
+  <rect class="b" x="472" y="63" width="196" height="26" rx="4"/>
+  <text class="c" x="570" y="81">Application code</text>
+  <text class="c" x="570" y="108">Python 3.11</text>
+  <text class="c" x="570" y="129">Ubuntu 22.04 </text>
+  <text class="c" x="570" y="150">Different library versions</text>
+  <path class="e er" d="M570 164L570 184" marker-end="url(#env-consistency-ar)"/>
+  <rect class="x" x="460" y="185" width="220" height="26" rx="4"/>
+  <text class="c" x="570" y="203">Fails</text>
+  <path class="e eb" d="M368 76L470 76" marker-end="url(#env-consistency-ab)"/>
+  <text class="c s" x="419" y="68">same code</text>
+  <rect class="p" x="8" y="234" width="704" height="178" rx="6"/>
+  <text class="t" x="22" y="306">Ship an image</text>
+  <text class="g" x="22" y="328">Dependencies travel</text>
+  <text class="g" x="22" y="345">in the image</text>
+  <rect class="b" x="158" y="248" width="220" height="108" rx="6"/>
+  <text class="c" x="268" y="273">Application code</text>
+  <text class="c" x="268" y="300">Python 3.14</text>
+  <text class="c" x="268" y="321">Ubuntu 24.04 system files</text>
+  <text class="c" x="268" y="342">One set of libraries</text>
+  <path class="e" d="M268 356L268 376" marker-end="url(#env-consistency-a)"/>
+  <rect class="n" x="158" y="377" width="220" height="26" rx="4"/>
+  <text class="c" x="268" y="395">Runs successfully</text>
+  <rect class="b" x="460" y="248" width="220" height="108" rx="6"/>
+  <text class="c" x="570" y="273">Application code</text>
+  <text class="c" x="570" y="300">Python 3.14</text>
+  <text class="c" x="570" y="321">Ubuntu 24.04 system files</text>
+  <text class="c" x="570" y="342">One set of libraries</text>
+  <path class="e" d="M570 356L570 376" marker-end="url(#env-consistency-a)"/>
+  <rect class="n" x="460" y="377" width="220" height="26" rx="4"/>
+  <text class="c" x="570" y="395">Runs successfully</text>
+  <path class="e eb" d="M380 302L458 302" marker-end="url(#env-consistency-ab)"/>
+  <text class="c s" x="419" y="294">same image</text>
+</svg>

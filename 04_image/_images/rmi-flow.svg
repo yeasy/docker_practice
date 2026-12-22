@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="442" viewBox="0 0 720 442" id="rmi-flow" role="img" aria-labelledby="rmi-flow-title rmi-flow-desc">
+  <title id="rmi-flow-title">按名称删除镜像的流程</title>
+  <desc id="rmi-flow-desc">执行 docker rmi redis:8-alpine 时，先检查是否还有其他标签指向该镜像，有则只移除这个标签，镜像保留。没有则检查是否有容器使用该镜像，包括已停止的容器，有则报错，标签和镜像均保留。没有则移除标签、删除镜像，再逐层检查：仍被其他镜像使用的层保留，其余的层删除。</desc>
+  <style>
+    #rmi-flow { max-width: 100%; height: auto }
+    #rmi-flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #rmi-flow .c { text-anchor: middle }
+    #rmi-flow .r { text-anchor: end }
+    #rmi-flow .s { font-size: 13px }
+    #rmi-flow .g { font-size: 12px; fill: #525252 }
+    #rmi-flow .t { font-weight: bold }
+    #rmi-flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #rmi-flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #rmi-flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #rmi-flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #rmi-flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #rmi-flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #rmi-flow .u { fill: #F6F2FF; stroke: #A56EFF }
+    #rmi-flow .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #rmi-flow .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #rmi-flow .rd { fill: #A2191F }
+    #rmi-flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #rmi-flow .d { stroke-dasharray: 4 3 }
+    #rmi-flow .er { stroke: #FA4D56 }
+    #rmi-flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="rmi-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="rmi-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="rmi-flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="442" fill="#FFFFFF"/>
+  <rect class="n" x="70" y="10" width="240" height="36" rx="18"/>
+  <text class="c" x="190" y="33">docker rmi redis:8-alpine</text>
+  <path class="e" d="M190 46L190 70" marker-end="url(#rmi-flow-a)"/>
+  <path class="n" d="M40.2941 72H339.706L355 98L339.706 124H40.2941L25 98Z"/>
+  <text class="c" x="190" y="103">1. 还有其他标签指向该镜像？</text>
+  <path class="e" d="M355 98L454 98" marker-end="url(#rmi-flow-a)"/>
+  <rect x="393.5" y="88.5" width="21" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="404" y="102.5">有</text>
+  <rect class="n" x="456" y="75" width="256" height="46" rx="5"/>
+  <text class="c" x="584" y="93.5">只移除 redis:8-alpine 标签</text>
+  <text class="c" x="584" y="112.5">镜像保留</text>
+  <path class="e" d="M190 124L190 160" marker-end="url(#rmi-flow-a)"/>
+  <text class="s" x="200" y="146">没有</text>
+  <path class="n" d="M40.2941 162H339.706L355 188L339.706 214H40.2941L25 188Z"/>
+  <text class="c" x="190" y="183.5">2. 有容器使用该镜像？</text>
+  <text class="c" x="190" y="202.5">（包括已停止的容器）</text>
+  <path class="e er" d="M355 188L454 188" marker-end="url(#rmi-flow-ar)"/>
+  <rect x="393.5" y="178.5" width="21" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="404" y="192.5">有</text>
+  <rect class="x" x="456" y="165" width="256" height="46" rx="5"/>
+  <text class="c" x="584" y="183.5">报错</text>
+  <text class="c" x="584" y="202.5">标签和镜像均保留</text>
+  <path class="e" d="M190 214L190 250" marker-end="url(#rmi-flow-a)"/>
+  <text class="s" x="200" y="236">没有</text>
+  <rect class="n" x="25" y="252" width="330" height="40" rx="5"/>
+  <text class="c" x="190" y="277">3. 移除标签，删除镜像</text>
+  <path class="e" d="M190 292L190 316" marker-end="url(#rmi-flow-a)"/>
+  <path class="n" d="M40.2941 318H339.706L355 344L339.706 370H40.2941L25 344Z"/>
+  <text class="c" x="190" y="339.5">4. 该层仍被其他镜像使用？</text>
+  <text class="c" x="190" y="358.5">（逐层检查）</text>
+  <path class="e" d="M355 344L454 344" marker-end="url(#rmi-flow-a)"/>
+  <rect x="393.5" y="334.5" width="21" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="404" y="348.5">是</text>
+  <rect class="n" x="456" y="321" width="256" height="46" rx="5"/>
+  <text class="c" x="584" y="349">保留该层</text>
+  <path class="e" d="M190 370L190 400" marker-end="url(#rmi-flow-a)"/>
+  <text class="s" x="200" y="390">否</text>
+  <rect class="n" x="25" y="401" width="330" height="32" rx="5"/>
+  <text class="c" x="190" y="422">删除该层</text>
+</svg>

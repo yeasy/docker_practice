@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" id="f-writable-layer-lifecycle" role="img" aria-labelledby="f-writable-layer-lifecycle-title f-writable-layer-lifecycle-desc">
+  <title id="f-writable-layer-lifecycle-title">Data in the writable layer is deleted with the container</title>
+  <desc id="f-writable-layer-lifecycle-desc">Container 1 writes data to its own writable layer. Removing the container deletes that layer and the data. Container 2, created from the same image, gets a new, empty writable layer. The read-only image layers stay in place throughout.</desc>
+  <style>
+    #f-writable-layer-lifecycle { max-width: 100%; height: auto }
+    #f-writable-layer-lifecycle text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-writable-layer-lifecycle .c { text-anchor: middle }
+    #f-writable-layer-lifecycle .r { text-anchor: end }
+    #f-writable-layer-lifecycle .s { font-size: 13px }
+    #f-writable-layer-lifecycle .g { font-size: 12px; fill: #525252 }
+    #f-writable-layer-lifecycle .t { font-weight: bold }
+    #f-writable-layer-lifecycle .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-writable-layer-lifecycle .s.mo { font-size: 12.5px }
+    #f-writable-layer-lifecycle .t.mo { font-size: 13px }
+    #f-writable-layer-lifecycle .rd { font-size: 13px; fill: #A2191F }
+    #f-writable-layer-lifecycle .st { text-decoration: line-through; fill: #525252 }
+    #f-writable-layer-lifecycle .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-writable-layer-lifecycle .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-writable-layer-lifecycle .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-writable-layer-lifecycle .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-writable-layer-lifecycle .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-writable-layer-lifecycle .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-writable-layer-lifecycle .d { stroke-dasharray: 4 3 }
+    #f-writable-layer-lifecycle .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-writable-layer-lifecycle .er { stroke: #FA4D56 }
+    #f-writable-layer-lifecycle .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-writable-layer-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-writable-layer-lifecycle-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-writable-layer-lifecycle-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="250" fill="#FFFFFF"/>
+  <text class="c t" x="104" y="30">Container 1 runs</text>
+  <text class="c t" x="360" y="30">Container 1 is removed</text>
+  <text class="c t" x="616" y="30">Container 2 is created</text>
+  <rect class="n" x="14" y="46" width="180" height="92" rx="5"/>
+  <text class="t" x="26" y="68">Container 1</text>
+  <rect class="b" x="24" y="78" width="160" height="48" rx="5"/>
+  <text class="c s" x="104" y="97.5">Writable layer</text>
+  <text class="c g" x="104" y="116.5">Data from the app</text>
+  <rect class="x" x="270" y="46" width="180" height="92" rx="5"/>
+  <text class="c rd" x="360" y="87.5">Writable layer deleted</text>
+  <text class="c rd" x="360" y="106.5">Data lost</text>
+  <rect class="n" x="526" y="46" width="180" height="92" rx="5"/>
+  <text class="t" x="538" y="68">Container 2</text>
+  <rect class="n" x="536" y="78" width="160" height="48" rx="5"/>
+  <text class="c s" x="616" y="97.5">New writable layer</text>
+  <text class="c g" x="616" y="116.5">Empty</text>
+  <path class="e er" d="M194 92L270 92" marker-end="url(#f-writable-layer-lifecycle-ar)"/>
+  <text class="c g" x="232" y="84">docker rm</text>
+  <path class="e" d="M450 92L526 92" marker-end="url(#f-writable-layer-lifecycle-a)"/>
+  <text class="c g" x="488" y="84">docker run</text>
+  <rect class="m" x="14" y="184" width="692" height="52" rx="5"/>
+  <text class="c t" x="360" y="205.5">Image layers (read-only)</text>
+  <text class="c g" x="360" y="224.5">Not affected when a container is removed</text>
+  <path class="e" d="M104 138L104 184"/>
+  <path class="e" d="M616 138L616 184"/>
+</svg>

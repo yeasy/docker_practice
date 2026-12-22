@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="364" viewBox="0 0 720 364" id="container-isolation" role="img" aria-labelledby="container-isolation-title container-isolation-desc">
+  <title id="container-isolation-title">虚拟机与容器的隔离边界</title>
+  <desc id="container-isolation-desc">虚拟机各有自己的内核，隔离边界是虚拟机管理程序。容器进程共享宿主机内核，隔离边界由内核的多种机制共同构成：Namespace 隔离资源视图，Cgroups 限制资源用量，Capabilities 限制特权操作，Seccomp 过滤系统调用，AppArmor 和 SELinux 控制资源访问。</desc>
+  <style>
+    #container-isolation { max-width: 100%; height: auto }
+    #container-isolation text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #container-isolation .c { text-anchor: middle }
+    #container-isolation .r { text-anchor: end }
+    #container-isolation .s { font-size: 13px }
+    #container-isolation .g { font-size: 12px; fill: #525252 }
+    #container-isolation .t { font-weight: bold }
+    #container-isolation .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #container-isolation .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #container-isolation .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #container-isolation .b { fill: #EDF5FF; stroke: #4589FF }
+    #container-isolation .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #container-isolation .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #container-isolation .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #container-isolation .d { stroke-dasharray: 4 3 }
+    #container-isolation .er { stroke: #FA4D56 }
+    #container-isolation .eb { stroke: #4589FF }
+    #container-isolation .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #container-isolation .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="container-isolation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="container-isolation-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="container-isolation-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="364" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="14" width="330" height="336" rx="6"/>
+  <text class="t" x="28" y="36">虚拟机</text>
+  <text class="r g" x="330" y="36">各有独立内核</text>
+  <rect class="p" x="360" y="14" width="346" height="336" rx="6"/>
+  <text class="t" x="374" y="36">容器</text>
+  <text class="r g" x="692" y="36">共享宿主机内核</text>
+  <rect class="n" x="28" y="52" width="148" height="128" rx="5"/>
+  <rect class="n" x="42" y="66" width="120" height="36" rx="5"/>
+  <text class="c s" x="102" y="89">应用</text>
+  <rect class="m" x="42" y="124" width="120" height="40" rx="5"/>
+  <text class="c s" x="102" y="149">客户机内核</text>
+  <path class="e" d="M102 102L102 124" marker-end="url(#container-isolation-a)"/>
+  <path class="e" d="M102 180L102 212" marker-end="url(#container-isolation-a)"/>
+  <rect class="n" x="182" y="52" width="148" height="128" rx="5"/>
+  <rect class="n" x="196" y="66" width="120" height="36" rx="5"/>
+  <text class="c s" x="256" y="89">应用</text>
+  <rect class="m" x="196" y="124" width="120" height="40" rx="5"/>
+  <text class="c s" x="256" y="149">客户机内核</text>
+  <path class="e" d="M256 102L256 124" marker-end="url(#container-isolation-a)"/>
+  <path class="e" d="M256 180L256 212" marker-end="url(#container-isolation-a)"/>
+  <rect class="b" x="28" y="212" width="302" height="52" rx="5"/>
+  <text class="c t" x="179" y="234.5">虚拟机管理程序</text>
+  <text class="c g" x="179" y="251.5">隔离边界</text>
+  <path class="e" d="M179 264L179 292" marker-end="url(#container-isolation-a)"/>
+  <rect class="n" x="28" y="292" width="302" height="44" rx="5"/>
+  <text class="c t" x="179" y="319">宿主机</text>
+  <rect class="n" x="376" y="66" width="150" height="36" rx="5"/>
+  <text class="c s" x="451" y="89">容器进程</text>
+  <path class="e" d="M451 102L451 120" marker-end="url(#container-isolation-a)"/>
+  <rect class="n" x="540" y="66" width="150" height="36" rx="5"/>
+  <text class="c s" x="615" y="89">容器进程</text>
+  <path class="e" d="M615 102L615 120" marker-end="url(#container-isolation-a)"/>
+  <rect class="n" x="374" y="120" width="318" height="216" rx="5"/>
+  <rect class="b" x="386" y="144" width="294" height="152" rx="5"/>
+  <text class="c s" x="533" y="165">隔离边界：多种内核机制</text>
+  <text class="c t" x="533" y="322">宿主机内核</text>
+  <text class="t s" x="400" y="190">Namespace</text>
+  <text class="r s" x="666" y="190">隔离资源视图</text>
+  <text class="t s" x="400" y="213">Cgroups</text>
+  <text class="r s" x="666" y="213">限制资源用量</text>
+  <text class="t s" x="400" y="236">Capabilities</text>
+  <text class="r s" x="666" y="236">限制特权操作</text>
+  <text class="t s" x="400" y="259">Seccomp</text>
+  <text class="r s" x="666" y="259">过滤系统调用</text>
+  <text class="t s" x="400" y="282">AppArmor / SELinux</text>
+  <text class="r s" x="666" y="282">控制资源访问</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="docker" role="img" aria-labelledby="docker-title docker-desc">
+  <title id="docker-title">容器的层次结构</title>
+  <desc id="docker-desc">每个容器只包含应用和依赖库，应用直接运行在宿主机的 Linux 内核上，由 Namespace 隔离，由 cgroups 限制资源。宿主机内核和硬件由所有容器共用。Docker Engine 负责创建和管理容器，不在应用与内核之间。</desc>
+  <style>
+    #docker { max-width: 100%; height: auto }
+    #docker text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #docker .c { text-anchor: middle }
+    #docker .r { text-anchor: end }
+    #docker .s { font-size: 13px }
+    #docker .g { font-size: 12px; fill: #525252 }
+    #docker .t { font-weight: bold }
+    #docker .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #docker .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #docker .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #docker .b { fill: #EDF5FF; stroke: #4589FF }
+    #docker .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #docker .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #docker .u { fill: #F6F2FF; stroke: #A56EFF }
+    #docker .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #docker .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #docker .rd { fill: #A2191F }
+    #docker .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #docker .d { stroke-dasharray: 4 3 }
+    #docker .er { stroke: #FA4D56 }
+    #docker .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="docker-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="docker-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="docker-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="306" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="222" height="112" rx="6"/>
+  <text class="c t" x="119" y="28">容器 A</text>
+  <rect class="n" x="18" y="38" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="58">应用 A</text>
+  <rect class="n" x="18" y="74" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="94">依赖库</text>
+  <rect class="p" x="238" y="8" width="222" height="112" rx="6"/>
+  <text class="c t" x="349" y="28">容器 B</text>
+  <rect class="n" x="248" y="38" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="58">应用 B</text>
+  <rect class="n" x="248" y="74" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="94">依赖库</text>
+  <path class="e" d="M119 120L119 146" marker-end="url(#docker-a)"/>
+  <path class="e" d="M349 120L349 146" marker-end="url(#docker-a)"/>
+  <text class="c g" x="234" y="138">系统调用</text>
+  <rect class="b" x="8" y="148" width="452" height="50" rx="4"/>
+  <text class="c" x="234" y="169">宿主机的 Linux 内核</text>
+  <text class="c g" x="234" y="187">Namespace 隔离，cgroups 限制资源</text>
+  <rect class="n" x="8" y="204" width="452" height="30" rx="4"/>
+  <text class="c" x="234" y="224">物理硬件</text>
+  <path class="e" d="M470 14Q478 14 478 22V56.0Q478 64.0 486 64.0Q478 64.0 478 72.0V106Q478 114 470 114"/>
+  <path class="e" d="M470 150Q478 150 478 158V183.0Q478 191.0 486 191.0Q478 191.0 478 199.0V224Q478 232 470 232"/>
+  <text class="t" x="498" y="50">每个容器各有一份</text>
+  <text class="s" x="498" y="71">应用和依赖库，</text>
+  <text class="s" x="498" y="90">没有自己的内核</text>
+  <text class="t" x="498" y="196">所有容器共用</text>
+  <rect class="n d" x="8" y="254" width="704" height="42" rx="5"/>
+  <text class="t" x="22" y="280">Docker Engine</text>
+  <text class="s" x="134" y="280">负责创建和管理容器；应用运行时直接使用宿主机内核，不经过它</text>
+</svg>

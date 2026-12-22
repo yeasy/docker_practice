@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" id="f-user-namespace" role="img" aria-labelledby="f-user-namespace-title f-user-namespace-desc">
+  <title id="f-user-namespace-title">用户命名空间把容器内的 UID 映射为宿主机上的另一组 UID</title>
+  <desc id="f-user-namespace-desc">容器内的 root（UID 0）映射为宿主机的 UID 100000，是非特权用户；daemon（UID 1）映射为 UID 100001。宿主机自己的 root 与容器内的 root 不是同一个用户。</desc>
+  <style>
+    #f-user-namespace { max-width: 100%; height: auto }
+    #f-user-namespace text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-user-namespace .c { text-anchor: middle }
+    #f-user-namespace .r { text-anchor: end }
+    #f-user-namespace .s { font-size: 13px }
+    #f-user-namespace .g { font-size: 12px; fill: #525252 }
+    #f-user-namespace .t { font-weight: bold }
+    #f-user-namespace .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-user-namespace .s.mo { font-size: 12.5px }
+    #f-user-namespace .t.mo { font-size: 13px }
+    #f-user-namespace .rd { font-size: 13px; fill: #A2191F }
+    #f-user-namespace .st { text-decoration: line-through; fill: #525252 }
+    #f-user-namespace .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-user-namespace .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-user-namespace .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-user-namespace .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-user-namespace .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-user-namespace .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-user-namespace .d { stroke-dasharray: 4 3 }
+    #f-user-namespace .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-user-namespace .er { stroke: #FA4D56 }
+    #f-user-namespace .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-user-namespace-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-user-namespace-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-user-namespace-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="236" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="276" height="212" rx="7"/>
+  <text class="t" x="28" y="36">容器内</text>
+  <rect class="p" x="430" y="12" width="276" height="212" rx="7"/>
+  <text class="t" x="444" y="36">宿主机</text>
+  <rect class="n d" x="444" y="48" width="248" height="46" rx="5"/>
+  <text class="c t" x="568" y="66.5">UID 0</text>
+  <text class="c g" x="568" y="85.5">宿主机的 root，不在映射范围内</text>
+  <rect class="b" x="28" y="106" width="248" height="46" rx="5"/>
+  <text class="c t" x="152" y="124.5">UID 0</text>
+  <text class="c g" x="152" y="143.5">root</text>
+  <rect class="b" x="444" y="106" width="248" height="46" rx="5"/>
+  <text class="c t" x="568" y="124.5">UID 100000</text>
+  <text class="c g" x="568" y="143.5">非特权用户</text>
+  <path class="e eb" d="M276 129L444 129" marker-end="url(#f-user-namespace-ab)"/>
+  <rect x="342" y="119.5" width="36" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="360" y="133.5">映射</text>
+  <rect class="n" x="28" y="164" width="248" height="46" rx="5"/>
+  <text class="c t" x="152" y="182.5">UID 1</text>
+  <text class="c g" x="152" y="201.5">daemon</text>
+  <rect class="n" x="444" y="164" width="248" height="46" rx="5"/>
+  <text class="c t" x="568" y="182.5">UID 100001</text>
+  <text class="c g" x="568" y="201.5">非特权用户</text>
+  <path class="e" d="M276 187L444 187" marker-end="url(#f-user-namespace-a)"/>
+  <rect x="342" y="177.5" width="36" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="360" y="191.5">映射</text>
+</svg>

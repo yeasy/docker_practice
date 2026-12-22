@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="354" viewBox="0 0 720 354" id="virtualization" role="img" aria-labelledby="virtualization-title virtualization-desc">
+  <title id="virtualization-title">Layers of a virtual machine host</title>
+  <desc id="virtualization-desc">Each virtual machine contains an application, its libraries, and a guest operating system with its own kernel, all on virtual hardware. The hypervisor, host operating system, and physical hardware are shared by every virtual machine.</desc>
+  <style>
+    #virtualization { max-width: 100%; height: auto }
+    #virtualization text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #virtualization .c { text-anchor: middle }
+    #virtualization .r { text-anchor: end }
+    #virtualization .s { font-size: 13px }
+    #virtualization .g { font-size: 12px; fill: #525252 }
+    #virtualization .t { font-weight: bold }
+    #virtualization .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #virtualization .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #virtualization .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #virtualization .b { fill: #EDF5FF; stroke: #4589FF }
+    #virtualization .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #virtualization .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #virtualization .u { fill: #F6F2FF; stroke: #A56EFF }
+    #virtualization .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #virtualization .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #virtualization .rd { fill: #A2191F }
+    #virtualization .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #virtualization .d { stroke-dasharray: 4 3 }
+    #virtualization .er { stroke: #FA4D56 }
+    #virtualization .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="virtualization-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="virtualization-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="virtualization-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="354" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="222" height="204" rx="6"/>
+  <text class="c t" x="119" y="28">Virtual machine A</text>
+  <rect class="n" x="18" y="38" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="58">App A</text>
+  <rect class="n" x="18" y="74" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="94">Libraries</text>
+  <rect class="b" x="18" y="110" width="202" height="48" rx="4"/>
+  <text class="c" x="119" y="130">Guest OS</text>
+  <text class="c g" x="119" y="148">with its own kernel</text>
+  <rect class="n" x="18" y="164" width="202" height="30" rx="4"/>
+  <text class="c" x="119" y="184">Virtual hardware</text>
+  <rect class="p" x="238" y="8" width="222" height="204" rx="6"/>
+  <text class="c t" x="349" y="28">Virtual machine B</text>
+  <rect class="n" x="248" y="38" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="58">App B</text>
+  <rect class="n" x="248" y="74" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="94">Libraries</text>
+  <rect class="b" x="248" y="110" width="202" height="48" rx="4"/>
+  <text class="c" x="349" y="130">Guest OS</text>
+  <text class="c g" x="349" y="148">with its own kernel</text>
+  <rect class="n" x="248" y="164" width="202" height="30" rx="4"/>
+  <text class="c" x="349" y="184">Virtual hardware</text>
+  <rect class="n" x="8" y="222" width="452" height="48" rx="4"/>
+  <text class="c" x="234" y="242">Hypervisor</text>
+  <text class="c g" x="234" y="260">presents virtual hardware to each VM</text>
+  <rect class="n" x="8" y="276" width="452" height="30" rx="4"/>
+  <text class="c" x="234" y="296">Host operating system</text>
+  <rect class="n" x="8" y="312" width="452" height="30" rx="4"/>
+  <text class="c" x="234" y="332">Physical hardware</text>
+  <path class="e" d="M470 14Q478 14 478 22V102.0Q478 110.0 486 110.0Q478 110.0 478 118.0V198Q478 206 470 206"/>
+  <path class="e" d="M470 224Q478 224 478 232V275.0Q478 283.0 486 283.0Q478 283.0 478 291.0V334Q478 342 470 342"/>
+  <text class="t" x="498" y="96">One set per VM</text>
+  <text class="s" x="498" y="117">application, libraries, and</text>
+  <text class="s" x="498" y="136">a complete guest OS</text>
+  <text class="t" x="498" y="278">Shared by all VMs</text>
+</svg>

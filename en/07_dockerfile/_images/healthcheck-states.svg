@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" id="f-healthcheck-states" role="img" aria-labelledby="f-healthcheck-states-title f-healthcheck-states-desc">
+  <title id="f-healthcheck-states-title">Container health status transitions</title>
+  <desc id="f-healthcheck-states-desc">A container begins in starting. A successful check makes it healthy; N consecutive failures make it unhealthy, where N is set by --retries and defaults to 3. A healthy container becomes unhealthy after N consecutive failures, and one successful check makes it healthy again.</desc>
+  <style>
+    #f-healthcheck-states { max-width: 100%; height: auto }
+    #f-healthcheck-states text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #f-healthcheck-states .c { text-anchor: middle }
+    #f-healthcheck-states .r { text-anchor: end }
+    #f-healthcheck-states .s { font-size: 13px }
+    #f-healthcheck-states .g { font-size: 12px; fill: #525252 }
+    #f-healthcheck-states .t { font-weight: bold }
+    #f-healthcheck-states .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace }
+    #f-healthcheck-states .s.mo { font-size: 12.5px }
+    #f-healthcheck-states .t.mo { font-size: 13px }
+    #f-healthcheck-states .rd { font-size: 13px; fill: #A2191F }
+    #f-healthcheck-states .st { text-decoration: line-through; fill: #525252 }
+    #f-healthcheck-states .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-healthcheck-states .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-healthcheck-states .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-healthcheck-states .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-healthcheck-states .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-healthcheck-states .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-healthcheck-states .d { stroke-dasharray: 4 3 }
+    #f-healthcheck-states .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-healthcheck-states .er { stroke: #FA4D56 }
+    #f-healthcheck-states .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-healthcheck-states-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-healthcheck-states-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-healthcheck-states-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="262" fill="#FFFFFF"/>
+  <rect class="n" x="14" y="109" width="104" height="40" rx="20"/>
+  <text class="c s" x="66" y="134">Start</text>
+  <rect class="n" x="176" y="106" width="132" height="46" rx="23"/>
+  <text class="c t" x="242" y="134">starting</text>
+  <rect class="n" x="508" y="24" width="150" height="46" rx="23"/>
+  <text class="c t" x="583" y="52">healthy</text>
+  <rect class="x" x="508" y="188" width="150" height="46" rx="23"/>
+  <text class="c t" x="583" y="216">unhealthy</text>
+  <path class="e" d="M118 129L176 129" marker-end="url(#f-healthcheck-states-a)"/>
+  <path class="e" d="M242 106L242 53Q242 47 248 47L508 47" marker-end="url(#f-healthcheck-states-a)"/>
+  <rect x="320.86" y="37.5" width="108.28" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="375" y="51.5">Check succeeds</text>
+  <path class="e er" d="M242 152L242 205Q242 211 248 211L508 211" marker-end="url(#f-healthcheck-states-ar)"/>
+  <rect x="303.31" y="201.5" width="143.38" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="375" y="215.5">N failures in a row</text>
+  <path class="e er" d="M550 70L550 188" marker-end="url(#f-healthcheck-states-ar)"/>
+  <rect x="509.9" y="111" width="80.2" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="550" y="125">N failures</text>
+  <text class="c s" x="550" y="142">in a row</text>
+  <path class="e" d="M628 188L628 70" marker-end="url(#f-healthcheck-states-a)"/>
+  <rect x="607" y="111" width="66" height="36" fill="#FFFFFF"/>
+  <text class="c s" x="640" y="125">Check</text>
+  <text class="c s" x="640" y="142">succeeds</text>
+  <text class="c g" x="360" y="253">N is set by --retries (default 3); failures in the start period do not count</text>
+</svg>

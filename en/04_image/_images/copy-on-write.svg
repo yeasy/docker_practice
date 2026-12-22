@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="copy-on-write" role="img" aria-labelledby="copy-on-write-title copy-on-write-desc">
+  <title id="copy-on-write-title">What happens in the layers when a file is read, modified, or deleted</title>
+  <desc id="copy-on-write-desc">To read a file, Docker searches downward from the container layer and finds a in image layer 1. To modify a file, it copies b from image layer 2 to the container layer and changes the copy; the original in the image layer is unchanged. To delete a file, it creates a whiteout in the container layer. c still exists in image layer 1 but the container cannot see it.</desc>
+  <style>
+    #copy-on-write { max-width: 100%; height: auto }
+    #copy-on-write text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #copy-on-write .c { text-anchor: middle }
+    #copy-on-write .r { text-anchor: end }
+    #copy-on-write .s { font-size: 13px }
+    #copy-on-write .g { font-size: 12px; fill: #525252 }
+    #copy-on-write .t { font-weight: bold }
+    #copy-on-write .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #copy-on-write .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #copy-on-write .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #copy-on-write .b { fill: #EDF5FF; stroke: #4589FF }
+    #copy-on-write .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #copy-on-write .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #copy-on-write .u { fill: #F6F2FF; stroke: #A56EFF }
+    #copy-on-write .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #copy-on-write .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #copy-on-write .rd { fill: #A2191F }
+    #copy-on-write .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #copy-on-write .d { stroke-dasharray: 4 3 }
+    #copy-on-write .er { stroke: #FA4D56 }
+    #copy-on-write .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="copy-on-write-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="copy-on-write-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="copy-on-write-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="372" fill="#FFFFFF"/>
+  <text class="t" x="8" y="83">The container sees</text>
+  <rect class="b" x="8" y="113" width="704" height="54" rx="5"/>
+  <text class="t" x="20" y="138">Container layer</text>
+  <text class="g" x="20" y="155">writable</text>
+  <rect class="p" x="8" y="203" width="704" height="54" rx="5"/>
+  <text class="t" x="20" y="228">Image layer 2</text>
+  <text class="g" x="20" y="245">read-only</text>
+  <rect class="p" x="8" y="269" width="704" height="54" rx="5"/>
+  <text class="t" x="20" y="294">Image layer 1</text>
+  <text class="g" x="20" y="311">read-only</text>
+  <text class="c t" x="246" y="28">Read a</text>
+  <rect class="n" x="172" y="61" width="148" height="34" rx="17"/>
+  <text class="c s" x="246" y="83">a</text>
+  <text class="c t" x="420" y="28">Modify b</text>
+  <rect class="n" x="346" y="61" width="148" height="34" rx="17"/>
+  <text class="c s" x="420" y="83">the modified b</text>
+  <text class="c t" x="594" y="28">Delete c</text>
+  <rect class="n" x="520" y="61" width="148" height="34" rx="17"/>
+  <text class="c s" x="594" y="83">no c</text>
+  <path class="e" d="M158 44L712 44"/>
+  <rect class="n" x="191" y="279" width="110" height="34" rx="5"/>
+  <text class="c" x="246" y="301">a</text>
+  <path class="e eb" d="M246 95L246 277" marker-end="url(#copy-on-write-ab)"/>
+  <rect x="216.4" y="130.5" width="59.2" height="19" fill="#EDF5FF"/>
+  <text class="c g" x="246" y="144.5">not here</text>
+  <rect x="216.4" y="220.5" width="59.2" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="246" y="234.5">not here</text>
+  <rect class="n" x="365" y="213" width="110" height="34" rx="5"/>
+  <text class="c" x="420" y="235">b</text>
+  <rect class="k" x="365" y="123" width="110" height="34" rx="5"/>
+  <text class="c" x="420" y="145">b (copy)</text>
+  <path class="e eb" d="M420 213L420 159" marker-end="url(#copy-on-write-ab)"/>
+  <text class="g" x="428" y="190">copy, then modify</text>
+  <path class="e" d="M420 123L420 97" marker-end="url(#copy-on-write-a)"/>
+  <rect class="n" x="539" y="279" width="110" height="34" rx="5"/>
+  <text class="c" x="594" y="301">c</text>
+  <rect class="x" x="524" y="123" width="140" height="34" rx="5"/>
+  <text class="c" x="594" y="145">whiteout for c</text>
+  <path class="e er d" d="M594 157L594 277" marker-end="url(#copy-on-write-ar)"/>
+  <rect x="548.4" y="220.5" width="91.2" height="19" fill="#F7F8FA"/>
+  <text class="c g" x="594" y="234.5">hides c below</text>
+  <text class="c g" x="246" y="346">stops at the first layer</text>
+  <text class="c g" x="246" y="362">that has the file</text>
+  <text class="c g" x="420" y="346">b in the image layer</text>
+  <text class="c g" x="420" y="362">is unchanged</text>
+  <text class="c g" x="594" y="346">c still takes up space</text>
+  <text class="c g" x="594" y="362">in the image layer</text>
+</svg>

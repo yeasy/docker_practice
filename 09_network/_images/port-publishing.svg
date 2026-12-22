@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" id="f-port-publishing" role="img" aria-labelledby="f-port-publishing-title f-port-publishing-desc">
+  <title id="f-port-publishing-title">发布端口后，请求经两条路径到达容器</title>
+  <desc id="f-port-publishing-desc">以 -p 8080:80 为例。外部主机的请求命中内核中的 DNAT 规则，目标改为 172.17.0.2:80，容器看到的是客户端 IP；宿主机访问 127.0.0.1:8080 时由用户态的 docker-proxy 转发，容器看到的来源是网关 172.17.0.1。</desc>
+  <style>
+    #f-port-publishing { max-width: 100%; height: auto }
+    #f-port-publishing text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-port-publishing .c { text-anchor: middle }
+    #f-port-publishing .r { text-anchor: end }
+    #f-port-publishing .s { font-size: 13px }
+    #f-port-publishing .g { font-size: 12px; fill: #525252 }
+    #f-port-publishing .t { font-weight: bold }
+    #f-port-publishing .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-port-publishing .s.mo { font-size: 12.5px }
+    #f-port-publishing .t.mo { font-size: 13px }
+    #f-port-publishing .rd { font-size: 13px; fill: #A2191F }
+    #f-port-publishing .st { text-decoration: line-through; fill: #525252 }
+    #f-port-publishing .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-port-publishing .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-port-publishing .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-port-publishing .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-port-publishing .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-port-publishing .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-port-publishing .d { stroke-dasharray: 4 3 }
+    #f-port-publishing .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-port-publishing .er { stroke: #FA4D56 }
+    #f-port-publishing .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-port-publishing-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-port-publishing-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-port-publishing-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="280" fill="#FFFFFF"/>
+  <rect class="p" x="190" y="12" width="516" height="256" rx="7"/>
+  <text class="t" x="204" y="36">宿主机，-p 8080:80</text>
+  <rect class="n" x="526" y="28" width="166" height="226" rx="5"/>
+  <text class="c t" x="609" y="52">容器</text>
+  <text class="c g mo" x="609" y="70">172.17.0.2:80</text>
+  <rect class="n" x="540" y="86" width="138" height="56" rx="5"/>
+  <text class="c g" x="609" y="109.5">看到的来源</text>
+  <text class="c s" x="609" y="128.5">客户端 IP</text>
+  <rect class="n" x="540" y="186" width="138" height="56" rx="5"/>
+  <text class="c g" x="609" y="209.5">看到的来源</text>
+  <text class="c s" x="609" y="228.5">172.17.0.1（网关）</text>
+  <rect class="n" x="14" y="84" width="140" height="60" rx="5"/>
+  <text class="c t" x="84" y="109.5">外部主机</text>
+  <text class="c g" x="84" y="128.5">访问宿主机 IP:8080</text>
+  <rect class="b" x="290" y="78" width="186" height="72" rx="5"/>
+  <text class="c t" x="383" y="101">防火墙 DNAT 规则</text>
+  <text class="c g" x="383" y="119">在内核中转发</text>
+  <text class="c g" x="383" y="137">目标改为 172.17.0.2:80</text>
+  <rect class="n" x="200" y="184" width="140" height="60" rx="5"/>
+  <text class="c t" x="270" y="209.5">本机程序</text>
+  <text class="c g" x="270" y="228.5">访问 127.0.0.1:8080</text>
+  <rect class="n" x="366" y="178" width="136" height="72" rx="5"/>
+  <text class="c t" x="434" y="201">docker-proxy</text>
+  <text class="c g" x="434" y="219">在用户态转发</text>
+  <text class="c g" x="434" y="237">DNAT 未处理的流量</text>
+  <path class="e" d="M154 114L290 114" marker-end="url(#f-port-publishing-a)"/>
+  <path class="e" d="M476 114L540 114" marker-end="url(#f-port-publishing-a)"/>
+  <path class="e" d="M340 214L366 214" marker-end="url(#f-port-publishing-a)"/>
+  <path class="e" d="M502 214L540 214" marker-end="url(#f-port-publishing-a)"/>
+</svg>

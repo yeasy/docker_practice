@@ -6,28 +6,7 @@ This chapter explains how containers communicate with one another, with the host
 
 On Linux, Docker creates the default `docker0` bridge at startup. Containers join it unless you specify a network.
 
-```mermaid
-graph TD
-    subgraph Host [Host]
-        eth0[Physical network interface eth0<br>192.168.1.100]
-        docker0[docker0 bridge<br>172.17.0.1]
-
-        subgraph Containers
-            subgraph ContainerA [Container A]
-                eth0_A[eth0<br>172.17.0.2]
-            end
-            subgraph ContainerB [Container B]
-                eth0_B[eth0<br>172.17.0.3]
-            end
-        end
-
-        eth0 <--> docker0
-        docker0 <--> eth0_A
-        docker0 <--> eth0_B
-    end
-
-    Internet((Internet)) <--> eth0
-```
+![Containers A and B connect to the docker0 bridge on the host through veth pairs. Internet traffic is forwarded by the host and leaves through the physical interface eth0](./_images/bridge-overview.svg)
 
 ## Chapter Contents
 

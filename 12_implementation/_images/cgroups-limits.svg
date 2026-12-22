@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="f-cgroups-limits" role="img" aria-labelledby="f-cgroups-limits-title f-cgroups-limits-desc">
+  <title id="f-cgroups-limits-title">没有上限与设置上限时的资源分配</title>
+  <desc id="f-cgroups-limits-desc">没有限制时，容器 A 可以占满宿主机的 CPU 和内存，容器 B 和 C 得不到资源。设置上限后，A 最多使用 2 核和 1GB，B 和 C 各最多使用 1 核和 1GB，任何一个容器都不能耗尽宿主机资源。</desc>
+  <style>
+    #f-cgroups-limits { max-width: 100%; height: auto }
+    #f-cgroups-limits text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-cgroups-limits .c { text-anchor: middle }
+    #f-cgroups-limits .r { text-anchor: end }
+    #f-cgroups-limits .s { font-size: 13px }
+    #f-cgroups-limits .g { font-size: 12px; fill: #525252 }
+    #f-cgroups-limits .t { font-weight: bold }
+    #f-cgroups-limits .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-cgroups-limits .s.mo { font-size: 12.5px }
+    #f-cgroups-limits .t.mo { font-size: 13px }
+    #f-cgroups-limits .rd { font-size: 13px; fill: #A2191F }
+    #f-cgroups-limits .st { text-decoration: line-through; fill: #525252 }
+    #f-cgroups-limits .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-cgroups-limits .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-cgroups-limits .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-cgroups-limits .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-cgroups-limits .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-cgroups-limits .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-cgroups-limits .d { stroke-dasharray: 4 3 }
+    #f-cgroups-limits .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-cgroups-limits .er { stroke: #FA4D56 }
+    #f-cgroups-limits .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-cgroups-limits-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-cgroups-limits-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-cgroups-limits-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="306" fill="#FFFFFF"/>
+  <rect class="p" x="14" y="12" width="692" height="130" rx="7"/>
+  <text class="t" x="28" y="37">没有限制（默认）</text>
+  <text class="r g" x="692" y="37">条形表示宿主机的全部资源</text>
+  <text class="s" x="28" y="75">CPU</text>
+  <text class="s" x="28" y="115">内存</text>
+  <rect class="p" x="14" y="164" width="692" height="130" rx="7"/>
+  <text class="t" x="28" y="189">用 cgroups 设置上限</text>
+  <text class="r g" x="692" y="189">条形表示宿主机的全部资源</text>
+  <text class="s" x="28" y="227">CPU</text>
+  <text class="s" x="28" y="267">内存</text>
+  <rect class="x" x="92" y="54" width="600" height="30" rx="4"/>
+  <text class="c rd" x="392" y="74">容器 A 占满，B、C 得不到资源</text>
+  <rect class="x" x="92" y="94" width="600" height="30" rx="4"/>
+  <text class="c rd" x="392" y="114">容器 A 占满，B、C 得不到资源</text>
+  <rect class="b" x="92" y="206" width="236" height="30" rx="4"/>
+  <text class="c s" x="210" y="226">A：2 核</text>
+  <rect class="b" x="332" y="206" width="116" height="30" rx="4"/>
+  <text class="c s" x="390" y="226">B：1 核</text>
+  <rect class="b" x="452" y="206" width="116" height="30" rx="4"/>
+  <text class="c s" x="510" y="226">C：1 核</text>
+  <rect class="n d" x="572" y="206" width="120" height="30" rx="4"/>
+  <text class="c g" x="632" y="226">余量</text>
+  <rect class="b" x="92" y="246" width="156" height="30" rx="4"/>
+  <text class="c s" x="170" y="266">A：1GB</text>
+  <rect class="b" x="252" y="246" width="156" height="30" rx="4"/>
+  <text class="c s" x="330" y="266">B：1GB</text>
+  <rect class="b" x="412" y="246" width="156" height="30" rx="4"/>
+  <text class="c s" x="490" y="266">C：1GB</text>
+  <rect class="n d" x="572" y="246" width="120" height="30" rx="4"/>
+  <text class="c g" x="632" y="266">余量</text>
+</svg>

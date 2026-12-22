@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="398" viewBox="0 0 720 398" id="f-bridge-overview" role="img" aria-labelledby="f-bridge-overview-title f-bridge-overview-desc">
+  <title id="f-bridge-overview-title">默认网桥 docker0 连接同一宿主机上的容器</title>
+  <desc id="f-bridge-overview-desc">容器 A 和容器 B 各有 eth0 网卡，通过一对 veth 接口连接到宿主机的 docker0 网桥，网桥地址 172.17.0.1 是容器的默认网关。访问互联网的流量经宿主机转发，从物理网卡 eth0 发出。</desc>
+  <style>
+    #f-bridge-overview { max-width: 100%; height: auto }
+    #f-bridge-overview text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-bridge-overview .c { text-anchor: middle }
+    #f-bridge-overview .r { text-anchor: end }
+    #f-bridge-overview .s { font-size: 13px }
+    #f-bridge-overview .g { font-size: 12px; fill: #525252 }
+    #f-bridge-overview .t { font-weight: bold }
+    #f-bridge-overview .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-bridge-overview .s.mo { font-size: 12.5px }
+    #f-bridge-overview .t.mo { font-size: 13px }
+    #f-bridge-overview .rd { font-size: 13px; fill: #A2191F }
+    #f-bridge-overview .st { text-decoration: line-through; fill: #525252 }
+    #f-bridge-overview .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-bridge-overview .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-bridge-overview .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-bridge-overview .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-bridge-overview .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-bridge-overview .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-bridge-overview .d { stroke-dasharray: 4 3 }
+    #f-bridge-overview .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-bridge-overview .er { stroke: #FA4D56 }
+    #f-bridge-overview .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-bridge-overview-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-bridge-overview-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-bridge-overview-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="398" fill="#FFFFFF"/>
+  <rect class="n" x="280" y="12" width="160" height="36" rx="18"/>
+  <text class="c t" x="360" y="35">互联网</text>
+  <rect class="p" x="14" y="76" width="692" height="310" rx="7"/>
+  <text class="t" x="28" y="100">宿主机</text>
+  <rect class="n" x="260" y="92" width="200" height="46" rx="5"/>
+  <text class="c t" x="360" y="110.5">eth0（物理网卡）</text>
+  <text class="c g" x="360" y="129.5">192.168.1.100</text>
+  <path class="e" d="M360 48L360 92" marker-start="url(#f-bridge-overview-a)" marker-end="url(#f-bridge-overview-a)"/>
+  <rect class="k" x="120" y="190" width="480" height="48" rx="5"/>
+  <text class="c t" x="360" y="209.5">docker0 网桥</text>
+  <text class="c g" x="360" y="228.5">172.17.0.1，容器的默认网关</text>
+  <path class="e" d="M360 138L360 190" marker-start="url(#f-bridge-overview-a)" marker-end="url(#f-bridge-overview-a)"/>
+  <rect x="322.5" y="155.5" width="75" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="360" y="169.5">宿主机转发</text>
+  <rect class="n" x="134" y="296" width="200" height="78" rx="5"/>
+  <text class="t" x="146" y="362">容器 A</text>
+  <rect class="n" x="174" y="296" width="120" height="44" rx="5"/>
+  <text class="c t" x="234" y="313.5">eth0</text>
+  <text class="c g" x="234" y="332.5">172.17.0.2</text>
+  <path class="e" d="M234 296L234 238" marker-start="url(#f-bridge-overview-a)" marker-end="url(#f-bridge-overview-a)"/>
+  <rect x="204.95" y="258.5" width="58.1" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="234" y="272.5">veth 对</text>
+  <rect class="n" x="386" y="296" width="200" height="78" rx="5"/>
+  <text class="t" x="398" y="362">容器 B</text>
+  <rect class="n" x="426" y="296" width="120" height="44" rx="5"/>
+  <text class="c t" x="486" y="313.5">eth0</text>
+  <text class="c g" x="486" y="332.5">172.17.0.3</text>
+  <path class="e" d="M486 296L486 238" marker-start="url(#f-bridge-overview-a)" marker-end="url(#f-bridge-overview-a)"/>
+  <rect x="456.95" y="258.5" width="58.1" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="486" y="272.5">veth 对</text>
+</svg>

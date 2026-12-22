@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="exec-vs-attach" role="img" aria-labelledby="exec-vs-attach-title exec-vs-attach-desc">
+  <title id="exec-vs-attach-title">docker exec and docker attach compared</title>
+  <desc id="exec-vs-attach-desc">docker exec starts a new process in the container, such as bash with PID 50, and leaves the main process, nginx, alone. Typing exit ends only bash and the container keeps running. docker attach connects to the standard input and output of the main process, PID 1. Typing exit or pressing Ctrl+D ends the main process and stops the container. If the container was started with -it, pressing Ctrl+P and then Ctrl+Q only disconnects and the container keeps running.</desc>
+  <style>
+    #exec-vs-attach { max-width: 100%; height: auto }
+    #exec-vs-attach text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #exec-vs-attach .c { text-anchor: middle }
+    #exec-vs-attach .r { text-anchor: end }
+    #exec-vs-attach .s { font-size: 13px }
+    #exec-vs-attach .g { font-size: 12px; fill: #525252 }
+    #exec-vs-attach .t { font-weight: bold }
+    #exec-vs-attach .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #exec-vs-attach .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #exec-vs-attach .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #exec-vs-attach .b { fill: #EDF5FF; stroke: #4589FF }
+    #exec-vs-attach .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #exec-vs-attach .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #exec-vs-attach .u { fill: #F6F2FF; stroke: #A56EFF }
+    #exec-vs-attach .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #exec-vs-attach .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #exec-vs-attach .rd { fill: #A2191F }
+    #exec-vs-attach .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #exec-vs-attach .d { stroke-dasharray: 4 3 }
+    #exec-vs-attach .er { stroke: #FA4D56 }
+    #exec-vs-attach .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="exec-vs-attach-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="exec-vs-attach-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="exec-vs-attach-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="372" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="344" height="356" rx="6"/>
+  <text class="c t" x="180" y="32">docker exec</text>
+  <rect class="p" x="368" y="8" width="344" height="356" rx="6"/>
+  <text class="c t" x="540" y="32">docker attach</text>
+  <rect class="n" x="46" y="49" width="132" height="34" rx="5"/>
+  <text class="c" x="112" y="71">Terminal</text>
+  <rect class="n" x="474" y="49" width="132" height="34" rx="5"/>
+  <text class="c" x="540" y="71">Terminal</text>
+  <rect class="n" x="20" y="136" width="320" height="100" rx="6"/>
+  <text class="t" x="32" y="156">Container</text>
+  <rect class="n" x="380" y="136" width="320" height="100" rx="6"/>
+  <text class="t" x="392" y="156">Container</text>
+  <rect class="b" x="46" y="171" width="132" height="50" rx="5"/>
+  <text class="c s" x="112" y="191.5">PID 50</text>
+  <text class="c mo" x="112" y="210.5">bash</text>
+  <rect class="m" x="198" y="171" width="132" height="50" rx="5"/>
+  <text class="c s" x="264" y="191.5">PID 1 (main)</text>
+  <text class="c mo" x="264" y="210.5">nginx</text>
+  <path class="e eb" d="M112 83L112 169" marker-end="url(#exec-vs-attach-ab)"/>
+  <text class="s" x="122" y="112">starts a new process</text>
+  <rect class="b" x="450" y="171" width="180" height="50" rx="5"/>
+  <text class="c s" x="540" y="191.5">PID 1 (main process)</text>
+  <text class="c mo" x="540" y="210.5">bash</text>
+  <path class="e eb" d="M540 83L540 169" marker-start="url(#exec-vs-attach-ab)" marker-end="url(#exec-vs-attach-ab)"/>
+  <text class="s" x="550" y="112">connects stdin and stdout</text>
+  <path class="e" d="M112 221L112 278" marker-end="url(#exec-vs-attach-a)"/>
+  <rect x="92" y="248.5" width="40" height="19" fill="#F7F8FA"/>
+  <text class="c mo" x="112" y="262.5">exit</text>
+  <rect class="n" x="20" y="280" width="320" height="64" rx="5"/>
+  <text class="c t" x="180" y="307.5">Only bash ends</text>
+  <text class="c s" x="180" y="326.5">nginx and the container keep running</text>
+  <path class="e er" d="M490 221L490 278" marker-end="url(#exec-vs-attach-ar)"/>
+  <path class="e" d="M590 221L590 278" marker-end="url(#exec-vs-attach-a)"/>
+  <text class="r g" x="482" y="264">exit, Ctrl+D</text>
+  <text class="g" x="598" y="264">Ctrl+P, Ctrl+Q</text>
+  <rect class="x" x="380" y="280" width="156" height="64" rx="5"/>
+  <text class="c t" x="458" y="307.5">Main process exits</text>
+  <text class="c s" x="458" y="326.5">the container stops</text>
+  <rect class="n" x="544" y="280" width="156" height="64" rx="5"/>
+  <text class="c t" x="622" y="307.5">Only disconnects</text>
+  <text class="c s" x="622" y="326.5">if started with -it</text>
+</svg>

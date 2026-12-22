@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="212" viewBox="0 0 720 212" id="build-once" role="img" aria-labelledby="build-once-title build-once-desc">
+  <title id="build-once-title">Build once, run on compatible hosts</title>
+  <desc id="build-once-desc">After a code commit, docker build creates the image myapp:1.0. The image first runs in the test environment. If the tests pass, the same image is deployed to production without being rebuilt. If they fail, the code is changed and the image is built again.</desc>
+  <style>
+    #build-once { max-width: 100%; height: auto }
+    #build-once text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #build-once .c { text-anchor: middle }
+    #build-once .r { text-anchor: end }
+    #build-once .s { font-size: 13px }
+    #build-once .g { font-size: 12px; fill: #525252 }
+    #build-once .t { font-weight: bold }
+    #build-once .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #build-once .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #build-once .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #build-once .b { fill: #EDF5FF; stroke: #4589FF }
+    #build-once .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #build-once .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #build-once .u { fill: #F6F2FF; stroke: #A56EFF }
+    #build-once .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #build-once .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #build-once .rd { fill: #A2191F }
+    #build-once .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #build-once .d { stroke-dasharray: 4 3 }
+    #build-once .er { stroke: #FA4D56 }
+    #build-once .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="build-once-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="build-once-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="build-once-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="212" fill="#FFFFFF"/>
+  <rect class="n" x="8" y="90" width="132" height="56" rx="5"/>
+  <text class="c t" x="74" y="123">Commit code</text>
+  <rect class="n" x="196" y="90" width="124" height="56" rx="5"/>
+  <text class="c t" x="258" y="113.5">Build the image</text>
+  <text class="c mo" x="258" y="132.5">docker build</text>
+  <path class="e" d="M140 118L194 118" marker-end="url(#build-once-a)"/>
+  <path class="e" d="M320 118L366 118" marker-end="url(#build-once-a)"/>
+  <rect class="p" x="368" y="64" width="136" height="108" rx="6"/>
+  <text class="c t" x="436" y="87">Test</text>
+  <rect class="b" x="380" y="105" width="112" height="50" rx="5"/>
+  <text class="c s" x="436" y="125.5">Image</text>
+  <text class="c mo" x="436" y="144.5">myapp:1.0</text>
+  <rect class="p" x="576" y="64" width="136" height="108" rx="6"/>
+  <text class="c t" x="644" y="87">Production</text>
+  <rect class="b" x="588" y="105" width="112" height="50" rx="5"/>
+  <text class="c s" x="644" y="125.5">Image</text>
+  <text class="c mo" x="644" y="144.5">myapp:1.0</text>
+  <path class="e" d="M504 118L574 118" marker-end="url(#build-once-a)"/>
+  <text class="c g" x="539" y="109">tests pass</text>
+  <path class="e er" d="M436 64L436 34Q436 28 430 28L80 28Q74 28 74 34L74 88" marker-end="url(#build-once-ar)"/>
+  <rect x="152" y="18.5" width="206" height="19" fill="#FFFFFF"/>
+  <text class="c s rd" x="255" y="32.5">tests fail: fix the code and rebuild</text>
+  <text class="c g" x="540" y="196">both environments run the same image</text>
+</svg>

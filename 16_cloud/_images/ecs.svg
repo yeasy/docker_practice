@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="452" viewBox="0 0 720 452" id="ecs" role="img" aria-labelledby="ecs-title ecs-desc">
+  <title id="ecs-title">Amazon ECS 的两种计算方式</title>
+  <desc id="ecs-desc">负载均衡器把请求分发到两个可用区中的任务。左侧任务运行在用户自己管理的 EC2 实例上，每个实例中的 ECS 代理接收放置任务的指令；右侧任务运行在 Fargate 上，服务器由 AWS 管理。两种方式都由 Amazon ECS 统一编排。</desc>
+  <style>
+    #ecs { max-width: 100%; height: auto }
+    #ecs text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #ecs .c { text-anchor: middle }
+    #ecs .r { text-anchor: end }
+    #ecs .s { font-size: 13px }
+    #ecs .g { font-size: 12px; fill: #525252 }
+    #ecs .t { font-weight: bold }
+    #ecs .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #ecs .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #ecs .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #ecs .b { fill: #EDF5FF; stroke: #4589FF }
+    #ecs .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #ecs .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #ecs .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #ecs .d { stroke-dasharray: 4 3 }
+    #ecs .er { stroke: #FA4D56 }
+    #ecs .eb { stroke: #4589FF }
+    #ecs .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px }
+    #ecs .l { fill: none; stroke: #C6C6C6 }
+  </style>
+  <defs>
+    <marker id="ecs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="ecs-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="ecs-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="452" fill="#FFFFFF"/>
+  <rect class="n" x="125" y="15" width="110" height="34" rx="17"/>
+  <text class="c" x="180" y="37">用户</text>
+  <rect class="n" x="275" y="12" width="170" height="40" rx="5"/>
+  <text class="c t" x="360" y="37">负载均衡器</text>
+  <path class="e" d="M235 32L275 32" marker-end="url(#ecs-a)"/>
+  <rect class="p" x="14" y="88" width="340" height="272" rx="6"/>
+  <text class="c t" x="184" y="110">EC2</text>
+  <text class="c g" x="184" y="128">实例由用户管理</text>
+  <rect class="n d" x="28" y="144" width="150" height="202" rx="5"/>
+  <text class="g" x="38" y="163">可用区 1</text>
+  <path class="e" d="M360 52L360 64Q360 70 354 70L109 70Q103 70 103 76L103 144" marker-end="url(#ecs-a)"/>
+  <rect class="b" x="38" y="174" width="130" height="158" rx="5"/>
+  <text class="c s" x="103" y="194">EC2 实例</text>
+  <rect class="n" x="50" y="205" width="106" height="26" rx="5"/>
+  <text class="c s" x="103" y="223">任务</text>
+  <rect class="n" x="50" y="239" width="106" height="26" rx="5"/>
+  <text class="c s" x="103" y="257">任务</text>
+  <rect class="m" x="50" y="289" width="106" height="26" rx="5"/>
+  <text class="c s" x="103" y="307">ECS 代理</text>
+  <path class="e" d="M103 392L103 315" marker-end="url(#ecs-a)"/>
+  <rect class="n d" x="190" y="144" width="150" height="202" rx="5"/>
+  <text class="g" x="200" y="163">可用区 2</text>
+  <path class="e" d="M360 52L360 64Q360 70 354 70L271 70Q265 70 265 76L265 144" marker-end="url(#ecs-a)"/>
+  <rect class="b" x="200" y="174" width="130" height="158" rx="5"/>
+  <text class="c s" x="265" y="194">EC2 实例</text>
+  <rect class="n" x="212" y="205" width="106" height="26" rx="5"/>
+  <text class="c s" x="265" y="223">任务</text>
+  <rect class="n" x="212" y="239" width="106" height="26" rx="5"/>
+  <text class="c s" x="265" y="257">任务</text>
+  <rect class="m" x="212" y="289" width="106" height="26" rx="5"/>
+  <text class="c s" x="265" y="307">ECS 代理</text>
+  <path class="e" d="M265 392L265 315" marker-end="url(#ecs-a)"/>
+  <rect class="p" x="366" y="88" width="340" height="272" rx="6"/>
+  <text class="c t" x="536" y="110">Fargate</text>
+  <text class="c g" x="536" y="128">服务器由 AWS 管理</text>
+  <rect class="n d" x="380" y="144" width="150" height="202" rx="5"/>
+  <text class="g" x="390" y="163">可用区 1</text>
+  <path class="e" d="M360 52L360 64Q360 70 366 70L449 70Q455 70 455 76L455 144" marker-end="url(#ecs-a)"/>
+  <rect class="n" x="402" y="223" width="106" height="26" rx="5"/>
+  <text class="c s" x="455" y="241">任务</text>
+  <rect class="n" x="402" y="257" width="106" height="26" rx="5"/>
+  <text class="c s" x="455" y="275">任务</text>
+  <path class="e" d="M455 392L455 346" marker-end="url(#ecs-a)"/>
+  <rect class="n d" x="542" y="144" width="150" height="202" rx="5"/>
+  <text class="g" x="552" y="163">可用区 2</text>
+  <path class="e" d="M360 52L360 64Q360 70 366 70L611 70Q617 70 617 76L617 144" marker-end="url(#ecs-a)"/>
+  <rect class="n" x="564" y="223" width="106" height="26" rx="5"/>
+  <text class="c s" x="617" y="241">任务</text>
+  <rect class="n" x="564" y="257" width="106" height="26" rx="5"/>
+  <text class="c s" x="617" y="275">任务</text>
+  <path class="e" d="M617 392L617 346" marker-end="url(#ecs-a)"/>
+  <rect class="m" x="14" y="392" width="692" height="46" rx="5"/>
+  <text class="c t" x="360" y="411.5">Amazon ECS</text>
+  <text class="c g" x="360" y="428.5">把任务放置到各可用区，并保持所需数量</text>
+</svg>

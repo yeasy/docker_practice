@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="296" viewBox="0 0 720 296" id="f-manifest-list" role="img" aria-labelledby="f-manifest-list-title f-manifest-list-desc">
+  <title id="f-manifest-list-title">一个标签通过 manifest list 指向各架构的镜像</title>
+  <desc id="f-manifest-list-desc">amd64 机器和 arm64 机器拉取同一个标签 hello-world，得到同一份 manifest list。Docker 按当前系统架构选择对应的条目，再下载该条目指向的镜像。platform 为 unknown 的条目指向构建证明，不是可运行的镜像。</desc>
+  <style>
+    #f-manifest-list { max-width: 100%; height: auto }
+    #f-manifest-list text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #f-manifest-list .c { text-anchor: middle }
+    #f-manifest-list .r { text-anchor: end }
+    #f-manifest-list .s { font-size: 13px }
+    #f-manifest-list .g { font-size: 12px; fill: #525252 }
+    #f-manifest-list .t { font-weight: bold }
+    #f-manifest-list .mo { font-family: SFMono-Regular, Menlo, Consolas, Liberation Mono, PingFang SC, Microsoft YaHei, monospace }
+    #f-manifest-list .s.mo { font-size: 12.5px }
+    #f-manifest-list .t.mo { font-size: 13px }
+    #f-manifest-list .rd { font-size: 13px; fill: #A2191F }
+    #f-manifest-list .st { text-decoration: line-through; fill: #525252 }
+    #f-manifest-list .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #f-manifest-list .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #f-manifest-list .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #f-manifest-list .b { fill: #EDF5FF; stroke: #4589FF }
+    #f-manifest-list .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #f-manifest-list .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #f-manifest-list .d { stroke-dasharray: 4 3 }
+    #f-manifest-list .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #f-manifest-list .er { stroke: #FA4D56 }
+    #f-manifest-list .eb { stroke: #4589FF; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="f-manifest-list-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="f-manifest-list-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="f-manifest-list-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="296" fill="#FFFFFF"/>
+  <text class="c t" x="89" y="28">拉取同一个标签</text>
+  <text class="c t" x="346" y="28">manifest list</text>
+  <text class="c t" x="618" y="28">条目指向的内容</text>
+  <rect class="p" x="236" y="42" width="220" height="240" rx="7"/>
+  <rect class="n" x="14" y="56" width="150" height="56" rx="5"/>
+  <text class="c t" x="89" y="79.5">amd64 机器</text>
+  <text class="c g mo" x="89" y="98.5">hello-world</text>
+  <rect class="n" x="14" y="184" width="150" height="56" rx="5"/>
+  <text class="c t" x="89" y="207.5">arm64 机器</text>
+  <text class="c g mo" x="89" y="226.5">hello-world</text>
+  <rect class="b" x="250" y="58" width="192" height="52" rx="5"/>
+  <text class="c t" x="346" y="79.5">linux/amd64</text>
+  <text class="c g" x="346" y="98.5">镜像 manifest 的摘要</text>
+  <rect class="n d" x="250" y="122" width="192" height="52" rx="5"/>
+  <text class="c t" x="346" y="143.5">unknown/unknown</text>
+  <text class="c g" x="346" y="162.5">构建证明的摘要</text>
+  <rect class="b" x="250" y="186" width="192" height="52" rx="5"/>
+  <text class="c t" x="346" y="207.5">linux/arm64</text>
+  <text class="c g" x="346" y="226.5">镜像 manifest 的摘要</text>
+  <text class="c g" x="346" y="264">其他架构的条目</text>
+  <rect class="n" x="530" y="58" width="176" height="52" rx="5"/>
+  <text class="c t" x="618" y="79.5">amd64 镜像</text>
+  <text class="c g" x="618" y="98.5">配置和各层</text>
+  <rect class="n d" x="530" y="122" width="176" height="52" rx="5"/>
+  <text class="c t" x="618" y="143.5">构建证明</text>
+  <text class="c g" x="618" y="162.5">附着在 amd64 镜像上</text>
+  <rect class="n" x="530" y="186" width="176" height="52" rx="5"/>
+  <text class="c t" x="618" y="207.5">arm64 镜像</text>
+  <text class="c g" x="618" y="226.5">配置和各层</text>
+  <path class="e eb" d="M164 84L250 84" marker-end="url(#f-manifest-list-ab)"/>
+  <path class="e eb" d="M164 212L250 212" marker-end="url(#f-manifest-list-ab)"/>
+  <rect x="182" y="74.5" width="36" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="200" y="88.5">选择</text>
+  <rect x="182" y="202.5" width="36" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="200" y="216.5">选择</text>
+  <path class="e eb" d="M442 84L530 84" marker-end="url(#f-manifest-list-ab)"/>
+  <path class="e d" d="M442 148L530 148" marker-end="url(#f-manifest-list-a)"/>
+  <path class="e eb" d="M442 212L530 212" marker-end="url(#f-manifest-list-ab)"/>
+</svg>

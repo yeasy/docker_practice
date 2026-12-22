@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" id="main-process-lifetime" role="img" aria-labelledby="main-process-lifetime-title main-process-lifetime-desc">
+  <title id="main-process-lifetime-title">主进程决定容器运行多久</title>
+  <desc id="main-process-lifetime-desc">docker run -d ubuntu:24.04 的主进程 bash 读到空输入后立即退出，容器随之停止。CMD 把服务放到后台时，作为主进程的 shell 执行完毕后退出，容器和后台服务一起停止。nginx 镜像的主进程 nginx 在前台运行，容器持续运行。</desc>
+  <style>
+    #main-process-lifetime { max-width: 100%; height: auto }
+    #main-process-lifetime text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #main-process-lifetime .c { text-anchor: middle }
+    #main-process-lifetime .r { text-anchor: end }
+    #main-process-lifetime .s { font-size: 13px }
+    #main-process-lifetime .g { font-size: 12px; fill: #525252 }
+    #main-process-lifetime .t { font-weight: bold }
+    #main-process-lifetime .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #main-process-lifetime .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #main-process-lifetime .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #main-process-lifetime .b { fill: #EDF5FF; stroke: #4589FF }
+    #main-process-lifetime .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #main-process-lifetime .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #main-process-lifetime .u { fill: #F6F2FF; stroke: #A56EFF }
+    #main-process-lifetime .mo { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 13px }
+    #main-process-lifetime .ms { font-family: Menlo, Consolas, Liberation Mono, monospace; font-size: 12px }
+    #main-process-lifetime .rd { fill: #A2191F }
+    #main-process-lifetime .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #main-process-lifetime .d { stroke-dasharray: 4 3 }
+    #main-process-lifetime .er { stroke: #FA4D56 }
+    #main-process-lifetime .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="main-process-lifetime-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="main-process-lifetime-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="main-process-lifetime-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="300" fill="#FFFFFF"/>
+  <path class="e" d="M236 26L708 26" marker-end="url(#main-process-lifetime-a)"/>
+  <text class="g" x="236" y="18">启动</text>
+  <text class="r g" x="708" y="18">时间</text>
+  <rect class="p" x="8" y="40" width="704" height="78" rx="6"/>
+  <text class="mo" x="20" y="74">ubuntu:24.04</text>
+  <text class="g" x="20" y="94">没有指定命令</text>
+  <rect class="b" x="236" y="50" width="110" height="26" rx="3"/>
+  <text class="c s" x="291" y="68">主进程 bash</text>
+  <rect class="m" x="236" y="82" width="110" height="26" rx="3"/>
+  <text class="c s" x="291" y="100">容器</text>
+  <path class="e er" d="M346 46V112"/>
+  <text class="s rd" x="356" y="84">标准输入为空，bash 退出，容器停止</text>
+  <rect class="p" x="8" y="126" width="704" height="78" rx="6"/>
+  <text class="t" x="20" y="160">把服务放到后台的镜像</text>
+  <text class="g" x="20" y="180">CMD 执行完就结束</text>
+  <rect class="b" x="236" y="136" width="110" height="26" rx="3"/>
+  <text class="c s" x="291" y="154">主进程 shell</text>
+  <rect class="m" x="236" y="168" width="110" height="26" rx="3"/>
+  <text class="c s" x="291" y="186">容器</text>
+  <path class="e er" d="M346 132V198"/>
+  <text class="s rd" x="356" y="170">shell 退出，容器和后台服务一起停止</text>
+  <rect class="p" x="8" y="212" width="704" height="78" rx="6"/>
+  <text class="mo" x="20" y="246">nginx:1.30-alpine</text>
+  <text class="g" x="20" y="266">服务在前台运行</text>
+  <rect class="b" x="236" y="222" width="468" height="26" rx="3"/>
+  <text class="c s" x="470" y="240">主进程 nginx</text>
+  <rect class="m" x="236" y="254" width="468" height="26" rx="3"/>
+  <text class="c s" x="470" y="272">容器</text>
+</svg>
