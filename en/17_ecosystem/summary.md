@@ -10,7 +10,7 @@ Docker is one of several options in the container ecosystem. Understanding the a
 | **Skopeo** | Image registry management | Remote image inspection without pulling images, seamless transfers across registries and formats |
 | **containerd** | Core low-level runtime | Stable, efficient, CRI-compliant, and one of Docker’s foundations |
 | **Secure containers** | Sandboxed execution with strong isolation | Very high security through lightweight VMs (Kata) or a user-space kernel (gVisor) that prevent container escapes |
-| **Wasm** | Emerging workload type | A new approach to back-end architecture with tiny packages, extremely fast cold starts, cross-platform portability, and fine-grained sandboxing |
+| **Wasm** | Emerging workload type | Complements Linux containers and runs through a containerd shim; Docker Desktop’s built-in support is deprecated |
 
 ### Podman vs Docker
 
