@@ -56,8 +56,7 @@
   <rect class="n" x="91" y="98" width="190" height="48" rx="4"/>
   <circle class="n" cx="107" cy="122" r="10"/>
   <text class="c g" x="107" y="126.5">2</text>
-  <text class="s" x="123" y="118">Prepares files, network</text>
-  <text class="g" x="123" y="136">Pulls a missing image first</text>
+  <text class="s" x="123" y="126.5">Prepares files, network</text>
   <path class="e" d="M186 180L320 180" marker-end="url(#f-container-start-sequence-a)"/>
   <text class="c s" x="253" y="172">OCI config (gRPC)</text>
   <rect class="n" x="235" y="192" width="170" height="30" rx="4"/>

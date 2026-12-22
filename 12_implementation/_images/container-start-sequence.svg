@@ -56,8 +56,7 @@
   <rect class="n" x="104" y="98" width="164" height="48" rx="4"/>
   <circle class="n" cx="120" cy="122" r="10"/>
   <text class="c g" x="120" y="126.5">2</text>
-  <text class="s" x="136" y="118">准备文件系统和网络</text>
-  <text class="g" x="136" y="136">没有镜像时先拉取</text>
+  <text class="s" x="136" y="126.5">准备文件系统和网络</text>
   <path class="e" d="M186 180L320 180" marker-end="url(#f-container-start-sequence-a)"/>
   <text class="c s" x="253" y="172">OCI 配置（gRPC）</text>
   <rect class="n" x="245" y="192" width="150" height="30" rx="4"/>
