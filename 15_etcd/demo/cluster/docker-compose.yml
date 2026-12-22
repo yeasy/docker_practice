@@ -1,7 +1,7 @@
 services:
 
   node1:
-    image: quay.io/coreos/etcd:v3.5.29
+    image: quay.io/coreos/etcd:v3.7.5
     volumes:
       - node1-data:/etcd-data
     expose:
@@ -10,8 +10,6 @@ services:
     networks:
       cluster_net:
         ipv4_address: 172.16.238.100
-    environment:
-      - ETCDCTL_API=3
     command:
       - /usr/local/bin/etcd
       - --data-dir=/etcd-data
@@ -33,14 +31,12 @@ services:
       - docker-etcd
 
   node2:
-    image: quay.io/coreos/etcd:v3.5.29
+    image: quay.io/coreos/etcd:v3.7.5
     volumes:
       - node2-data:/etcd-data
     networks:
       cluster_net:
         ipv4_address: 172.16.238.101
-    environment:
-      - ETCDCTL_API=3
     expose:
       - 2379
       - 2380
@@ -65,14 +61,12 @@ services:
       - docker-etcd
 
   node3:
-    image: quay.io/coreos/etcd:v3.5.29
+    image: quay.io/coreos/etcd:v3.7.5
     volumes:
       - node3-data:/etcd-data
     networks:
       cluster_net:
         ipv4_address: 172.16.238.102
-    environment:
-      - ETCDCTL_API=3
     expose:
       - 2379
       - 2380

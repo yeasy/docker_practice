@@ -1,62 +1,62 @@
-## Appendix 4: Dockerfile Best Practices
+## Appendix IV. Dockerfile Best Practices
 
-This appendix presents the author's interpretation and translation of [Building best practices](https://docs.docker.com/build/building/best-practices/) from the official Docker documentation.
+This appendix is based on [Building best practices](https://docs.docker.com/build/building/best-practices/) in the official Docker documentation, with additional notes from this book.
 
 ### General Guidelines and Recommendations
 
 #### Keep Containers Ephemeral
 
-Containers launched from images built with a `Dockerfile` should be as short-lived as possible. “Ephemeral” means you can stop and destroy a container, then create and configure a replacement with minimal effort.
+You should be able to stop and destroy a container at any time and replace it with a new one that needs minimal setup and configuration. Store any data you need to keep in a volume or an external service, not in the container's writable layer.
 
 #### Use a `.dockerignore` File
 
-When building an image with a `Dockerfile`, start by placing the `Dockerfile` in a new, empty directory. Then add the files needed to build the image. To make builds more efficient, create a `.dockerignore` file in that directory to specify which files and directories to exclude. The exclusion patterns in `.dockerignore` use syntax similar to that of Git's `.gitignore` file.
+Create a `.dockerignore` file in the root of the build context to exclude files that the build does not need, such as `.git`, `node_modules`, and local keys. This speeds up builds and keeps sensitive files from being copied into the image. The syntax is similar to that of Git's `.gitignore` file.
 
 #### Use Multi-Stage Builds
 
-Modern versions of Docker support [multi-stage builds](../07_dockerfile/7.17_multistage_builds.md) to reduce image size. First introduced in Docker 17.05, multi-stage builds are now standard practice for production images. New projects should also evaluate BuildKit cache mounts, secret mounts, and multi-platform builds alongside multi-stage builds.
+[Multi-stage builds](../07_dockerfile/7.17_multistage_builds.md) separate the build environment from the runtime environment, so the final image contains only the files needed to run the application. Stages that do not depend on each other can also run in parallel. To cache dependencies or use credentials during a build, add BuildKit [cache mounts and secret mounts](../10_buildx/10.1_buildkit.md).
 
 #### Avoid Installing Unnecessary Packages
 
-Avoid installing unnecessary packages to reduce complexity, dependencies, file size, and build time. For example, leave text editors out of database images.
+Unnecessary packages add dependencies, increase image size and build time, and enlarge the attack surface. For example, a database image does not need a text editor.
 
-#### Run One Process per Container
+#### Run One Service per Container
 
-Each container should run only one process. Separating applications into individual containers makes it easier to scale them horizontally and reuse them. For example, a web application should use three containers, one each for the web application, database, and cache.
+Putting each service in its own container makes it easier to scale, upgrade, and reuse them separately. For example, you can split a web application into three containers, one each for the web service, database, and cache, and connect them through a [custom Docker network](../09_network/9.3_custom_network.md).
 
-If containers depend on one another, you can connect them through a [custom Docker network](../09_network/9.3_custom_network.md).
+Limiting each container to one process is a good rule of thumb, but it is not a strict requirement. Some programs, such as Apache, create multiple worker processes themselves.
 
-#### Minimize the Number of Image Layers
+#### Keep the Number of Image Layers Reasonable
 
-Balance `Dockerfile` readability and long-term maintainability against the need to minimize the number of layers.
+Most filesystem layers come from `RUN`, `COPY`, and `ADD` instructions. Combine related commands in a single `RUN` instruction and remove temporary files there, because a later layer cannot reduce the size of an earlier one. With multi-stage builds, you do not need to sacrifice the readability of build stages to reduce the number of layers.
 
 #### Sort Multiline Arguments
 
-Sort multiline arguments alphabetically, for example when installing multiple packages. This helps prevent duplicate entries and makes package lists easier to update. It also makes pull requests (`PRs`) easier to read and review. For readability, add a space before each backslash `\`.
+When you install multiple packages, put each one on its own line in alphabetical order. This prevents duplicates and makes the list easier to update and review. For readability, add a space before each backslash `\`.
 
 The `buildpack-deps` image provides an example:
 
 ```docker
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
   bzr \
   cvs \
   git \
   mercurial \
-  subversion
+  subversion \
+  && rm -rf /var/lib/apt/lists/*
 ```
 
 #### Build Cache
 
-When building an image, Docker reads the instructions in the `Dockerfile` and executes them in order. Before executing each instruction, Docker checks the cache for an image it can reuse. If it finds one, it uses that image instead of creating it again. To disable caching during a build, pass `--no-cache=true` to `docker build`.
+When building an image, Docker checks in order whether each instruction in the `Dockerfile` can use an existing cache entry. The rules are as follows:
 
-The following rules determine when Docker can reuse a cached build step:
+* An instruction can use the cache only if it exactly matches the instruction of the cached layer and all the layers it depends on were also found in the cache.
+* For `ADD`, `COPY`, and `RUN --mount=type=bind` instructions, Docker also computes a checksum from the contents and metadata of the files involved. If the checksum changes, the cache is invalidated. The checksum does not include the modification time (`mtime`).
+* For other `RUN` instructions, Docker compares only the instruction string and does not check what the command would produce. For example, `RUN apt-get -y update` still uses the cache even if the package repositories have changed.
 
-* Starting with the base image specified by `FROM`, Docker compares the next instruction against all child images of that base image. It checks whether the instruction used to create any of those child images exactly matches the current instruction. If none matches, Docker invalidates the cache.
-* In most cases, Docker simply compares the instruction in the `Dockerfile` with the one used to create the child image. Some instructions, however, require additional checks and interpretation.
-* For `ADD` and `COPY`, Docker also checks the contents of the corresponding files in the image and computes a checksum for each file. The checksum excludes the last modification and access times. During a cache lookup, Docker compares these checksums with those of the files in existing images. Any change to a file, such as a change to its contents or metadata, invalidates the cache.
-* Except for `ADD` and `COPY`, Docker matches instructions against the cache without inspecting files in the intermediate container. For `RUN apt-get -y update`, for example, the cache lookup uses the instruction string alone, regardless of which files the command updates.
+Once the cache is invalidated for an instruction, Docker runs that instruction and every instruction after it again. Put instructions that rarely change first and those that change often last.
 
-Once Docker invalidates the cache, every subsequent instruction in the `Dockerfile` creates a new image without using the cache.
+`docker build --no-cache` ignores the cache and runs every instruction again, but it does not update a base image that already exists locally. Add `--pull` to check for a newer base image as well. Rebuild images regularly with both options to pick up security updates.
 
 ### Dockerfile Instructions
 
@@ -64,16 +64,18 @@ The following sections recommend best practices for writing individual `Dockerfi
 
 #### FROM
 
-Whenever possible, base your image on a current image from an official repository. We recommend [Alpine](https://hub.docker.com/_/alpine/) because it is a complete distribution whose maintainers carefully control its size, currently under 5 MB.
+Whenever possible, use [Docker Official Images](https://hub.docker.com/search?badges=official) or images from verified publishers, and choose the smallest one that meets your needs. The compressed [Alpine](https://hub.docker.com/_/alpine/) image is only a few megabytes, but it uses musl libc, so programs that depend on glibc may not run. In that case, choose the `slim` variant of the image you need.
+
+The content behind a tag changes as the publisher updates it. For production images, pin the specific version and digest of the base image, as in `FROM alpine:3.24.2@sha256:<digest>`, and change them when updates are released.
 
 #### LABEL
 
-You can add labels to organize images, record licensing information, support automated builds, and more. Each label line starts with `LABEL` followed by one or more key-value pairs. The following examples show several possible formats. Lines beginning with `#` are comments.
+You can add labels to organize images, record licensing information, support automated builds, and more. A `LABEL` instruction takes one or more key-value pairs. The following examples show common formats.
 
-> Note: If a string contains spaces, enclose it in quotes or escape the spaces. If the string itself contains quotation marks, escape them.
+> Note: If a value contains spaces, enclose it in quotes or escape the spaces. If the value itself contains quotation marks, escape them.
 
 ```docker
-## Set one or more individual labels
+# Set one label per instruction
 
 LABEL com.example.version="0.0.1-beta"
 
@@ -83,10 +85,10 @@ LABEL com.example.release-date="2015-02-12"
 
 LABEL com.example.version.is-production=""
 ```
-An image can have multiple labels. We recommend grouping them in a single `LABEL` instruction.
+You can also set multiple labels in a single `LABEL` instruction. Before Docker 1.10, each `LABEL` instruction added a layer, so this format was needed to reduce the number of layers. Both formats now have the same effect, so choose the one that is easier to read.
 
 ```docker
-## Set multiple labels at once, using line-continuation characters to break long lines
+# Use line continuations to set multiple labels in one instruction
 
 LABEL vendor=ACME\ Incorporated \
       com.example.is-beta= \
@@ -102,19 +104,19 @@ To keep your `Dockerfile` easy to read, understand, and maintain, use backslashe
 
 ##### apt-get
 
-One of the most common uses of `RUN` is to install packages with `apt-get`. There are several points to keep in mind when using `RUN apt-get` to install packages.
+In images based on Debian or Ubuntu, `RUN` is often used to install packages with `apt-get`. Keep the following points in mind.
 
-Avoid `RUN apt-get upgrade` and `dist-upgrade` because many essential packages in base images cannot be upgraded in an unprivileged container. If a package in the base image is out of date, contact the image maintainer. If you know that a specific package, such as `foo`, needs an upgrade, use `apt-get install -y foo`. This command automatically upgrades `foo`.
+To update packages in the base image, use `docker build --pull` to get a new base image instead of running `RUN apt-get upgrade`. The latter keeps both the old and new files in the image, and it does not run again when the cache is used. If you need to upgrade only specific packages, name them in `apt-get install -y`.
 
 Always combine `RUN apt-get update` and `apt-get install` in a single `RUN` instruction. For example:
 
 ```docker
-RUN apt-get update && apt-get install -y \
-        package-bar \
-        package-baz \
-        package-foo
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    package-bar \
+    package-baz \
+    package-foo
 ```
-Putting `apt-get update` in a separate `RUN` instruction can cause caching problems and subsequent `apt-get install` failures. Suppose you have the following `Dockerfile`:
+Putting `apt-get update` in a separate `RUN` instruction causes caching problems. Suppose you have the following `Dockerfile`:
 
 ```docker
 FROM ubuntu:24.04
@@ -132,77 +134,90 @@ RUN apt-get update
 
 RUN apt-get install -y curl nginx
 ```
-The revised Dockerfile contains the same `RUN apt-get update` instruction. Docker reuses the cached layer and skips the update, so the subsequent `apt-get install` may install outdated versions of `curl` and `nginx`.
+The `RUN apt-get update` instruction has not changed, so Docker uses the cache and does not run it again. The subsequent `apt-get install` relies on the old package index. It may install outdated versions, or fail because the old versions are no longer in the repository.
 
-Using `RUN apt-get update && apt-get install -y` ensures that your Dockerfiles install the latest package versions each time they install packages, without additional code or manual intervention. This technique is called `cache busting`. You can also achieve `cache-busting` by explicitly specifying a package version. This is known as version pinning. For example:
+When the two commands are in one instruction, any change to the package list updates the index and reinstalls the packages. This technique is called cache busting. Changing a pinned version has the same effect. For example:
 
 ```docker
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     package-bar \
     package-baz \
     package-foo=1.3.*
 ```
-Version pinning forces the build to retrieve a specific version regardless of the cache contents. It can also reduce failures caused by unexpected changes to required packages.
+Version pinning also avoids problems caused by unexpected package upgrades.
 
-The following `RUN` template illustrates all the recommendations for `apt-get`.
+The following `RUN` instruction, based on `ubuntu:24.04`, combines these recommendations:
 
 ```docker
-RUN apt-get update && apt-get install -y \
-    aufs-tools \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     automake \
     build-essential \
+    ca-certificates \
     curl \
-    dpkg-sig \
+    git \
     libcap-dev \
     libsqlite3-dev \
-    git \
-    redis-server \
- && rm -rf /var/lib/apt/lists/*
+    s3cmd=2.4.* \
+    && rm -rf /var/lib/apt/lists/*
 ```
-Here, `redis-server` is an example package. Make sure you install the latest version.
+The `--no-install-recommends` option installs only required dependencies. Deleting the package index in `/var/lib/apt/lists` reduces the image size. The next `apt-get update` downloads it again.
 
-Clearing the apt cache in `var/lib/apt/lists` also reduces image size. Because the `RUN` instruction starts with `apt-get update`, it always refreshes the package cache before running `apt-get install`.
+> **Note**: Official Debian and Ubuntu images run `apt-get clean` automatically, so you do not need to run it yourself.
 
-> **Note**: Official Debian and Ubuntu images run `apt-get clean` automatically.
+##### Using Pipes
+
+By default, `RUN` executes commands with `/bin/sh -c`, which uses only the exit code of the last command in a pipe to determine success. In the following example, the build continues even if the download fails:
+
+```docker
+RUN curl -fsSL https://example.com/data | wc -l > /number
+```
+To stop the build when any command in the pipe fails, enable `pipefail`. On Debian and Ubuntu, `/bin/sh` is dash, and some versions do not support this option. You can use Bash instead:
+
+```docker
+RUN ["/bin/bash", "-c", "set -o pipefail && curl -fsSL https://example.com/data | wc -l > /number"]
+```
 
 #### CMD
 
-The `CMD` instruction runs software included in the target image and can supply arguments. In most cases, use the form `CMD ["executable", "param1", "param2"...]`. For example, an Apache service image might specify `CMD ["apache2", "-DFOREGROUND"]`. We recommend this form for all service images.
+The `CMD` instruction specifies the default program and arguments to run when a container starts. In most cases, use the form `CMD ["executable", "param1", "param2"]`. For example, an Apache service image might specify `CMD ["apache2", "-DFOREGROUND"]`.
 
 > **Note**: The exec form is a JSON array and **requires double quotes**. Docker interprets `CMD ['apache2', '-DFOREGROUND']` as shell form because the single quotes make it invalid JSON. The build may succeed, but the shell tries to execute the entire string at startup and fails. See [7.4 CMD](../07_dockerfile/7.4_cmd.md).
 
-For interactive images, use `CMD` to start a shell or interpreter such as Bash, Python, or Perl. Examples include `CMD ["perl", "-de0"]` and `CMD ["php", "-a"]`. With this setup, `docker run -it python` opens the Python interpreter directly. Reserve the combination of `CMD ["param", "param"]` and `ENTRYPOINT` for cases where both the author and users understand how `ENTRYPOINT` handles arguments.
+For images that do not run a service, `CMD` can start an interactive environment, as in `CMD ["python"]`, `CMD ["perl", "-de0"]`, or `CMD ["php", "-a"]`. Running `docker run -it python:3.14-slim` then opens the Python interpreter directly. The form `CMD ["param", "param"]` only supplies default arguments to `ENTRYPOINT`. Use it only if the users of your image understand how `ENTRYPOINT` works.
 
 #### EXPOSE
 
-The `EXPOSE` instruction specifies the ports on which the container will listen. Use the conventional ports for your application. For example, an image that serves web content with `Apache` should use `EXPOSE 80`, and an image that runs `MongoDB` should use `EXPOSE 27017`.
+The `EXPOSE` instruction declares the ports on which the container listens. Use the conventional ports for your application. For example, an image that serves web content with Apache should use `EXPOSE 80`, and an image that runs MongoDB should use `EXPOSE 27017`.
 
-For external access, users can pass a flag to `docker run` to map the specified container port to a host port of their choice.
+`EXPOSE` does not publish ports. For external access, users must specify a port mapping with the `-p` option of `docker run`.
 
 #### ENV
 
-To make newly installed programs easier to run, use `ENV` to update the container's `PATH` environment variable. For example, `ENV PATH=/usr/local/nginx/bin:$PATH` ensures that `CMD ["nginx"]` runs correctly.
+You can use `ENV` to add installed programs to the `PATH` environment variable. For example, `ENV PATH=/usr/local/nginx/bin:$PATH` lets `CMD ["nginx"]` find the program. You can also use it to set variables that a service requires, such as `PGDATA` for PostgreSQL.
 
-Use `ENV` to set variables that the service requires, such as `PGDATA` for PostgreSQL.
-
-Finally, you can use `ENV` to define commonly used version numbers, as in the following example:
+Define version numbers in one place so that an update changes only one line. Use `ARG` for versions needed only during the build, and `ENV` only for those the running container must read:
 
 ```docker
-ENV PG_MAJOR=9.3
+ARG PG_VERSION=18.7
+ARG PG_SHA256=<checksum from the release page>
 
-ENV PG_VERSION=9.3.4
+RUN set -eux; \
+    curl -fSLo /tmp/postgres.tar.xz "https://example.com/postgres-${PG_VERSION}.tar.xz"; \
+    echo "${PG_SHA256}  /tmp/postgres.tar.xz" | sha256sum -c -; \
+    mkdir -p /usr/local/postgres; \
+    tar -xJf /tmp/postgres.tar.xz -C /usr/local/postgres --strip-components=1; \
+    rm /tmp/postgres.tar.xz
 
-RUN curl -SL http://example.com/postgres-$PG_VERSION.tar.xz | tar -xJC /usr/src/postgres && …
-
-ENV PATH=/usr/local/postgres-$PG_MAJOR/bin:$PATH
+ENV PATH=/usr/local/postgres/bin:$PATH
 ```
-Much like constants in a program, these variables let you change the software version in the container simply by updating the `ENV` instructions.
+
+Values set with `ENV` stay in the image. Even if a later `RUN` instruction runs `unset`, containers started from the image can still read them. Do not use `ENV` to pass passwords or other sensitive information. Set and use variables needed only during installation in the same `RUN` instruction.
 
 #### ADD and COPY
 
-Although `ADD` and `COPY` have similar functions, generally prefer `COPY` because its behavior is more transparent. `COPY` simply copies local files into the container. `ADD` has less obvious features, such as extracting local tar archives and supporting remote URLs. The best use of `ADD` is therefore to extract a local tar archive automatically into the image, as in `ADD rootfs.tar.xz`.
+Use `COPY` to copy files from the build context or another build stage. It only copies files, so its behavior is clear. `ADD` also extracts local tar archives and fetches files from URLs and Git repositories. Use it only when you need these features.
 
-If several steps in your `Dockerfile` use different files from the build context, use a separate `COPY` instruction for each file instead of copying all the files at once. This ensures that each step's build cache is invalidated only when the relevant files change. For example:
+If several steps use different files from the build context, copy the files separately instead of all at once. The cache for each step is then invalidated only when the relevant files change. For example:
 
 ```docker
 COPY requirements.txt /tmp/
@@ -211,32 +226,31 @@ RUN pip install --requirement /tmp/requirements.txt
 
 COPY . /tmp/
 ```
-If you put `COPY . /tmp/` before `RUN`, a change to any file in the `.` directory invalidates the cache for subsequent instructions.
+If you put `COPY . /tmp/` before `RUN`, a change to any file in the directory causes the dependencies to be installed again.
 
-To keep images as small as possible, use `curl` or `wget` instead of `ADD` to fetch packages from remote URLs. That way, you can delete files you no longer need after extraction and avoid adding an extra layer to the image. For example, avoid the following approach:
+If a file is needed only temporarily by one `RUN` instruction, use a bind mount instead. The file does not remain in the image:
 
 ```docker
-ADD http://example.com/big.tar.xz /usr/src/things/
-
-RUN tar -xJf /usr/src/things/big.tar.xz -C /usr/src/things
-
-RUN make -C /usr/src/things all
+RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
+    pip install --requirement /tmp/requirements.txt
 ```
-Use this approach instead:
+
+For public remote files, the official documentation recommends `ADD`, because it invalidates the cache when the remote file changes and can verify the content with `--checksum`. `ADD` does not extract archives downloaded from a URL. Download and extract them in a separate build stage so that the archive does not end up in the final image:
 
 ```docker
+FROM alpine:3.24 AS src
+ADD --checksum=sha256:<checksum> https://example.com/big.tar.xz /tmp/big.tar.xz
 RUN mkdir -p /usr/src/things \
-    && curl -SL http://example.com/big.tar.xz \
-    | tar -xJC /usr/src/things \
-    && make -C /usr/src/things all
-```
-The pipeline leaves no intermediate files to delete.
+    && tar -xJf /tmp/big.tar.xz -C /usr/src/things
 
-Use `COPY` for other files and directories unless you need the automatic extraction feature of `ADD`.
+FROM alpine:3.24
+COPY --from=src /usr/src/things /usr/src/things
+```
+If the download needs authentication, request headers, or retries, use `curl` or `wget`, and download, extract, and clean up in a single `RUN` instruction.
 
 #### ENTRYPOINT
 
-The best use of `ENTRYPOINT` is to set the image's main command so you can run the image as a command in its own right. Use `CMD` to supply default options.
+Use `ENTRYPOINT` to set the image's main command so that you can run the image as if it were that command. Use `CMD` to supply default options.
 
 For example, the following image provides the `s3cmd` command-line tool:
 
@@ -245,21 +259,17 @@ ENTRYPOINT ["s3cmd"]
 
 CMD ["--help"]
 ```
-Running a container from this image without arguments displays the command's help text:
+Without arguments, the container displays the command's help text:
 
 ```bash
 $ docker run s3cmd
 ```
-You can also supply the appropriate arguments to run a specific command:
+You can also supply arguments to perform a specific operation:
 
 ```bash
 $ docker run s3cmd ls s3://mybucket
 ```
-This lets you use the image name as the command name on the command line.
-
-You can also use `ENTRYPOINT` with a helper script to provide the same command-line interface even when starting the tool takes several steps.
-
-For example, the official `Postgres` image uses the following script as its `ENTRYPOINT`:
+If the container needs initialization or other steps before the program starts, set `ENTRYPOINT` to a helper script. For example, this is a simplified version of the startup script in the official Postgres image:
 
 ```bash
 #!/bin/bash
@@ -277,51 +287,51 @@ fi
 
 exec "$@"
 ```
-> Note: The script uses the Bash builtin exec, so the final process runs as PID 1 in the container. This allows it to receive any Unix signals sent to the container.
+> Note: The script starts the final program with the `exec` builtin, so the program replaces the shell as PID 1 in the container. It can then receive the signals sent by commands such as `docker stop`.
 
-The following instructions copy the helper script into the container and use `ENTRYPOINT` to run it at startup:
+Copy the script into the image and set it as the `ENTRYPOINT`:
 
 ```docker
-COPY ./docker-entrypoint.sh /
+COPY --chmod=755 docker-entrypoint.sh /
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 ```
-The script gives users several ways to interact with `Postgres`.
+Users can now run the image in several ways.
 
-Set the `POSTGRES_PASSWORD` environment variable to a test password before starting `Postgres`:
+Set the `POSTGRES_PASSWORD` environment variable on the host to a test password, then start Postgres:
 
 ```bash
-$ docker run --rm -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}" postgres
+$ docker run --rm -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}" postgres:18-alpine
 ```
-You can also run `Postgres` with arguments:
+You can also pass arguments to Postgres:
 
 ```bash
-$ docker run postgres postgres --help
+$ docker run --rm postgres:18-alpine postgres --help
 ```
-Finally, you can start a different tool altogether, such as `Bash`:
+Or you can run a different program, such as Bash:
 
 ```bash
-$ docker run --rm -it postgres bash
+$ docker run --rm -it postgres:18-alpine bash
 ```
 
 #### VOLUME
 
-Use the `VOLUME` instruction to expose database files, configuration files, or files and directories created by the container. We strongly recommend using `VOLUME` to manage the parts of an image that change during operation or that users can modify.
+The `VOLUME` instruction declares a directory whose contents belong in a volume. Use it for data that changes at run time, such as database files and user uploads. If the user does not mount anything at that directory when starting the container, Docker creates an anonymous volume, so explain in the image documentation how to mount a named volume. For details, see [7.8 VOLUME](../07_dockerfile/7.8_volume.md).
 
 #### USER
 
-If a service does not require elevated privileges, use the `USER` instruction to switch to a non-root user. First, create the user and group in the `Dockerfile` with an instruction such as `RUN groupadd -r postgres && useradd -r -g postgres postgres`.
+If a service does not need root privileges, use the `USER` instruction to switch to a non-root user. First, create the user and group in the `Dockerfile`, for example with `RUN groupadd -r postgres && useradd --no-log-init -r -g postgres postgres`.
 
-> **Note**: Automatically assigned user and group IDs can change between builds. Set the UID and GID explicitly if they must remain stable.
+> **Note**: Automatically assigned UIDs and GIDs can change when you rebuild the image. Specify them explicitly if anything depends on them, such as the permissions of a volume.
 
-Avoid `sudo`. Its unpredictable TTY and signal-forwarding behavior can cause more problems than it solves. If you need functionality similar to `sudo`, such as initializing a daemon as root and running it as a non-root user, you can use [gosu](https://github.com/tianon/gosu).
+Avoid installing or using `sudo` in an image. Its unpredictable TTY and signal-forwarding behavior can cause more problems than it solves. If you need functionality similar to `sudo`, such as initializing a daemon as root and running it as a non-root user, you can use [gosu](https://github.com/tianon/gosu).
 
-Finally, to reduce the number of layers and keep things simple, avoid switching back and forth between users with `USER`.
+Avoid switching back and forth between users with `USER`, which makes the `Dockerfile` harder to follow.
 
 #### WORKDIR
 
-For clarity and reliability, always use absolute paths in `WORKDIR`. Also, use `WORKDIR` in place of instructions such as `RUN cd ... && do-something`, which are difficult to read, troubleshoot, and maintain.
+Always use absolute paths in `WORKDIR`. To change directories, use `WORKDIR` instead of repeating instructions such as `RUN cd ... && do-something`, which are difficult to read and maintain.
 
 ### Official Image Examples
 
-The Dockerfiles for these official images are excellent examples to follow. See [docker-library/docs](https://github.com/docker-library/docs) for details.
+The Dockerfiles of official images are useful references when you write your own. In [docker-library/docs](https://github.com/docker-library/docs), the `README.md` for each image links to the Dockerfile for every tag.

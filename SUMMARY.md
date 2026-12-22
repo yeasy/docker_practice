@@ -202,7 +202,7 @@
     * [WordPress](appendix/repo/wordpress.md)
     * [MongoDB](appendix/repo/mongodb.md)
     * [Redis](appendix/repo/redis.md)
-    * [Minio](appendix/repo/minio.md)
+    * [MinIO](appendix/repo/minio.md)
   * [附录三：Docker 命令查询](appendix/command/README.md)
     * [客户端命令 - docker](appendix/command/docker.md)
     * [服务端命令 - dockerd](appendix/command/dockerd.md)

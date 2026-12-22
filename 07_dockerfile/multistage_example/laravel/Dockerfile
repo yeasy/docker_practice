@@ -5,7 +5,7 @@ COPY package.json /app/
 RUN set -x ; cd /app \
       && npm install --registry=https://registry.npmmirror.com
 
-COPY webpack.mix.js webpack.config.js tailwind.config.js /app/
+COPY webpack.mix.js webpack.config*.js tailwind.config*.js /app/
 COPY resources/ /app/resources/
 
 RUN set -x ; cd /app \
@@ -27,7 +27,7 @@ RUN set -x ; cd /app \
            --no-scripts \
            --prefer-dist
 
-FROM php:8.3-fpm-alpine AS laravel
+FROM php:8.1-fpm-alpine AS laravel
 
 ARG LARAVEL_PATH=/app/laravel
 
@@ -48,7 +48,7 @@ RUN set -x ; cd ${LARAVEL_PATH} \
       && chmod -R 775 storage \
       && php artisan package:discover
 
-FROM nginx:1.28-alpine AS nginx
+FROM nginx:1.30-alpine AS nginx
 
 ARG LARAVEL_PATH=/app/laravel
 

@@ -1,29 +1,19 @@
 # 第一章 Docker 简介
 
-本章将带领你进入 **Docker** 的世界。
+本章从一个小型 Web 应用入手，介绍 Docker 是什么、能解决哪些问题，以及它与虚拟机的区别。
 
-> **版本提示**：本书内容及示例基于 **Docker Engine v29.x** 及以上版本。值得注意的是，自 Docker Engine v29 起，官方在全新安装场景下 **默认启用 `containerd image store` 作为镜像存储后端**（取代传统 classic store 路径下的 graph driver 体系）。这项底层革新极大增强了 Docker 对多架构镜像（Multi-platform）以及软件供应链安全元数据（Attestations, SBOM, Provenance）的本地支持原生性。
+> **版本提示**：本书内容及示例基于 **Docker Engine v29.x** 及以上版本。自 v29 起，全新安装的 Docker Engine 默认使用 `containerd` 镜像存储（containerd image store），取代传统镜像存储中的 graph driver；从旧版本升级的环境继续使用原有存储，需要手动切换。新的存储可以在本地保存多架构镜像，以及软件物料清单（SBOM）、构建来源（provenance）等证明信息。
 
 ## 本章内容
 
-* [快速上手](1.1_quickstart.md)
-  * 通过一个简单的 Web 应用例子，带你快速体验 Docker 的核心流程：构建镜像、运行容器。
-
-* [什么是 Docker](1.2_what.md)
-  * 介绍 Docker 的起源、发展历程以及其背后的核心技术（Cgroups，Namespaces，UnionFS，以及 `containerd` 引擎的演进）。
-  * 了解 Docker 是如何改变软件交付方式的。
-
-* [为什么要用 Docker](1.3_why.md)
-  * 对比传统虚拟机技术，阐述 Docker 在启动速度、资源利用率、交付效率等方面的巨大优势。
-  * 探讨 Docker 在 DevOps、微服务架构中的关键作用。
-
+* [快速上手](1.1_quickstart.md)：构建一个镜像并运行容器。
+* [什么是 Docker](1.2_what.md)：说明 Docker 与虚拟机的区别、所依赖的内核技术（Namespace、Cgroups、Union FS）和发展历史。
+* [为什么要用 Docker](1.3_why.md)：从环境一致性、启动速度、资源占用、交付和迁移等方面说明 Docker 的优势，以及不适合使用的场景。
 
 ## 学习目标
 
-通过本章的学习，你将能够：
+学完本章后，你应能：
 
-1. 理解 Docker 的核心概念与架构。
-2. 明白 Docker 解决了现代软件开发与运维中的哪些痛点。
-3. 建立起对容器技术的初步认知，为后续的实战操作打下基础。
-
-好吧，让我们带着问题开始这神奇之旅。
+1. 说明 Docker 的基本原理，以及容器与虚拟机的区别。
+2. 判断 Docker 能解决哪些开发和运维问题，哪些场景不宜使用。
+3. 构建镜像，并用它运行一个简单的应用。

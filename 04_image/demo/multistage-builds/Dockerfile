@@ -1,18 +1,16 @@
-FROM golang:alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /go/src/github.com/go/helloworld/
 
 COPY app.go .
 
 RUN go mod init helloworld \
-  && CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
+  && CGO_ENABLED=0 GOOS=linux go build -o app .
 
-FROM alpine:latest AS prod
-
-RUN apk --no-cache add ca-certificates
+FROM alpine:3.24 AS prod
 
 WORKDIR /root/
 
-COPY --from=0 /go/src/github.com/go/helloworld/app .
+COPY --from=builder /go/src/github.com/go/helloworld/app .
 
 CMD ["./app"]

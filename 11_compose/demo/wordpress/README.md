@@ -3,10 +3,10 @@
 本示例使用 Docker Compose secrets 管理数据库密码，启动前需要先创建密钥文件（参见书中 11.8 节）：
 
 ```bash
-mkdir -p secrets
-printf '%s\n' 'somestrongrootpassword' > secrets/db_root_password.txt
-printf '%s\n' 'somestronguserpassword' > secrets/db_password.txt
-chmod 600 secrets/*.txt
+mkdir -p -m 700 secrets
+openssl rand -hex 24 > secrets/db_root_password.txt
+openssl rand -hex 24 > secrets/db_password.txt
+chmod 644 secrets/*.txt
 ```
 
 然后启动：

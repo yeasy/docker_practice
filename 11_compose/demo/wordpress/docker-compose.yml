@@ -3,12 +3,8 @@ services:
 
   db:
     image: mysql:8.4
-    container_name: wordpress_db
     restart: always
     command:
-      # 启用原生密码认证（MySQL 8.4 默认禁用，旧版 WP 兼容性需要）
-
-      - --mysql-native-password=ON
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     environment:
@@ -23,16 +19,20 @@ services:
       - db_data:/var/lib/mysql
     networks:
       - wp_net
+    healthcheck:
+      # 首次初始化时的临时实例不监听 TCP，通过 127.0.0.1 检查可避免误判为就绪
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   # WordPress 服务
 
   wordpress:
-    # 示例保留 latest 以便读者快速体验；生产环境请固定到经过测试的明确版本标签
-    image: wordpress:latest
-    container_name: wordpress_app
+    image: wordpress:7.2
     restart: always
     ports:
-      # 本机调试入口；生产环境请通过反向代理发布 HTTPS
+      # 只对本机开放；生产环境应通过反向代理发布 HTTPS
       - "127.0.0.1:8000:80"
     environment:
       WORDPRESS_DB_HOST: db:3306
@@ -45,9 +45,10 @@ services:
       - wp_data:/var/www/html
       # 增加上传文件大小限制
 
-      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - wp_net
 

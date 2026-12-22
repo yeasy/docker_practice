@@ -1,10 +1,10 @@
 # Chapter 9. Configuring Networks
 
-Docker networking connects containers to one another, to the host, and to external systems. Docker sets up the default network automatically.
+This chapter explains how containers communicate with one another, with the host, and with external networks, and how to isolate them.
 
 ## Overview
 
-On Linux, Docker creates the default `docker0` bridge at startup. The diagram shows two containers connected to that bridge on a host with an `eth0` interface.
+On Linux, Docker creates the default `docker0` bridge at startup. Containers join it unless you specify a network.
 
 ```mermaid
 graph TD
@@ -28,6 +28,7 @@ graph TD
 
     Internet((Internet)) <--> eth0
 ```
+
 ## Chapter Contents
 
 * [DNS Configuration](9.1_dns.md)

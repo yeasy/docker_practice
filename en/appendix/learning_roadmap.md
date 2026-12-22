@@ -1,12 +1,12 @@
-## Appendix 8: Docker Learning Roadmap and Knowledge Map
+## Appendix VIII. A Study Plan for Docker
 
-This appendix provides a learning roadmap, a map of topic dependencies, a certification guide, and common interview questions to help you build expertise in Docker and DevOps quickly.
+This appendix provides a staged learning roadmap, a map of topic dependencies, certification exam details, and common interview questions.
 
 ### Learning Stages
 
-Learning Docker involves four successive stages, each with specific objectives and time commitments.
+You can learn Docker in four stages. The time figures are rough estimates. Adjust them to your background and the time you have each week.
 
-#### Stage 1: Getting Started (Weeks 0–2)
+#### Stage 1: Getting Started (Weeks 1–2)
 
 **Learning objectives:**
 
@@ -18,7 +18,7 @@ Learning Docker involves four successive stages, each with specific objectives a
 ```text
 Introduction to Docker
 ├── Why use Docker?
-├── Containers vs. virtual machines vs. cloud computing
+├── Containers vs. virtual machines
 └── Three core Docker concepts
     ├── Images
     ├── Containers
@@ -38,7 +38,7 @@ Docker installation and configuration
 ```
 **Learning resources:**
 
-- [Official tutorial](https://docs.docker.com/get-started/)
+- [Learn Docker](https://docs.docker.com/learn/), the official learning paths
 - Chapters 1–3 in the introductory part of this book, covering Docker, basic concepts, and installation
 - [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
 
@@ -46,18 +46,17 @@ Docker installation and configuration
 
 - Theory: 3–4 hours
 - Hands-on practice: 8–10 hours
-- Total: 2 weeks
 
 **Check your progress:**
-```bash
-# Complete the following tasks to demonstrate that you know the basics
-1. Run the official nginx image and visit http://localhost
-2. Use docker exec to enter the container and edit the home page
-3. Commit the changes to a new image
-4. Push the image to Docker Hub (requires an account)
-```
 
-#### Stage 2: Core Development Skills (Weeks 2–6)
+You know the basics when you can complete these tasks:
+
+1. Run the official Nginx image, map its port to 8080, and visit `http://localhost:8080`.
+2. Use `docker exec` to enter the container and edit the home page.
+3. Write a Dockerfile that packages the edited home page as a new image.
+4. Push the image to Docker Hub (requires an account).
+
+#### Stage 2: Core Development Skills (Weeks 3–6)
 
 **Learning objectives:**
 
@@ -95,14 +94,14 @@ Container networking
 │   ├── bridge (default)
 │   ├── host
 │   ├── overlay
-│   └── macvlan
+│   └── macvlan / ipvlan
 ├── Port mapping
-├── Connecting containers
+├── Communication between containers
 ├── DNS configuration
 └── Custom networks
 
 Docker Compose
-├── Writing compose.yml/docker-compose.yml
+├── Writing compose.yaml
 ├── Defining services
 ├── Configuring volumes
 ├── Configuring networks
@@ -122,8 +121,7 @@ Docker Compose
 **Time commitment:**
 
 - Theory: 8–10 hours
-- Hands-on practice: 30–40 hours across several projects
-- Total: 4–6 weeks
+- Hands-on practice: 30–40 hours
 
 **Hands-on projects:**
 ```text
@@ -143,7 +141,7 @@ Project 3: Containerizing a database
 - Develop a backup and recovery strategy
 ```
 
-#### Stage 3: Production Optimization (Weeks 6–12)
+#### Stage 3: Production Optimization (Weeks 7–12)
 
 **Learning objectives:**
 
@@ -198,7 +196,7 @@ Container orchestration fundamentals
 ├── Container runtimes
 │   ├── containerd
 │   ├── CRI-O
-│   └── Docker
+│   └── Docker Engine (through cri-dockerd)
 ├── Network plugins
 │   ├── CNI standard
 │   ├── Calico / Flannel / Cilium
@@ -227,13 +225,12 @@ Tools in the ecosystem
 
 - Chapters 12–21 of this book, covering advanced topics and hands-on projects
 - [Official Kubernetes documentation](https://kubernetes.io/docs/)
-- [CNCF learning roadmap](https://landscape.cncf.io/)
+- [CNCF Trail Map](https://github.com/cncf/trailmap)
 
 **Time commitment:**
 
 - Theory: 15–20 hours
-- Hands-on practice: 60–80 hours across several production-grade projects
-- Total: 6–12 weeks
+- Hands-on practice: 60–80 hours
 
 **Hands-on projects:**
 ```text
@@ -254,19 +251,19 @@ Project 3: CI/CD pipeline
 - Automate deployment to Kubernetes
 
 Project 4: Kubernetes cluster deployment
-- Set up a local K3s/Kind cluster
+- Set up a local K3s or kind cluster
 - Deploy stateful applications
 - Configure persistent storage
 ```
 
-#### Stage 4: Developing Expertise (Week 12 and Beyond)
+#### Stage 4: Advanced Topics (Week 13 and Beyond)
 
 **Learning objectives:**
 
 - Master advanced Kubernetes features
 - Understand how container runtimes work internally
 - Design and optimize large-scale container platforms
-- Contribute to the open source community
+- Contribute to open source projects
 
 **Core topics:**
 ```text
@@ -291,7 +288,7 @@ Advanced Kubernetes features
 └── Performance and scalability
     ├── Optimizing large clusters
     ├── Custom Operators
-    └── Cluster federation
+    └── Multi-cluster management
 
 Container runtime internals
 ├── Linux kernel mechanisms
@@ -306,7 +303,8 @@ Container runtime internals
 │   └── Firecracker
 └── OCI standards
     ├── Image Spec
-    └── Runtime Spec
+    ├── Runtime Spec
+    └── Distribution Spec
 
 DevOps engineering
 ├── Large-scale cluster management
@@ -324,9 +322,9 @@ DevOps engineering
 └── Team collaboration
     ├── GitFlow workflow
     ├── Code review
-    └── Documentation and sharing best practices
+    └── Writing documentation
 ```
-**Opportunities to contribute:**
+**Open source projects to contribute to:**
 
 - [Kubernetes](https://github.com/kubernetes/kubernetes)
 - [Cilium](https://github.com/cilium/cilium)
@@ -335,55 +333,57 @@ DevOps engineering
 
 ### Topic Dependencies
 
+The diagram shows a suggested learning order from top to bottom. You can study topics in the same row in parallel.
+
 ```text
-Basic concepts (Weeks 0–2)
+Basic concepts
 ├── Containers vs. virtual machines
 ├── Three core Docker concepts
 └── Basic commands
     ↓
-Dockerfiles and image builds (Weeks 2–4)
+Dockerfiles and image builds
 ├── Dockerfile instructions
 ├── Multi-stage builds
 └── Image optimization
     ↓ ↓ ↓
-Data management ← Network configuration ← Docker Compose (Weeks 4–6)
+Data management   Network configuration     Docker Compose
 ├── Volume        ├── Bridge              ├── Writing YAML
 ├── Bind Mount    ├── Overlay             ├── Multi-container orchestration
 └── tmpfs         └── Custom networks     └── Development workflows
     ↓                 ↓                       ↓
     └─────────────────────────────────────────┘
-          Hands-on development projects (Weeks 6–10)
+          Hands-on development projects
           ├── Containerizing web applications
           ├── Containerizing databases
           ├── Microservices architecture
           └── Local development environments
               ↓
-Container security         ← Performance optimization ← Monitoring and logging (Weeks 10–14)
+Container security           Performance optimization   Monitoring and logging
 ├── Image scanning           ├── Image size reduction   ├── Prometheus
 ├── Vulnerability management ├── Memory optimization    ├── Grafana
 ├── Image signing            ├── CPU optimization       └── ELK Stack
 └── SBOM                     └── Diagnostic tools
     ↓                            ↓                          ↓
     └───────────────────────────────────────────────────────┘
-          Secure production environments (Weeks 14–18)
+          Production environments
           ├── CI/CD pipelines
           ├── Image registries
           ├── Centralized logging
           └── Alerting systems
               ↓
-Kubernetes fundamentals (Weeks 18–24)
+Kubernetes fundamentals
 ├── Pod / Service / Deployment
 ├── Resource management
 ├── Storage management
 └── Network policies
     ↓
-Advanced Kubernetes (Weeks 24–36)
+Advanced Kubernetes
 ├── StatefulSet / DaemonSet
 ├── Operator development
 ├── Cluster management
 └── Service mesh
     ↓
-Enterprise platform design (Week 36 and beyond)
+Enterprise platform design
 ├── Multi-cluster management
 ├── GitOps workflows
 ├── Cost optimization
@@ -392,125 +392,68 @@ Enterprise platform design (Week 36 and beyond)
 
 ### Recommended Learning Resources
 
-#### Official Documentation
-
-| Resource | URL | Rating |
-|------|-----|--------|
-| Official Docker documentation | [docs.docker.com](https://docs.docker.com) | ⭐⭐⭐⭐⭐ |
-| Docker Hub | [hub.docker.com](https://hub.docker.com) | ⭐⭐⭐⭐⭐ |
-| Official Kubernetes documentation | [kubernetes.io/docs](https://kubernetes.io/docs) | ⭐⭐⭐⭐⭐ |
-| CNCF Landscape | [landscape.cncf.io](https://landscape.cncf.io) | ⭐⭐⭐⭐ |
+For official documentation, release notes, and source code repositories, see [Appendix VI. Resources](resources.md).
 
 #### Online Courses
 
-- **Udemy**: Comprehensive Docker and Kubernetes courses (70–100 hours)
-- **Linux Academy**: Linux and container management
-- **A Cloud Guru**: AWS/Azure container services
-- **Pluralsight**: Docker and the container ecosystem
+- [Learn Docker](https://docs.docker.com/learn/): Official introductory exercises that you can complete in a browser
+- [Introduction to Kubernetes (LFS158)](https://training.linuxfoundation.org/training/introduction-to-kubernetes/): An introductory Kubernetes course from the Linux Foundation
+- [Pluralsight](https://www.pluralsight.com/cloud-guru): Courses on Docker, Kubernetes, and cloud platforms, including content from A Cloud Guru
 
 #### Recommended Books
 
-- *Docker Deep Dive* by Nigel Poulton, available in Chinese translation as *Docker Explained*
-- *The Definitive Guide to Kubernetes* — Essential reading for an in-depth understanding of Kubernetes
-- *Site Reliability Engineering: How Google Runs Production Systems* — Best practices for production environments
+- *Docker Deep Dive* by Nigel Poulton: Explains Docker from basic use to internals
+- 《Kubernetes 权威指南》, available in Chinese: A systematic introduction to how Kubernetes works and how to use it
+- *Site Reliability Engineering: How Google Runs Production Systems*: Describes how to operate large production systems
 
-#### Blogs and Communities
+#### Blogs
 
 - [Official Docker blog](https://www.docker.com/blog/)
 - [Official Kubernetes blog](https://kubernetes.io/blog/)
 - [CNCF blog](https://www.cncf.io/blog/)
-- [DZone Cloud Architecture](https://dzone.com/cloud-architecture)
 
 ### Certification Guide
 
+Fees and exam arrangements may change. Check the official pages before you register.
+
 #### Docker Certification
 
-**Docker Certified Associate (DCA)**
+Mirantis runs the Docker Certified Associate (DCA) exam. The [official page](https://training.mirantis.com/certification/dca-certification-exam/) gives the following details:
 
-Exam details:
-
-- Questions: 55
+- Questions: 55, consisting of 13 multiple-choice questions and 42 discrete option multiple-choice (DOMC) questions
 - Time limit: 90 minutes
-- Passing score: 73% (about 41 questions)
-- Fee: $199 USD
+- Fee: USD 199
 - Valid for: 2 years
+- Passing score: Not published
 
-Exam topic weights:
-```text
-Images and registries (20%)
-- Building and managing images
-- Image layers and caching
-- Private registry configuration
+The domains are weighted as follows:
 
-Running containers (15%)
-- Container lifecycle
-- Resource limits
-- Container isolation
+| Domain | Weight |
+|------|------|
+| Orchestration | 25% |
+| Image Creation, Management, and Registry | 20% |
+| Installation and Configuration | 15% |
+| Networking | 15% |
+| Security | 15% |
+| Storage and Volumes | 10% |
 
-Networking (15%)
-- Network drivers
-- Container communication
-- Port mapping
+The orchestration domain focuses on Swarm and also covers basic Kubernetes concepts. The exam includes Mirantis enterprise products, which this book does not cover. Study the materials listed in the official study guide for those topics.
 
-Storage (10%)
-- Volume management
-- Data persistence
-- Bind mounts
-
-Orchestration (20%)
-- Docker Compose
-- Docker Swarm fundamentals
-
-Security (15%)
-- Users and permissions
-- Secret management
-- Image security
-- Daemon security
-
-Logging (5%)
-- Logging drivers
-- Event handling
-```
 Preparation tips:
-```bash
-# 1. Study Chapters 1–11 of this book (beginner through intermediate)
-# 2. Complete 20+ hands-on projects
-# 3. Consult the official study guide
-# See Docker’s official learning resources at https://www.docker.com/resources/
 
-# 4. Take practice exams
-- Linux Academy DCA practice questions
-- Whizlabs DCA practice exams
-
-# 5. Focus on mastering these commands
-docker build / push / pull / tag
-docker run / exec / logs / inspect / ps
-docker volume / network / service
-docker compose up / down / logs / ps
-docker stats / events / inspect
-```
+1. Study Chapters 1–11 of this book to learn how to use images, containers, networks, storage, and Compose.
+2. Follow the official study guide to practice managing Swarm services, networks, secrets, and nodes in a multi-node environment.
+3. Become fluent with commands such as `docker build`, `docker run`, `docker inspect`, `docker service`, `docker stack`, `docker network`, and `docker volume`.
 
 #### Kubernetes Certification
 
-**Certification path:**
+CNCF and the Linux Foundation offer three Kubernetes certifications. Each exam is a two-hour, hands-on online test that costs USD 445, and each certification is valid for two years. The exam curricula are in [cncf/curriculum](https://github.com/cncf/curriculum).
 
-1. **CKA - Certified Kubernetes Administrator**
-   - Difficulty: High
-   - Duration: 3 hours (hands-on)
-   - Fee: $395
-   - Topics: Cluster installation, management, and troubleshooting
-
-2. **CKAD - Certified Kubernetes Application Developer**
-   - Difficulty: Moderate
-   - Duration: 2 hours (hands-on)
-   - Fee: $395
-   - Topics: Application development and deployment
-
-3. **CKS - Certified Kubernetes Security Specialist**
-   - Difficulty: Very high
-   - Duration: 2 hours (hands-on)
-   - Fee: $395
-   - Topics: Security best practices
+| Certification | Main topics | Passing score |
+|------|----------|----------|
+| [CKA](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/) (Administrator) | Cluster installation, management, and troubleshooting | 66% |
+| [CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/) (Application Developer) | Application design, deployment, and maintenance | 66% |
+| [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) (Security Specialist) | Cluster and workload security. You must pass the CKA exam first. | 67% |
 
 ### Common Interview Questions and Key Points for Answers
 
@@ -518,111 +461,121 @@ docker stats / events / inspect
 
 **Q1: How do Docker containers differ from virtual machines?**
 
-A (key points):
+Key points:
+
 ```text
 Virtual machines:
-- Full operating system environment (gigabytes)
-- Startup time: Minutes
-- Isolation: Full hardware-level isolation
-- Performance overhead: High (5–20%)
+- Run through hardware virtualization with their own kernel
+  and a complete operating system
+- Startup time: Usually tens of seconds to minutes
+- Extra memory: Usually hundreds of MB to several GB
+- Virtualization overhead depends on the workload
 
 Containers:
-- Share the kernel and include the application and its dependencies (megabytes)
-- Startup time: Seconds
-- Isolation: Process-level isolation (namespaces/cgroups)
-- Performance overhead: Low (1–5%)
+- Are processes on the host and share its kernel
+- Startup time: Usually a few seconds or less
+- Extra memory: Usually measured in MB
+- Near-native performance
 
-Summary: Containers are lighter, start faster, and allow more instances per host.
+Trade-off: Containers start faster and run at higher density.
+Virtual machines provide stronger isolation and can run
+a different kernel from the host.
 ```
 **Q2: What is a Docker image? How is it stored?**
 
-A (key points):
+Key points:
+
 ```text
-What an image is:
-- A read-only file system snapshot
-- A layered storage structure
-- Each layer contains the changes from the previous layer
+What an image contains:
+- A set of read-only filesystem layers, each recording
+  the changes from the previous layer
+- A configuration that includes the default command,
+  environment variables, and target platform
 
 How it is stored:
-- Union FS: Multiple read-only layers + one writable layer
-- Each RUN/COPY/ADD instruction creates a layer
-- Storing only the differences between layers saves space
+- RUN, COPY, and ADD instructions create new filesystem layers
+- Layers are identified by content digest, so multiple images
+  can share the same layers
+- Starting a container adds a writable layer on top of the
+  read-only layers. The writable layer belongs to the container,
+  not to the image
 
 Benefits:
-- Shared base layers reduce storage requirements
+- Shared base layers reduce storage and transfers
 - Layer caching speeds up builds
-- Images can be distributed efficiently
 ```
 **Q3: How do containers achieve isolation?**
 
-A (key points):
+Key points:
+
 ```text
-Mechanisms:
-1. Namespaces (resource isolation):
-   - PID namespace: Process isolation
-   - Network namespace: Network isolation
-   - Mount namespace: File system isolation
-   - UTS namespace: Hostname isolation
-   - IPC namespace: Interprocess communication isolation
+1. Namespaces (isolate which resources are visible):
+   - PID: Processes
+   - Network: Network interfaces, routes, and ports
+   - Mount: Mount points
+   - UTS: Hostname
+   - IPC: Interprocess communication
+   - User: Users and groups (not enabled by default in Docker)
+   - Cgroup: View of the cgroup hierarchy
 
-2. Cgroups (resource limits):
-   - Limit CPU usage
-   - Limit memory usage
-   - Limit disk I/O
-   - Limit network bandwidth
+2. Cgroups (limit resource usage):
+   - CPU, memory, disk I/O, and number of processes
 
-3. Linux capabilities (privilege control):
-   - Drop unnecessary root privileges
-   - Restrict container capabilities
+3. Linux capabilities:
+   - Containers keep only some root privileges by default
 
-4. SELinux / AppArmor (mandatory access control)
+4. seccomp:
+   - Blocks some system calls by default
+
+5. SELinux / AppArmor (mandatory access control)
 ```
 
 #### Dockerfile Questions
 
 **Q4: How can you reduce the size of a Docker image?**
 
-A (key points):
+Key points:
+
 ```text
-1. Choose an appropriate base image:
-   scratch < alpine:3.21 < python:3.14-slim < python:3.14
+1. Choose an appropriate base image. From smallest to largest:
+   scratch < alpine:3.24 < python:3.14-slim < python:3.14
 
 2. Use multi-stage builds:
-   - Keep compilation tools in the build stage only
-   - Include only the final binary in the runtime stage
-   - Common use cases: Go, Node.js, Java
+   - Keep build tools in the build stage only
+   - Include only the files needed at run time in the final stage
+   - Suitable for Go, Java, Node.js, and other projects
 
-3. Clear package manager caches:
-   apt-get clean && rm -rf /var/lib/apt/lists/*
-   yum clean all && rm -rf /var/cache/yum
-   pip install --no-cache-dir
+3. Clear package manager caches in the same RUN instruction:
+   apt-get install ... && rm -rf /var/lib/apt/lists/*
+   dnf install ... && dnf clean all
+   apk add --no-cache ...
+   pip install --no-cache-dir ...
 
-4. Combine RUN instructions:
-   Reduce the number of image layers
+4. Skip recommended packages that are not required:
+   apt-get install --no-install-recommends
 
 5. Use .dockerignore:
-   Exclude unnecessary files from the build context
+   Keep COPY . . from copying unrelated files into the image
 
 6. Strip debug symbols:
    Go: -ldflags="-w -s"
    C/C++: strip binary
-
-7. Compress assets:
-   Use gzip for static files and compress images
 ```
 **Q5: What is the difference between CMD and ENTRYPOINT?**
 
-A (key points):
+Key points:
+
 ```text
 CMD:
 - Defines the container’s default command
 - Can be overridden at runtime: docker run image_name custom_cmd
-- A Dockerfile can contain multiple CMD instructions, but only the last takes effect
+- If a Dockerfile contains multiple CMD instructions, only the last takes effect
 
 ENTRYPOINT:
-- Defines the executable the container runs
-- Runtime arguments are appended to the entry point without replacing it
-- Works in conjunction with CMD
+- Defines the program the container runs
+- Arguments after the image name in docker run are appended to it
+- Use docker run --entrypoint to replace it
+- CMD can supply its default arguments
 
 Recommended usage:
 ENTRYPOINT ["python", "app.py"]
@@ -636,59 +589,64 @@ CMD ["--port", "8000"]
 
 **Q6: How do Docker network drivers differ?**
 
-A (key points):
+Key points:
+
 ```text
-Bridge (default):
-- Containers communicate through a virtual bridge
-- Supports port mapping
-- Provides good isolation and moderate performance
+bridge (default):
+- Connects containers to a virtual bridge on the host
+- Exposes services through port mappings
+- User-defined bridge networks let containers reach each other by name
 
-Host:
-- Uses the host’s network stack
-- Offers the best performance and the least isolation
-- Maps container ports directly to the host
+host:
+- The container uses the host's network stack directly
+- No network isolation and no port mapping. The -p option has no effect
 
-Overlay:
-- Uses VXLAN for cross-host communication
-- Docker overlay networks use UDP port 4789 for data traffic by default
-- Standard in Swarm. Kubernetes typically uses CNI plugins for cross-host networking
-- Offers slightly lower performance and supports distributed deployments
+overlay:
+- Uses VXLAN for cross-host communication in Swarm
+- Uses UDP port 4789 for data traffic by default
+- Adds encapsulation overhead
+- Kubernetes typically uses CNI plugins for cross-host networking
 
-macvlan:
-- Assigns a MAC address to each container
-- Makes containers appear as physical machines and provides good performance
+macvlan / ipvlan:
+- Containers use IP addresses on the physical network
+- macvlan gives each container its own MAC address.
+  ipvlan containers share the parent interface's MAC address
 - Used to integrate containers with physical networks
 
-None:
-- No networking, complete isolation
+none:
+- Only the loopback interface. No access to external networks
 ```
 **Q7: What is the difference between a volume and a bind mount?**
 
-A (key points):
+Key points:
+
 ```text
 Volume:
-- Managed by Docker and stored in /var/lib/docker/volumes/
-- Works across platforms and provides good isolation
-- Extensible through drivers
-- Recommended for production
+- Created and managed by Docker
+- Stored in /var/lib/docker/volumes/ by default on Linux
+- Does not depend on the host's directory structure
+- Can use remote storage through volume drivers
+- Suited to data that must persist, such as databases
 
 Bind mount:
-- Managed on the host and can reside anywhere
-- Limited cross-platform compatibility
-- Offers good performance and suits development environments
-- Complex permission management
+- Mounts a specific directory or file from the host
+- Depends on the host's directory structure and file permissions
+- The container can modify files on the host
+- Suited to mounting source code in development and
+  configuration files in deployment
 
 tmpfs:
-- In-memory file system with no persistent storage
-- Used for temporary files and sensitive data
-- Offers the best performance, but data is lost on restart
+- Keeps data in memory only. The data is lost when the container stops
+- Suited to temporary files and sensitive data that should not
+  be written to disk
 ```
 
 #### Security and Production Questions
 
 **Q8: How can you improve Docker security?**
 
-A (key points):
+Key points:
+
 ```text
 Image security:
 - Use official images or images from trusted sources
@@ -698,85 +656,75 @@ Image security:
 
 Running containers:
 - Run as a non-root user
-- Use a read-only file system
-- Restrict Linux capabilities
-- Use AppArmor or SELinux
+- Use a read-only root filesystem (--read-only)
+- Drop Linux capabilities you do not need (--cap-drop)
+- Limit memory, CPU, and the number of processes
+- Enable seccomp, plus AppArmor or SELinux
 
 Host security:
-- Enable TLS authentication for the API
-- Do not expose /var/run/docker.sock
-- Use rootless containers
+- Use SSH or mutual TLS for remote access to the API
+- Do not mount /var/run/docker.sock in containers
+- Use rootless mode
 - Update Docker regularly
 
 Network security:
-- Use custom networks for isolation
-- Configure network policies
-- Restrict inbound and outbound traffic
+- Use user-defined networks to isolate applications from each other
+- Publish only the ports you need, and bind internal services to 127.0.0.1
 ```
 **Q9: How do you diagnose and resolve an out-of-memory (OOM) kill in a container?**
 
-A (key points):
+Key points:
+
 ```text
 Diagnosis:
-1. Check whether the OOM killer terminated the container:
-   docker inspect <container> | grep OOMKilled
+1. Check whether the container ran out of memory:
+   docker inspect --format '{{.State.OOMKilled}}' <container>
 
-2. Check the host logs:
-   dmesg | grep -i oom
-   journalctl -u docker | grep -i oom
+2. Check the host's kernel log:
+   sudo dmesg -T | grep -i 'out of memory'
 
 3. Monitor memory usage:
    docker stats <container>
-   docker exec <container> ps aux --sort=-%mem
+   docker top <container> -eo pid,rss,args
 
 Solutions:
-1. Raise the memory limit:
-   docker update -m 2g <container>
+1. Check the application for memory leaks:
+   Use memory analysis tools (such as Java heap dumps or Go pprof)
 
-2. Check for memory leaks:
-   Use memory profiling tools (heapdump, pprof)
+2. Keep the runtime's heap limit below the container's memory limit:
+   Java: -XX:MaxRAMPercentage
+   Node.js: --max-old-space-size
 
-3. Optimize the application:
-   - Run garbage collection more frequently
-   - Reduce cache size
-   - Use the object pool pattern
-
-4. Use swap space (as a last resort):
-   docker run -m 512m --memory-swap 1g
+3. If the usage is reasonable, raise the memory limit:
+   docker update -m 2g --memory-swap 2g <container>
+   (Changing only -m fails if the existing swap limit is lower
+   than the new memory limit)
 ```
 **Q10: How do you integrate Docker into a CI/CD pipeline?**
 
-A (key points):
+Key points:
+
 ```text
-Build stage:
-- Triggers: Push / PR events
-- Build the image: docker build
-- Tag the image with the Git SHA and version number
-- Scan for vulnerabilities with Trivy
-- Sign the image with Cosign
+Build and test:
+- Triggered by a push or pull request
+- Run unit tests
+- Build the image with docker build, and tag it with the Git commit
+  hash and version number
+- Scan for vulnerabilities with a tool such as Trivy
 
-Storage stage:
-- Push the image to a registry: docker push
-- Save the SBOM and scan reports
+Release:
+- Push the image to a registry and record its digest
+- Generate and save an SBOM and build provenance
+- Sign the image digest with Cosign
 
-Deployment stage:
+Deploy:
 - Verify the image signature
-- Retrieve the image digest
-- Update the deployment configuration
-- Trigger the GitOps workflow
+- Reference the image digest in the deployment configuration
+- Sync to the cluster with a tool such as Argo CD or Flux
 
-Monitoring stage:
-- Collect application logs
-- Monitor performance metrics
-- Alert on anomalies
-
-Example workflow:
-1. GitHub Actions / GitLab CI listens for push events
-2. Run unit tests
-3. Build the Docker image
-4. Push to Docker Hub / ECR
-5. Trigger automatic deployment through ArgoCD / Flux
-6. Monitor deployment status
+Monitor:
+- Collect logs and metrics, and alert on anomalies
+- Roll back to the previous image digest if there is a problem
 ```
 
 ### Learning Progress Tracker Template
@@ -784,56 +732,42 @@ Example workflow:
 ```markdown
 # Docker Learning Progress Tracker
 
-## Stage 1: Getting Started (Target: 2 Weeks)
-- [ ] Complete Chapters 1–3 (6 hours)
-- [ ] Complete the basic command exercises (10 hours)
-- [ ] Run an official image
-- [ ] Create and push your first image to Docker Hub
-- [ ] Progress: ___%
+## Stage 1: Getting Started
+- [ ] Complete Chapters 1–3
+- [ ] Complete the basic command exercises
+- [ ] Create your first image and push it to Docker Hub
 
-## Stage 2: Core Development Skills (Target: 4–6 Weeks)
-- [ ] Complete Chapters 4–11 (15 hours)
-- [ ] Complete 3 projects that apply Dockerfile best practices
-- [ ] Master Docker Compose (5 projects)
-- [ ] Study data management and networking (8 hours)
-- [ ] Progress: ___%
+## Stage 2: Core Development Skills
+- [ ] Complete Chapters 4–11
+- [ ] Containerize a web application with a multi-stage build
+- [ ] Use Compose to deploy a multi-container application with a database
+- [ ] Back up and restore a volume
 
-## Stage 3: Production Optimization (Target: 6–12 Weeks)
-- [ ] Complete Chapters 12–21 (25 hours)
-- [ ] Scan images for vulnerabilities and sign them
-- [ ] Set up a complete monitoring stack
-- [ ] Configure a CI/CD pipeline
-- [ ] Learn Kubernetes fundamentals (30 hours)
-- [ ] Progress: ___%
-
-## Stage 4: Developing Expertise (Target: 12+ Weeks)
-- [ ] Master advanced Kubernetes features
-- [ ] Study service meshes
-- [ ] Research implementation internals
-- [ ] Contribute to open source projects
-- [ ] Progress: ___%
-
-## Certification Goals
-- [ ] Docker DCA certification
-- [ ] CKA certification
-- [ ] CKAD certification
-
-## Hands-On Project Checklist
-- [ ] Containerize a Python web application
-- [ ] Build Node.js microservices
-- [ ] Containerize a database
-- [ ] Build a complete microservices architecture
+## Stage 3: Production Optimization
+- [ ] Complete Chapters 12–21
+- [ ] Add vulnerability scanning and signing to your images
 - [ ] Set up a monitoring and logging system
-- [ ] Implement a CI/CD pipeline
+- [ ] Configure a CI/CD pipeline
+- [ ] Deploy an application to a local Kubernetes cluster
+
+## Stage 4: Advanced Topics
+- [ ] Study advanced Kubernetes features and service meshes
+- [ ] Study how container runtimes work internally
+- [ ] Contribute to an open source project
+
+## Certification Goals (Optional)
+- [ ] DCA
+- [ ] CKA
+- [ ] CKAD
 ```
 
 ### Quick Reference
 
-**Common commands:**
+The following are the most common commands. For the complete list, see [Appendix III](command/docker.md).
 
 ```bash
 # Image management
-docker build -t image:tag .              # Build an image
+docker build -t image:tag .               # Build an image
 docker images                             # List images
 docker rmi image:tag                      # Remove an image
 docker tag source:tag target:tag          # Tag an image
@@ -843,19 +777,19 @@ docker history image:tag                  # View image history
 docker inspect image:tag                  # View image details
 
 # Container management
-docker run [OPTIONS] image                # Run a container
-docker ps [-a]                            # List containers
-docker stop/start/restart container       # Manage the container lifecycle
-docker rm container                       # Remove a container
+docker run [OPTIONS] image                # Create and start a container
+docker ps [-a]                            # List running (all) containers
+docker stop/start/restart container       # Stop, start, or restart a container
+docker rm container                       # Remove a stopped container
 docker logs [-f] container                # View logs
-docker exec -it container cmd             # Enter a container
+docker exec -it container cmd             # Run a command in a running container
 docker inspect container                  # View container details
 docker stats [container]                  # View resource usage
 
 # Network management
 docker network ls                         # List networks
 docker network create name                # Create a network
-docker network connect/disconnect         # Connect to/disconnect from a network
+docker network connect name container     # Connect a container to a network
 docker network inspect name               # View network details
 
 # Volume management
@@ -865,10 +799,10 @@ docker volume rm name                     # Remove a volume
 docker volume inspect name                # View volume details
 
 # Docker Compose
-docker compose up [-d]                    # Start services
-docker compose down                       # Stop services
-docker compose ps                         # List services
+docker compose up [-d]                    # Create and start services
+docker compose down                       # Stop and remove containers and networks
+docker compose ps                         # List the services' containers
 docker compose logs [-f] [service]        # View logs
-docker compose exec service cmd           # Run a command in a service
+docker compose exec service cmd           # Run a command in a service's container
 docker compose build                      # Build service images
 ```

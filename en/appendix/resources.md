@@ -1,12 +1,12 @@
-## Appendix 6: Resources
+## Appendix VI. Resources
 
-This page lists only official, primary sources for checking versions, commands, release notes, and best practices.
+This page lists only official sources for versions, commands, release notes, and best practices.
 
 ### Official Resources
 
 * [Docker Documentation](https://docs.docker.com/)
-* [Docker Getting Started Guide](https://docs.docker.com/get-started/)
-* [Docker Release Notes](https://docs.docker.com/engine/release-notes/)
+* [Learn Docker](https://docs.docker.com/learn/)
+* [Docker Engine Release Notes](https://docs.docker.com/engine/release-notes/)
 * [Docker Desktop Release Notes](https://docs.docker.com/desktop/release-notes/)
 * [Install Docker Compose](https://docs.docker.com/compose/install/)
 * [Docker Hub Documentation](https://docs.docker.com/docker-hub/)
@@ -24,7 +24,7 @@ This page lists only official, primary sources for checking versions, commands, 
 * [Docker CLI Reference](https://docs.docker.com/reference/cli/docker/)
 * [Dockerfile Reference](https://docs.docker.com/reference/dockerfile/)
 * [Docker Build Best Practices](https://docs.docker.com/build/building/best-practices/)
-* [Docker Remote API](https://docs.docker.com/reference/api/engine/sdk/)
+* [Docker Engine API Reference](https://docs.docker.com/reference/api/engine/)
 * [Docker Storage Documentation](https://docs.docker.com/engine/storage/)
 * [Docker Networking Documentation](https://docs.docker.com/engine/network/)
 

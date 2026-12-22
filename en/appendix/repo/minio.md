@@ -1,57 +1,43 @@
-## Minio
+## MinIO
 
-**MinIO** is an open-source object storage service licensed under the Apache License v2.0. It is compatible with the Amazon S3 cloud storage API and is well suited to storing large volumes of unstructured data, such as images, videos, log files, backups, and container or virtual machine images. Individual objects can range in size from a few KB to 5 TB.
+[MinIO](https://github.com/minio/minio) is an object storage service compatible with the Amazon S3 API. It is suited to unstructured data such as images, videos, logs, and backups. The community edition is licensed under AGPLv3.
 
-MinIO is a lightweight service that integrates easily with other applications, much like Node.js, Redis, or MySQL.
+> ⚠️ **The community edition is no longer maintained**: Since October 2025, MinIO has distributed the community edition as source code only, without prebuilt binaries or new images. The repository has since been archived, and its [README](https://github.com/minio/minio#readme) states that it is no longer maintained. The `minio/minio` repository on Docker Hub is no longer accessible, so `docker run minio/minio` in older tutorials fails to pull the image.
 
-[Official documentation](https://docs.min.io/)
+### Choosing an Option
 
-### Basic Usage
+* **You already run MinIO**: Old images saved on an internal network still run, but they will not receive security updates. Restrict access to them and plan a migration.
+* **You want to stay with MinIO's products**: The company now offers the commercially licensed AIStor. [AIStor Free](https://www.min.io/pricing) supports single-node deployments at no charge but needs a license file to start. See the [AIStor container installation guide](https://docs.min.io/aistor/installation/container/install/).
+* **You need open-source software**: Consider [RustFS](https://github.com/rustfs/rustfs) (Apache 2.0), [SeaweedFS](https://github.com/seaweedfs/seaweedfs) (Apache 2.0), or [Garage](https://garagehq.deuxfleurs.fr/) (AGPLv3). They support different parts of the S3 API, so test them with your own clients and data before migrating.
 
-In test and development environments where you do not need to retain data, you can start the service quickly with the following command.
+### Running S3-Compatible Storage with RustFS
+
+The following command starts a single-node RustFS server on the local machine for development and testing. Replace the access key and secret key first. If you leave them unset, RustFS uses the publicly known default `rustfsadmin` for both.
 
 ```bash
-$ docker run -d -p 9000:9000 -p 9090:9090 minio/minio server /data --console-address ':9090'
+$ docker run -d --name rustfs \
+    -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
+    -e RUSTFS_ACCESS_KEY=your-access-key \
+    -e RUSTFS_SECRET_KEY=your-secret-key \
+    -v rustfs-data:/data \
+    rustfs/rustfs:1.1.0
 ```
+The S3 API is available at `http://localhost:9000` and the web console at `http://localhost:9001`. Sign in with the keys you set above.
+
+The container runs as UID 10001. If you mount a host directory instead of a named volume, first run `sudo chown -R 10001:10001 <directory>`. Otherwise, the service cannot write its data.
 
 ### Offline Deployment
 
-Many production environments lack internet access. In these environments, export the image from a server with internet access, then import it on the internal server where you plan to run it.
-
-#### Export the Image
-
-Download the `minio/minio` image on a server with internet access, then export it.
+If the target server has no internet access, pull and export the image on a server that does:
 
 ```bash
-$ docker save -o minio.tar minio/minio:latest
+$ docker pull rustfs/rustfs:1.1.0
+$ docker save -o rustfs-1.1.0.tar rustfs/rustfs:1.1.0
 ```
-> You can also use an image ID with `docker save`, but the exported image will lose its original name. Use the image name and tag to preserve the name.
+Both servers should have the same CPU architecture. Export the image by name and tag, not by image ID. Otherwise, the imported image has no name.
 
-#### Import the Image
-
-Copy the archive to the internal server, then run the following command to import the image.
+Copy the file to the target server, import it, and then run the start command from the previous section:
 
 ```bash
-$ docker load -i minio.tar
+$ docker load -i rustfs-1.1.0.tar
 ```
-
-#### Run MinIO
-
-- Replace `/mnt/data` with the path to your data directory.
-- Replace the value of `MINIO_ROOT_USER`.
-- Replace the value of `MINIO_ROOT_PASSWORD`.
-- Optionally, replace `minio1` with a different container name.
-- If port 9000 or 9090 is already in use, change the host port on the left side of the mapping, as in `9009:9000`.
-
-```bash
-$ sudo docker run -d -p 9000:9000 -p 9090:9090 --name minio1 \
-  -e "MINIO_ROOT_USER=your-username" \
-  -e "MINIO_ROOT_PASSWORD=your-password" \
-  -v /mnt/data:/data \
-  --restart=always \
-  minio/minio server /data --console-address ':9090'
-```
-
-#### Access the Web Console
-
-Open `http://<server-ip>:9090` to access the web console.

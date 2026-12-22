@@ -1,18 +1,18 @@
 ## 本章小结
 
-Docker 的安全性依赖于多层隔离机制的协同工作，同时需要用户遵循最佳实践。本章涵盖的核心安全维度包括：
+Docker 的安全依靠多层机制共同实现，任何一层都可能因漏洞或配置不当而失效。
 
 | 维度 | 关键措施 |
 |------|---------|
-| **内核隔离** | Namespace 隔离进程/网络/文件系统，Cgroups 限制资源使用 |
-| **权限控制** | 非 root 运行、`--cap-drop ALL` 最小能力集、`--read-only` 只读根文件系统 |
-| **镜像安全** | 使用可信基础镜像、定期扫描漏洞（Trivy / Snyk）、启用 Sigstore / Notation / Registry 原生签名验证；DCT 仅作为遗留迁移对象 |
-| **运行时防护** | Seccomp 系统调用过滤、AppArmor / SELinux 强制访问控制 |
-| **网络隔离** | 自定义 bridge 网络隔离容器通信、限制容器对宿主机网络的访问 |
+| **内核隔离** | 及时更新内核、Docker Engine 和 runc；用 Cgroups 限制资源用量；按威胁模型选用 `userns-remap` |
+| **守护进程** | 不开放无认证的 TCP 端口，远程访问使用 SSH 或 TLS 双向认证；不把 `docker.sock` 挂载到容器中；优先评估 Rootless 模式 |
+| **容器权限** | 以非 root 用户运行；使用 `--cap-drop ALL` 并按需添加能力；启用 `no-new-privileges` 和 `--read-only`；避免 `--privileged` |
+| **运行时防护** | 保留默认的 Seccomp 和 AppArmor / SELinux 限制，自定义时以默认配置为基础 |
+| **网络隔离** | 将无关应用放在不同的自定义网络中，只发布必要的端口 |
+| **镜像安全** | 固定基础镜像的版本和摘要；定期扫描漏洞；保存 SBOM；用 Cosign 或 Notation 签名，并在部署时验证 |
 
-总体来看，Docker 容器还是十分安全的，特别是在容器内不使用 root 权限来运行进程的话。
+运行不受信任的代码时，应考虑使用 gVisor 或 Kata Containers 进一步隔离。
 
-另外，用户可以使用现有工具，比如 [Apparmor](https://docs.docker.com/engine/security/apparmor/)，[Seccomp](https://docs.docker.com/engine/security/seccomp/)，SELinux，GRSEC 来增强安全性；甚至自己在内核中实现更复杂的安全机制。
 ---
 
 > 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。

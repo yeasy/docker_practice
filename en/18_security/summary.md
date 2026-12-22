@@ -1,18 +1,17 @@
-## Chapter Summary
+## Summary
 
-Docker combines several layers of isolation. Their effectiveness depends on how each layer is configured.
+Docker security relies on several layers working together. Any one of them can fail because of a vulnerability or a misconfiguration.
 
 | Area | Key Measures |
 |------|---------|
-| **Kernel isolation** | Use namespaces to isolate processes, networks, and file systems, and cgroups to limit resource usage |
-| **Privilege management** | Run as a non-root user, minimize capabilities with `--cap-drop ALL`, and make the root file system read-only with `--read-only` |
-| **Image security** | Use trusted base images, scan regularly for vulnerabilities (Trivy / Snyk), and enable signature verification through Sigstore, Notation, or the registry’s built-in support. Migrate away from DCT in legacy deployments |
-| **Runtime protection** | Filter system calls with seccomp and enforce mandatory access control with AppArmor / SELinux |
-| **Network isolation** | Use custom bridge networks to isolate container traffic and restrict container access to the host network |
+| **Kernel isolation** | Keep the kernel, Docker Engine, and runc up to date, limit resource usage with cgroups, and use `userns-remap` if your threat model calls for it |
+| **Daemon** | Do not open unauthenticated TCP ports, use SSH or mutual TLS for remote access, do not mount `docker.sock` into containers, and evaluate Rootless mode first |
+| **Container privileges** | Run as a non-root user, use `--cap-drop ALL` and add capabilities as needed, enable `no-new-privileges` and `--read-only`, and avoid `--privileged` |
+| **Runtime protection** | Keep the default seccomp and AppArmor / SELinux restrictions, and start from the default profile when you customize them |
+| **Network isolation** | Put unrelated applications on separate user-defined networks and publish only the ports you need |
+| **Image security** | Pin the version and digest of base images, scan for vulnerabilities regularly, store SBOMs, sign images with Cosign or Notation, and verify the signatures at deployment |
 
-Running container processes as a non-root user further limits the impact of a compromise.
-
-Additional protections include [AppArmor](https://docs.docker.com/engine/security/apparmor/), [seccomp](https://docs.docker.com/engine/security/seccomp/), SELinux, and GRSEC. More specialized controls can also be implemented in the kernel.
+To run untrusted code, consider gVisor or Kata Containers for stronger isolation.
 
 ---
 

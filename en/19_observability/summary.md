@@ -1,53 +1,20 @@
-## Chapter Summary
+## Summary
 
-This chapter covered three aspects of container observability:
+**An observability system should detect problems, send alerts, and help you find the cause. Its own data retention, storage capacity, and access permissions also need to be managed.**
 
-* **Metrics monitoring**: Collecting, storing, and visualizing metrics, primarily with Prometheus and Grafana.
-* **Log management**: Using EFK/ELK to collect, search, and analyze container logs centrally.
-* **Performance optimization and troubleshooting**: Using the data collected to set resource limits, identify bottlenecks, and troubleshoot production issues.
+* **Metrics**: Prometheus scrapes metrics from node-exporter and cAdvisor, Grafana displays them, and Alertmanager sends alerts.
+* **Logs**: Fluentd receives logs from the Docker logging driver and writes them to Elasticsearch, where you can query them through Kibana. ILM deletes expired indices automatically.
+* **Performance troubleshooting**: Use metrics to tell memory, CPU, and network problems apart before adjusting resource limits or changing the application.
 
-In production, treat observability as a continuous cycle: **Collection -> Storage -> Visualization -> Alerting -> Troubleshooting -> Capacity Management**.
+### Pre-Production Checklist
 
-## Further Reading: Docker Logging Drivers
+* The data directories of Prometheus, Grafana, and Elasticsearch are persistent, and retention periods are set for both metrics and logs.
+* All Prometheus scrape targets are `UP`, and queries return metrics labeled with container names.
+* At least one alert has been triggered as a test and reached its receiver through Alertmanager.
+* Kibana shows the latest logs. If the interface has problems, you can check the data directly through the Elasticsearch API.
+* No component exposes its ports to the public internet, and authentication is enabled.
+* Containers whose logs are not collected centrally use a logging driver with rotation.
 
-Docker provides several logging drivers that forward logs from a container's standard output to different backends.
-
-Common logging drivers include:
-
-* `json-file`: The default driver. Writes logs to local files in JSON format.
-* `syslog`: Forwards logs to a syslog server.
-* `journald`: Writes logs to the systemd journal.
-* `fluentd`: Forwards logs to a Fluentd collector.
-* `gelf`: Sends logs to backends that support the GELF protocol, such as Graylog.
-* `awslogs`: Sends logs to Amazon CloudWatch Logs.
-
-In production, whichever driver you use, define log retention periods, storage limits, and delivery reliability requirements. This helps prevent logs from filling the disk or getting lost during network disruptions.
-
-## Comparing and Choosing Logging Platforms
-
-A logging platform typically includes components for collection, processing, storage, querying, and visualization. Common options include:
-
-* **EFK/ELK**: Elasticsearch + Fluentd/Logstash + Kibana. Well suited to full-text search and structured queries.
-* **Loki + Grafana**: Stores logs much like metrics. It may be easier to deploy and less expensive to run, but its query capabilities and workflows differ.
-
-Consider the following when choosing a platform:
-
-* **Write load and backpressure**: When storage slows down, does the collector buffer logs, write them to disk, or retry delivery? Can this affect the application?
-* **Capacity management**: Does the platform support daily or size-based rollover, retention policies, and index lifecycle management (ILM)?
-* **Security and compliance**: Authentication, TLS, auditing, and masking of sensitive fields.
-* **Ease of operation**: Upgrade strategies, backup and recovery, and whether the platform provides all the metrics needed for alerting.
-
-## Predeployment Checklist
-
-Use this checklist to see whether your setup meets the minimum requirements for production:
-
-* The Prometheus data directory uses persistent storage, and a reasonable retention period is in place.
-* All Prometheus targets are `UP`, and key queries return CPU, memory, and container metrics.
-* Grafana dashboards have been imported and let you drill down to individual instances and containers. The default account credentials have been changed.
-* At least one critical alert reaches its configured receiver through Alertmanager. Alert delivery and inhibition have both been verified.
-* The Elasticsearch data directory uses persistent storage, and policies specify log retention periods and storage limits.
-* Kibana can retrieve the latest logs. If the UI fails, you can use the Elasticsearch API to verify that logs have been indexed.
-* Observability components are not directly exposed to the public internet. Access requires authentication or is restricted to an internal network.
 ---
 
 > 📝 **Found an error or have a suggestion?** Submit an [Issue](https://github.com/yeasy/docker_practice/issues) or [PR](https://github.com/yeasy/docker_practice/pulls).

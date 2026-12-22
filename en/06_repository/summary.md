@@ -1,18 +1,21 @@
 ## Summary
 
-This chapter covered using Docker Hub, setting up a private registry, and working with enterprise solutions such as Nexus 3.
+This chapter covered Docker Hub, running a private registry with Docker Registry, and managing images and packages together with Nexus 3.
 
-| Feature | Description |
+| Topic | Key Point |
 |------|------|
-| **Official images** | Preferred as base images |
-| **Pull limits** | 100 pulls per 6 hours for anonymous users, 200 per 6 hours for signed-in users |
-| **Security** | Enable two-factor authentication (2FA) and use an access token |
-| **Automation** | Webhooks are supported. Automated builds are deprecated. Use CI to build and push images instead. |
+| **Choosing images** | Prefer official images |
+| **Pull limits** | 100 pulls per 6 hours for anonymous users, 200 per 6 hours for Personal accounts |
+| **Account security** | Enable 2FA, log in with an access token, and pass the token through standard input |
+| **Automation** | Webhooks are available. Automated builds are deprecated, so build and push images with CI |
+| **Local experiments** | `registry:3` has no authentication or TLS by default, so bind it only to `127.0.0.1` |
+| **Access from multiple hosts** | Configure TLS and `htpasswd` authentication for the registry, and have clients trust your CA |
+| **Nexus 3** | Enable the Docker Bearer Token Realm, grant permissions per repository, and provide HTTPS through NGINX |
 
 ### Further Reading
 
-- [Private Registries](6.2_registry.md): Set up your own registry
 - [Registry Mirrors](../03_install/3.9_mirror.md): Speed up downloads
+- [Pulling Images](../04_image/4.1_pull.md): Using tags and digests
 ---
 
 > To report an error or suggest an improvement, [open an issue](https://github.com/yeasy/docker_practice/issues) or [submit a pull request](https://github.com/yeasy/docker_practice/pulls).

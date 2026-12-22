@@ -2,9 +2,9 @@
 
 ### Overview
 
-[Ubuntu](https://en.wikipedia.org/wiki/Ubuntu) is a popular Linux distribution that tends to ship relatively recent versions of software.
+[Ubuntu](https://en.wikipedia.org/wiki/Ubuntu) is a popular Linux distribution with a long-term support (LTS) release every two years.
 
-The repository is on the [official Ubuntu image page on Docker Hub](https://hub.docker.com/_/ubuntu/). See the tags list on Docker Hub for available versions.
+The repository is on the [official Ubuntu image page on Docker Hub](https://hub.docker.com/_/ubuntu/). See the tags list on Docker Hub for available versions. The `latest` tag points to the most recent LTS release.
 
 ### Usage
 

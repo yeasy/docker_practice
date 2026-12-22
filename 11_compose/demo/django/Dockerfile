@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 ## 防止 Python 缓冲 stdout/stderr，让日志实时输出
 

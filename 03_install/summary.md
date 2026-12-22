@@ -1,19 +1,17 @@
 ## 本章小结
 
-Docker 支持在多种平台上安装和使用，选择合适的安装方式是顺利使用 Docker 的第一步。
-
 | 平台 | 推荐方式 | 说明 |
 |------|---------|------|
-| **Ubuntu/Debian** | 官方 APT 仓库 | 最完善的支持，推荐首选 |
-| **CentOS/Fedora** | 官方 DNF/YUM 仓库 | 注意验证防火墙与 `iptables` 兼容性 |
-| **macOS** | Docker Desktop | 图形化安装，默认集成 Compose |
-| **Windows 10/11** | Docker Desktop（WSL 2 或 Hyper-V） | 按机器能力与企业策略选择后端 |
-| **Raspberry Pi** | 官方 APT 仓库或 Debian `arm64` 方案 | 32 位系统已停止接收 v29+ 新主版本 |
-| **离线环境** | 本地 RPM 包或本地仓库安装 | 适用于无法联网的服务器 |
+| **Ubuntu/Debian** | Docker 官方 APT 仓库 | 先卸载发行版自带的冲突软件包 |
+| **Fedora、CentOS Stream、Rocky Linux、AlmaLinux** | Docker 官方 RPM 仓库 | 各发行版使用不同的仓库地址，安装后需手动启动服务 |
+| **Raspberry Pi** | Docker 的 Debian 仓库 | 64 位系统使用 `arm64`，ARMv7 的 32 位系统使用 `armhf` |
+| **离线环境** | 本地 RPM 包或本地仓库 | 联网机器与目标机的发行版、版本和架构须一致 |
+| **macOS** | Docker Desktop | 规模较大的企业和政府机构需付费订阅 |
+| **Windows 10/11** | Docker Desktop（默认使用 WSL 2） | 许可条件与 macOS 版相同 |
+
+Linux 上发布的容器端口会绕过 `ufw` 和 `firewalld` 的规则，`docker` 用户组的权限等同于 `root`，在服务器上安装时都要加以限制。
 
 ### 安装后验证
-
-安装完成后，运行以下命令验证 Docker 是否正常工作：
 
 ```bash
 $ docker version
@@ -23,7 +21,7 @@ $ docker run --rm hello-world
 ### 延伸阅读
 
 - [镜像加速器](3.9_mirror.md)：解决国内拉取镜像慢的问题
-- [开启实验特性](3.10_experimental.md)：使用最新功能
+- [开启实验特性](3.10_experimental.md)：启用守护进程的实验特性
 - [Docker Hub](../06_repository/6.1_dockerhub.md)：官方镜像仓库
 ---
 

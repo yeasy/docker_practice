@@ -1,2 +1,3 @@
-django_example
+mysite
 manage.py
+.env

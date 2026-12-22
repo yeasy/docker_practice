@@ -2,83 +2,94 @@
 
 ### 开启 Debug 模式
 
-在 dockerd 配置文件 daemon.json（默认位于 /etc/docker/）中添加
+在 Linux 上，将以下内容写入守护进程的配置文件 `/etc/docker/daemon.json`。文件已有其他配置时，只添加 `debug` 一项。
 
 ```json
 {
   "debug": true
 }
 ```
-重启守护进程。
+向守护进程发送 `SIGHUP` 信号，使其重新加载配置，无须重启。
 
 ```bash
 $ sudo kill -SIGHUP $(pidof dockerd)
 ```
-此时 dockerd 会在日志中输出更多信息供分析。
+此后 dockerd 会输出更详细的日志。使用 systemd 的发行版可以这样查看：
+
+```bash
+$ sudo journalctl -u docker.service -f
+```
+Docker Desktop 用户应在设置的 Docker Engine 页面中修改配置。
 
 ### 检查内核日志
 
+容器进程因内存不足被终止，或网桥、存储驱动出现异常时，内核日志中通常有相应记录。
+
 ```bash
-$ sudo dmesg |grep dockerd
-$ sudo dmesg |grep runc
+$ sudo dmesg -T | grep -i 'out of memory'
+$ sudo dmesg -T | grep -i -E 'docker|veth|overlay'
 ```
 
 ### Docker 不响应时处理
 
-可以杀死 dockerd 进程查看其堆栈调用情况。
+向 dockerd 发送 `SIGUSR1` 信号，它会把所有 goroutine 的堆栈写入文件，并在日志中给出文件路径。该信号不会终止守护进程。
 
 ```bash
 $ sudo kill -SIGUSR1 $(pidof dockerd)
+$ sudo journalctl -u docker.service | grep -i 'goroutine stacks'
 ```
 
 ### 重置 Docker 本地数据
 
-*注意，本操作会移除所有的 Docker 本地数据，包括镜像和容器等。*
-
-更安全的替代方式是优先使用以下命令进行清理：
+如果只是需要释放空间，应优先使用以下命令。它会删除已停止的容器、未使用的网络、虚悬镜像和未使用的构建缓存，默认不删除数据卷。
 
 ```bash
 $ docker system prune
 ```
-如果你只是想 “恢复出厂设置”，在 Docker Desktop 里也提供了相应入口。
+Docker Desktop 用户可以在 Troubleshoot 页面中恢复出厂设置。
 
-只有在确认要丢弃本机全部镜像、容器、卷和构建缓存，并且已经停止 Docker 服务、完成备份或导出后，才考虑删除 Docker 数据目录：
+> ⚠️ 以下操作会删除本机全部镜像、容器、数据卷和构建缓存。执行前应确认这些数据可以丢弃，并备份仍需保留的内容。
+
+在 Linux 上，Docker 的数据目录是 `/var/lib/docker`；使用 containerd 镜像存储时，镜像和容器快照保存在 `/var/lib/containerd`。如果同一台主机上的 Kubernetes 等程序也在使用这个 containerd，不要删除后一个目录。
 
 ```bash
-$ sudo systemctl stop docker containerd
+$ sudo systemctl stop docker.socket docker containerd
 $ sudo cp -a /var/lib/docker /var/lib/docker.backup
-$ sudo rm -rf /var/lib/docker
-$ sudo systemctl start docker
+$ sudo cp -a /var/lib/containerd /var/lib/containerd.backup
+$ sudo rm -rf /var/lib/docker /var/lib/containerd
+$ sudo systemctl start containerd docker
 ```
 
 ### 常见故障排查
 
 #### 容器启动失败
 
-如果容器启动后立即退出，可以使用 `docker logs` 查看原因。
+如果容器启动后立即退出，先用 `docker logs <容器>` 查看输出，再根据 `docker ps -a` 显示的退出码判断原因。
 
-* **Exit Code 1**：应用程序错误。通常是配置错误或依赖缺失。
-* **Exit Code 137**：OOM (Out Of Memory)。容器内存不足被内核杀掉。
-  * 检查宿主机内存。
-  * 调整容器内存限制 (`--memory`)。
-* **Exit Code 127**：命令未找到。可能是 `ENTRYPOINT` 或 `CMD` 指定的命令不存在。
+* **退出码 1**：应用程序报错退出，常见原因是配置错误或依赖缺失。
+* **退出码 126**：命令存在但无法执行，通常是文件缺少执行权限。
+* **退出码 127**：找不到命令，应检查 `ENTRYPOINT` 和 `CMD` 指定的程序是否存在。
+* **退出码 137**：主进程被 `SIGKILL` 终止，可能是内存不足，也可能是执行了 `docker kill` 或停止超时。运行以下命令，输出 `true` 说明发生过内存不足，应检查应用的内存用量，并调整 `--memory` 限制。
+
+  ```bash
+  $ docker inspect --format '{{.State.OOMKilled}}' <容器>
+  ```
 
 #### 网络连接问题
 
 ##### 容器内部无法联网
 
-1. 检查 Docker DNS 配置 (`/etc/docker/daemon.json`)。
-2. 检查宿主机防火墙 (iptables/firewalld) 是否拦截了转发。
-3. 容器内测试：`ping 8.8.8.8`（测试连通性），`nslookup google.com`（测试 DNS）。
+1. 在容器内用 `ping 8.8.8.8` 测试连通性，用 `nslookup docker.com` 测试域名解析。精简镜像可能没有这些工具。
+2. 只有域名解析失败时，检查 `/etc/docker/daemon.json` 中的 DNS 配置。
+3. 两项都失败时，检查宿主机防火墙（iptables、nftables 或 firewalld）是否拦截了转发。
 
 ##### 端口映射不通
 
-1. 检查容器端口是否正确监听：`netstat -tunlp`（宿主机）或 `docker exec <container> netstat -tunlp`。
-2. 确认应用监听地址是 `0.0.0.0` 而不是 `127.0.0.1`。
-   * 如果应用监听在 `127.0.0.1`，只有容器内部能访问，映射到宿主机外部也无法被外部请求访问。
+1. 用 `docker port <容器>` 确认映射关系，用 `sudo ss -tnlp` 确认宿主机端口正在监听。
+2. 确认应用在容器内监听 `0.0.0.0`，而不是 `127.0.0.1`。监听 `127.0.0.1` 时，只有同一网络命名空间内的进程才能访问，端口映射不会生效。
 
 #### 镜像拉取失败
 
-* **connection refused**：检查网络或代理设置。
-* **image not found**：检查镜像名称和 Tag 拼写。
-* **EOF / timeout**：网络不稳定，尝试配置镜像加速器。
+* **connection refused**：检查网络和代理设置。
+* **not found**：检查镜像名称和标签的拼写。
+* **EOF 或 timeout**：网络不稳定，可以重试或配置[镜像加速器](../03_install/3.9_mirror.md)。

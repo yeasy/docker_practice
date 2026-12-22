@@ -2,25 +2,25 @@
 
 ### Overview
 
-[CentOS](https://en.wikipedia.org/wiki/CentOS) is a popular Linux distribution whose packages largely match those in the Red Hat family of distributions.
+[CentOS](https://en.wikipedia.org/wiki/CentOS) was a popular Linux distribution rebuilt from the source code of Red Hat Enterprise Linux (RHEL).
 
-> ⚠️ **Important**: CentOS 8 reached end of life (EOL) on December 31, 2021. **All support for CentOS 7 ended** on June 30, 2024. The official CentOS image on Docker Hub **no longer receives updates** and contains unpatched security vulnerabilities.
+> ⚠️ **Important**: CentOS 8 reached end of life (EOL) on December 31, 2021, and CentOS 7 on June 30, 2024. The official CentOS image on Docker Hub no longer receives updates, so known vulnerabilities will not be fixed.
 >
-> As of 2026, we **strongly recommend** the following production-grade alternatives for any new project:
-> - [Rocky Linux](https://hub.docker.com/r/rockylinux/rockylinux) is a community-driven project started by the original founder of CentOS. Rocky Linux 9 is currently the most widely used version.
-> - [AlmaLinux](https://hub.docker.com/_/almalinux) is an enterprise distribution backed by CloudLinux that offers long-term support.
-> - [CentOS Stream](https://quay.io/repository/centos/centos) is the upstream development branch of RHEL. Its images have moved to Quay.io. It is suitable for development and testing but is not recommended for production.
+> Use one of these distributions for new projects:
+> - [Rocky Linux](https://hub.docker.com/r/rockylinux/rockylinux) is a community project started by one of the founders of CentOS. It is compatible with RHEL.
+> - [AlmaLinux](https://hub.docker.com/_/almalinux) is governed by the AlmaLinux OS Foundation and sponsored by CloudLinux and other companies. It is compatible with RHEL.
+> - [CentOS Stream](https://quay.io/repository/centos/centos) is the upstream development branch of RHEL. Its images are published on Quay.io. Use it to test compatibility with the next RHEL minor release, not to run production workloads.
 
-The repository is on the [official CentOS image page on Docker Hub](https://hub.docker.com/_/centos). It provides images for CentOS versions 5 through 8 as historical archives only. They no longer receive updates.
+The old images, CentOS 5 through 8, remain on the [official CentOS image page on Docker Hub](https://hub.docker.com/_/centos) as a historical archive.
 
 ### Usage
 
-Use Rocky Linux 9 as a replacement (**recommended**):
+Rocky Linux and AlmaLinux both maintain major versions 8, 9, and 10. To start Rocky Linux 9, run:
 
 ```bash
 $ docker run --name rocky -it rockylinux/rockylinux:9 bash
 ```
-Use the older CentOS 7 image (**for legacy project maintenance only, not recommended**):
+If you must maintain a legacy project that depends on CentOS 7, you can still start the old image:
 
 ```bash
 $ docker run --name centos -it centos:7 bash
@@ -28,4 +28,4 @@ $ docker run --name centos -it centos:7 bash
 
 ### Dockerfile
 
-See the [official CentOS image documentation directory](https://hub.docker.com/_/centos).
+See the [official CentOS image page](https://hub.docker.com/_/centos).

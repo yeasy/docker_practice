@@ -48,7 +48,7 @@
 
 - **入门篇（第 1–6 章）** · 从[第一章](https://yeasy.gitbook.io/docker_practice/di-yi-bu-fen-ru-men-pian/01_introduction)开始，学习镜像、容器和仓库的概念与操作。
 - **进阶篇（第 7–11 章）** · 从[第七章 Dockerfile 指令详解](https://yeasy.gitbook.io/docker_practice/di-er-bu-fen-jin-jie-pian/07_dockerfile)开始，学习镜像定制、数据与网络管理、Buildx 和 Compose。
-- **深入篇（第 12–17 章）** · 从[底层实现](https://yeasy.gitbook.io/docker_practice/di-san-bu-fen-shen-ru-pian/12_implementation)开始，了解 Kubernetes、Etcd、容器云服务和 Podman 等生态项目。
+- **深入篇（第 12–17 章）** · 从[底层实现](https://yeasy.gitbook.io/docker_practice/di-san-bu-fen-shen-ru-pian/12_implementation)开始，了解 Kubernetes、etcd、容器云服务和 Podman 等生态项目。
 - **实战篇（第 18–21 章）** · 从[容器安全](https://yeasy.gitbook.io/docker_practice/di-si-bu-fen-shi-zhan-pian/18_security)开始，学习安全防护、监控与日志，以及操作系统和 CI/CD 案例。
 
 ## 延伸阅读
@@ -75,7 +75,7 @@
 
 <summary>本地阅读与 PDF 预览版</summary>
 
-在仓库根目录运行以下命令，打开 [本地预览](http://127.0.0.1:9000/) 即可阅读。保存书稿后，页面会自动刷新。
+在仓库根目录运行以下命令，打开 [本地预览](http://127.0.0.1:9000/) 即可阅读。修改并保存文件后，页面会自动刷新。
 
 ```bash
 docker compose up -d --wait
@@ -83,7 +83,7 @@ docker compose up -d --wait
 
 默认从 [GitHub 容器仓库](https://github.com/yeasy/mdpress/pkgs/container/mdpress) 拉取最新稳定版 mdPress 镜像（`ghcr.io/yeasy/mdpress:latest`）。镜像已缓存时，可用 `docker compose up -d --wait --pull never` 离线启动。阅读结束后运行 `docker compose down`。
 
-也可以在 macOS 上直接安装 mdPress，使用同一个预览地址。中英文切换已用 mdPress 0.23.1 的 `mdpress serve` 验证，Homebrew 同版本的命令为 `mdpress-cli serve`。
+在 macOS 上，也可以用 Homebrew 安装 mdPress。安装后的命令名为 `mdpress-cli`，预览地址相同。
 
 ```bash
 brew install --cask yeasy/tap/mdpress-cli
@@ -98,7 +98,7 @@ mdpress-cli serve
 
 <summary>支持项目</summary>
 
-欢迎鼓励项目一杯 coffee~
+如果本书对你有帮助，欢迎扫码支持项目。
 
 <p align="center">
 <img width="200" src="_images/donate.jpeg" alt="项目赞赏二维码">
@@ -122,4 +122,4 @@ mdpress-cli serve
 
 本书采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可证。
 
-您可以自由分享和演绎，但需署名、非商业使用、相同方式共享。
+在注明作者、不用于商业目的的前提下，你可以分享和改编本书内容；改编作品须采用相同的许可证发布。

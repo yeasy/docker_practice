@@ -1,57 +1,43 @@
-## Minio
+## MinIO
 
-**MinIO** 是一个基于 Apache License v2.0 开源协议的对象存储服务。它兼容亚马逊 S3 云存储服务接口，非常适合于存储大容量非结构化的数据，例如图片、视频、日志文件、备份数据和容器/虚拟机镜像等，而一个对象文件可以是任意大小，从几 kb 到最大 5T 不等。
+[MinIO](https://github.com/minio/minio) 是兼容 Amazon S3 接口的对象存储服务，适合存放图片、视频、日志、备份等非结构化数据。社区版采用 AGPLv3 许可证。
 
-MinIO 是一个非常轻量的服务，可以很简单的和其他应用的结合，类似 NodeJS，Redis 或者 MySQL。
+> ⚠️ **社区版已停止维护**：MinIO 从 2025 年 10 月起只以源代码形式分发社区版，不再提供预编译程序和新镜像；代码仓库也已归档，[项目说明](https://github.com/minio/minio#readme)写明不再维护。Docker Hub 上的 `minio/minio` 仓库已无法访问，旧教程中的 `docker run minio/minio` 会拉取失败。
 
-[官方文档](https://docs.min.io/)
+### 如何选择
 
-### 简单使用
+* **已有 MinIO 部署**：内网保存的旧镜像仍能运行，但不会再收到安全更新，应限制访问范围并安排迁移。
+* **继续使用 MinIO 公司的产品**：官方现在提供采用商业许可证的 AIStor，其中 [AIStor Free](https://www.min.io/pricing) 可免费单节点部署，启动时需要许可证文件，步骤见 [AIStor 容器安装文档](https://docs.min.io/aistor/installation/container/install/)。
+* **需要开源软件**：可评估 [RustFS](https://github.com/rustfs/rustfs)（Apache 2.0）、[SeaweedFS](https://github.com/seaweedfs/seaweedfs)（Apache 2.0）或 [Garage](https://garagehq.deuxfleurs.fr/)（AGPLv3）。它们对 S3 接口的支持范围不同，迁移前应使用自己的客户端和数据测试。
 
-测试、开发环境下不考虑数据存储的情况下可以使用下面的命令快速开启服务。
+### 使用 RustFS 搭建 S3 兼容存储
+
+下面的命令在本机启动单节点 RustFS，适合开发和测试。请先替换访问密钥和私有密钥；如果不设置，RustFS 会使用公开的默认值 `rustfsadmin`。
 
 ```bash
-$ docker run -d -p 9000:9000 -p 9090:9090 minio/minio server /data --console-address ':9090'
+$ docker run -d --name rustfs \
+    -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
+    -e RUSTFS_ACCESS_KEY=改成自己的访问密钥 \
+    -e RUSTFS_SECRET_KEY=改成自己的私有密钥 \
+    -v rustfs-data:/data \
+    rustfs/rustfs:1.1.0
 ```
+S3 接口地址为 `http://localhost:9000`，Web 控制台地址为 `http://localhost:9001`，使用上面设置的密钥登录。
+
+容器以 UID 10001 运行。如果把命名卷换成宿主机目录，需要先执行 `sudo chown -R 10001:10001 <目录>`，否则服务无法写入数据。
 
 ### 离线部署
 
-许多生产环境一般是没有公网资源的，这就需要从有公网资源的服务器上把镜像导出，然后导入到需要运行镜像的内网服务器。
-
-#### 导出镜像
-
-在有公网资源的服务器上下载好 `minio/minio` 镜像
+目标服务器不能访问公网时，先在联网的服务器上拉取并导出镜像：
 
 ```bash
-$ docker save -o minio.tar minio/minio:latest
+$ docker pull rustfs/rustfs:1.1.0
+$ docker save -o rustfs-1.1.0.tar rustfs/rustfs:1.1.0
 ```
-> 使用 docker save 的时候，也可以使用 image id 来导出，但是那样导出的时候，就会丢失原来的镜像名称，推荐，还是使用镜像名字+tag 来导出镜像
+两台服务器的 CPU 架构应当一致。导出时使用镜像名和标签，不要使用镜像 ID，否则导入后镜像没有名称。
 
-#### 导入镜像
-
-把压缩文件复制到内网服务器上，使用下面的命令导入镜像
+把文件复制到目标服务器后导入，再执行上一节的启动命令：
 
 ```bash
-$ docker load -i minio.tar
+$ docker load -i rustfs-1.1.0.tar
 ```
-
-#### 运行 minio
-
-- 把 `/mnt/data` 改成要替换的数据目录
-- 替换 `MINIO_ROOT_USER` 的值
-- 替换 `MINIO_ROOT_PASSWORD` 的值
-- 替换 name,minio1（可选）
-- 如果 9000、9090 端口冲突，替换端口前面的如 `9009:9000`
-
-```bash
-$ sudo docker run -d -p 9000:9000 -p 9090:9090 --name minio1 \
-  -e "MINIO_ROOT_USER=改成自己需要的" \
-  -e "MINIO_ROOT_PASSWORD=改成自己需要的" \
-  -v /mnt/data:/data \
-  --restart=always \
-  minio/minio server /data --console-address ':9090'
-```
-
-#### 访问 web 管理页面
-
-打开 `http://<server-ip>:9090` 访问 Web 控制台。

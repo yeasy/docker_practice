@@ -1,19 +1,17 @@
 ## Summary
 
-The installation method depends on the platform and whether Docker will run in development or production.
-
 | Platform | Recommended Method | Notes |
 |------|---------|------|
-| **Ubuntu/Debian** | Official APT repository | Best overall support and the preferred choice |
-| **CentOS/Fedora** | Official DNF/YUM repository | Verify firewall compatibility with `iptables` |
-| **macOS** | Docker Desktop | Graphical installer with Compose included by default |
-| **Windows 10/11** | Docker Desktop (WSL 2 or Hyper-V) | Choose a backend based on hardware capabilities and organizational policies |
-| **Raspberry Pi** | Official APT repository or Debian `arm64` installation | 32-bit systems no longer receive new major releases starting with v29 |
-| **Offline environments** | Local RPM packages or a local repository | Suitable for servers without internet access |
+| **Ubuntu/Debian** | Docker’s official APT repository | First remove conflicting packages supplied by the distribution |
+| **Fedora, CentOS Stream, Rocky Linux, AlmaLinux** | Docker’s official RPM repository | Each distribution has its own repository address, and you must start the service after installation |
+| **Raspberry Pi** | Docker’s Debian repository | Use `arm64` on 64-bit systems and `armhf` on 32-bit ARMv7 systems |
+| **Offline environments** | Local RPM packages or a local repository | The connected machine and the target must have the same distribution, release, and architecture |
+| **macOS** | Docker Desktop | Larger businesses and government entities need a paid subscription |
+| **Windows 10/11** | Docker Desktop (WSL 2 by default) | Same license terms as on macOS |
+
+On Linux, published container ports bypass `ufw` and `firewalld` rules, and membership in the `docker` group is equivalent to `root` access. Restrict both when you install Docker on a server.
 
 ### Verify the Installation
-
-After installation, run the following commands to verify that Docker works correctly:
 
 ```bash
 $ docker version
@@ -23,7 +21,7 @@ $ docker run --rm hello-world
 ### Further Reading
 
 - [Registry Mirrors](3.9_mirror.md): Speed up image pulls in China
-- [Enable Experimental Features](3.10_experimental.md): Try the latest features
+- [Enabling Experimental Features](3.10_experimental.md): Turn on the daemon’s experimental features
 - [Docker Hub](../06_repository/6.1_dockerhub.md): The official image registry
 ---
 

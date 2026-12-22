@@ -1,47 +1,33 @@
 # Chapter 3. Installing Docker
 
-Docker Engine offers two main update channels, `stable` and `test`. The `test.docker.com` site uses the test channel, which is suitable for evaluating prerelease versions. It is not recommended for production use.
+This chapter explains how to install Docker on Linux, macOS, and Windows 10/11. For complete instructions for each platform, see Docker’s official [installation guides](https://docs.docker.com/get-started/get-docker/).
 
-The official Docker website provides [installation guides](https://docs.docker.com/get-started/get-docker/) for a variety of environments. This chapter focuses on installing Docker on `Linux`, `Windows 10/11`, and `macOS`.
+Docker Engine has two update channels, `stable` and `test`. The `test` channel includes prerelease versions, and the `test.docker.com` script uses it by default. Use it only in test environments.
 
 ## Choosing an Installation Method
 
-Choose an installation method based on where Docker will run.
-
 ### Production vs. Development Environments
 
-**Production environments** (server deployments)
+For **production servers**, install Docker from its official APT or RPM repositories so that you can pin versions and get security updates through the package manager. Test each upgrade before rolling it out. Docker Engine is supported by the Moby project’s maintainers and community. Docker, Inc. [does not provide support for it](https://docs.docker.com/engine/install/#support).
 
-- Prefer **installation from the official APT/YUM repositories** (Ubuntu, Debian, Fedora, CentOS).
-- Benefits include official security updates, long-term technical support, and straightforward version management.
-- The extra setup steps simplify maintenance and help keep production systems stable.
+For **development environments**, choose by operating system:
 
-**Development environments** (local development machines, test servers)
-
-- **Configure Docker’s official package repositories** and install Docker with your package manager.
-- For a quick, automated installation in a disposable test environment, use the official script (`get.docker.com`).
-- In mainland China, choose a nearby package mirror to avoid delays during installation.
+- On Linux, the official repositories are still the first choice. In a disposable test environment, you can use the `get.docker.com` script.
+- On macOS and Windows, use Docker Desktop. Larger businesses and government entities need a paid subscription.
 
 ### Faster Downloads in Mainland China
 
-If access to Docker’s official repositories is slow, use a mirror for the relevant type of download.
+Packages and images come from different servers, so configure each separately.
 
-- **During installation**, use a local package mirror such as Alibaba Cloud or Tencent Cloud.
-- **After installation**, configure a [registry mirror](3.9_mirror.md) to speed up routine image pulls during development.
-
-### Special Cases
-
-- **Raspberry Pi/ARM platforms**. See [3.5 Raspberry Pi](3.5_raspberry-pi.md).
-- **Offline environments**. See [3.6 Offline Installation on Linux](3.6_offline.md).
-- **macOS/Windows**. Docker Desktop is the officially recommended all-in-one solution.
-- **Experimental features**. See [3.10 Enabling Experimental Features](3.10_experimental.md).
+- **Packages**: If `download.docker.com` is slow, use a package mirror such as [Tsinghua University](https://mirrors.tuna.tsinghua.edu.cn/help/docker-ce/) or Tencent Cloud (`https://mirrors.cloud.tencent.com/docker-ce`). Replace `https://download.docker.com` in the commands in this chapter with the mirror address. For RPM repositories, also replace the address in `/etc/yum.repos.d/docker-ce.repo`. Mirrors differ in the distributions they carry and how often they synchronize, so check that the version you need is available.
+- **Images**: After installing Docker, follow [3.9 Registry Mirrors](3.9_mirror.md).
 
 ## Detailed Installation Guides
 
 * [Ubuntu](3.1_ubuntu.md)
 * [Debian](3.2_debian.md)
 * [Fedora](3.3_fedora.md)
-* [CentOS](3.4_centos.md)
+* [CentOS](3.4_centos.md), including Rocky Linux and AlmaLinux
 * [Raspberry Pi](3.5_raspberry-pi.md)
 * [Offline Installation on Linux](3.6_offline.md)
 * [macOS](3.7_mac.md)

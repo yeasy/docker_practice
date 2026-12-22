@@ -1,17 +1,18 @@
 ## 本章小结
 
-Docker Buildx 是 Docker 构建系统的重要进化，提供了高效、安全且支持多平台的镜像构建能力。
+**Buildx 以 BuildKit 为引擎，在沿用 `docker build` 用法的同时，支持缓存与密钥挂载、批量构建、多架构镜像和构建证明。**
 
 | 概念 | 要点 |
 |------|------|
-| **BuildKit** | 下一代构建引擎，Docker 23+ 默认启用 |
-| **缓存挂载** | `RUN --mount=type=cache` 加速依赖安装 |
-| **Secret 挂载** | `RUN --mount=type=secret` 安全传递密钥 |
-| **buildx build** | 替代 `docker build`，支持更多构建功能 |
-| **构建检查** | `--check` 可在不执行构建的情况下检查 Dockerfile 与构建参数 |
-| **多架构构建** | `--platform` 参数一键构建多种架构镜像 |
-| **Manifest List** | 多架构镜像的索引文件 |
-| **SBOM** | 通过 `--sbom=true` 生成软件物料清单 |
+| **BuildKit** | Docker 23.0 起 Linux 镜像的默认构建引擎 |
+| **缓存挂载** | `RUN --mount=type=cache` 复用依赖下载缓存，只能用于提高性能 |
+| **Secret 挂载** | `RUN --mount=type=secret` 传递密钥，不写入镜像层 |
+| **buildx build** | `docker build` 是它的别名；构建结果是否加载到本地取决于 driver |
+| **构建检查** | `--check` 只检查 Dockerfile 与构建参数，不执行构建 |
+| **bake** | 从 HCL、JSON 或 Compose 文件读取目标，一次构建多个镜像 |
+| **构建证明** | 来源证明默认添加，SBOM 通过 `--sbom=true` 生成；经典镜像存储不支持 |
+| **多架构构建** | `--platform` 指定多个目标架构 |
+| **Manifest List** | 多架构镜像的索引，每一项指向一个架构的镜像 |
 
 ### 延伸阅读
 

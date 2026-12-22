@@ -1,4 +1,4 @@
-FROM python:3.12-alpine
+FROM python:3.14-slim
 COPY . /code
 WORKDIR /code
 RUN pip install redis flask

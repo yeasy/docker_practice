@@ -1,12 +1,10 @@
-
-
 services:
   registry:
-    image: registry:2
+    image: registry:3
     ports:
       - "443:5000"
     volumes:
-      - ./:/etc/docker/registry
+      - ./:/etc/distribution:ro
       - registry-data:/var/lib/registry
 
 volumes:

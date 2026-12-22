@@ -2,38 +2,39 @@
 
 ### Overview
 
-[MongoDB](https://en.wikipedia.org/wiki/MongoDB) is an open-source NoSQL database.
+[MongoDB](https://en.wikipedia.org/wiki/MongoDB) is a document-oriented NoSQL database. The Community Edition is released under the [SSPL](https://www.mongodb.com/legal/licensing/community-edition).
 
-The repository is at `https://hub.docker.com/_/mongo/`. See the tags list on Docker Hub for available versions.
+The repository is on the [official MongoDB image page on Docker Hub](https://hub.docker.com/_/mongo/). See the tags list on Docker Hub for available versions.
 
 ### Usage
 
-By default, the database listens on port `27017`.
+The database listens on port `27017` and stores its data in `/data/db`. Authentication is disabled by default. If you set `MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD` the first time you start the container, the image creates an administrator and enables authentication.
 
-```bash
-$ docker run --name mongo -d mongo
-```
-To connect another application to the container, first create a network.
+First, create a network.
 ```bash
 $ docker network create my-mongo-net
 ```
 Then start the MongoDB container.
 ```bash
-$ docker run --name some-mongo -d --network my-mongo-net mongo
+$ docker run --name some-mongo -d --network my-mongo-net \
+    -v mongo-data:/data/db \
+    -e MONGO_INITDB_ROOT_USERNAME=mongoadmin \
+    -e MONGO_INITDB_ROOT_PASSWORD=mysecretpassword \
+    mongo:8.0
 ```
-Finally, start the application container.
+Finally, start the application container. The application connects to the database using the hostname `some-mongo`.
 ```bash
 $ docker run --name some-app -d --network my-mongo-net application-that-uses-mongo
 ```
-Alternatively, connect using `mongosh` (MongoDB 6.0 and later no longer include the legacy `mongo` command-line tool).
+You can also connect using `mongosh` (MongoDB 6.0 and later no longer include the legacy `mongo` command-line tool).
 
 ```bash
 $ docker run -it --rm \
     --network my-mongo-net \
-    mongo \
-    mongosh "some-mongo:27017/test"
+    mongo:8.0 \
+    mongosh --host some-mongo --authenticationDatabase admin -u mongoadmin -p
 ```
 
 ### Dockerfile
 
-See the [official Mongo image documentation directory](https://github.com/docker-library/docs/tree/master/mongo).
+See the [official MongoDB image documentation directory](https://github.com/docker-library/docs/tree/master/mongo).

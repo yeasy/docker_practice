@@ -1,19 +1,17 @@
 kind: pipeline
 type: docker
 name: build
+
 steps:
-- name: build
-  image: golang:alpine
-  pull: if-not-exists # always never
-  environment:
-    KEY: VALUE
-  commands:
-    - echo $KEY
-    - pwd
-    - ls
-    - CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
-    - ./app
+  - name: build
+    image: golang:1.27-alpine
+    pull: if-not-exists
+    commands:
+      - pwd
+      - ls
+      - go build -o app app.go
+      - ./app
 
 trigger:
   branch:
-  - master
+    - main

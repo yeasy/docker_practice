@@ -2,7 +2,7 @@ name: docker-practice
 
 services:
   web:
-    image: nginx:1.28-alpine
+    image: nginx:1.30-alpine
     ports:
       - "8080:80"
     restart: unless-stopped

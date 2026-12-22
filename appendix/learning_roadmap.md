@@ -1,12 +1,12 @@
 ## 附录八：Docker 学习路线图与知识体系
 
-本附录为学习者提供清晰的学习路线、知识点依赖关系、认证指南和常见面试题，帮助快速成长为 Docker 和 DevOps 专家。
+本附录给出学习 Docker 的分阶段路线、知识点依赖关系、认证考试说明和常见面试题。
 
 ### 学习阶段划分
 
-Docker 学习可分为四个递进阶段，每个阶段都有明确的学习目标和时间投入。
+学习 Docker 可以分为四个阶段。文中的时间是粗略估计，可按自己的基础和每周可用的时间调整。
 
-#### 第一阶段：基础入门（0-2 周）
+#### 第一阶段：基础入门（第 1～2 周）
 
 **学习目标：**
 
@@ -18,7 +18,7 @@ Docker 学习可分为四个递进阶段，每个阶段都有明确的学习目�
 ```text
 Docker 简介
 ├── 为什么需要 Docker
-├── 容器 vs 虚拟机 vs 云计算
+├── 容器与虚拟机的区别
 └── Docker 的三大核心概念
     ├── 镜像（Image）
     ├── 容器（Container）
@@ -38,26 +38,25 @@ Docker 安装配置
 ```
 **学习资源：**
 
-- [官方教程](https://docs.docker.com/get-started/)
-- 本书入门篇的第 1–3 章：Docker 简介、基本概念与安装
+- [Docker 官方学习路径](https://docs.docker.com/learn/)
+- 本书入门篇的第 1～3 章：Docker 简介、基本概念与安装
 - [Docker CLI 参考](https://docs.docker.com/reference/cli/docker/)
 
 **时间投入：**
 
-- 理论学习：3-4 小时
-- 实操练习：8-10 小时
-- 总计：2 周
+- 理论学习：3～4 小时
+- 实操练习：8～10 小时
 
 **验证学习成果：**
-```bash
-# 完成以下任务说明基础入门完成
-1. 运行官方 nginx 镜像，访问 http://localhost
-2. 使用 docker exec 进入容器修改首页
-3. 提交修改为新镜像
-4. 推送镜像到 Docker Hub（需创建账户）
-```
 
-#### 第二阶段：核心开发（2-6 周）
+完成以下任务，说明已经掌握基础操作：
+
+1. 运行 Nginx 官方镜像，将端口映射到 8080，访问 `http://localhost:8080`；
+2. 用 `docker exec` 进入容器，修改首页内容；
+3. 编写 Dockerfile，将修改后的首页打包为新镜像；
+4. 将镜像推送到 Docker Hub（需要注册账户）。
+
+#### 第二阶段：核心开发（第 3～6 周）
 
 **学习目标：**
 
@@ -95,14 +94,14 @@ Dockerfile 指令详解
 │   ├── bridge（默认）
 │   ├── host
 │   ├── overlay
-│   └── macvlan
+│   └── macvlan / ipvlan
 ├── 端口映射
-├── 容器互联
+├── 容器间通信
 ├── DNS 配置
 └── 自定义网络
 
 Docker Compose
-├── compose.yml/docker-compose.yml 编写
+├── compose.yaml 编写
 ├── services 定义
 ├── volumes 配置
 ├── networks 配置
@@ -115,15 +114,14 @@ Docker Compose
 ```
 **学习资源：**
 
-- 本书入门篇的第 4–6 章（镜像、容器、仓库）和进阶篇的第 7–11 章
+- 本书入门篇的第 4～6 章（镜像、容器、仓库）和进阶篇的第 7～11 章
 - [Docker 官方最佳实践](https://docs.docker.com/build/building/best-practices/)
 - [Dockerfile 参考](https://docs.docker.com/reference/dockerfile/)
 
 **时间投入：**
 
-- 理论学习：8-10 小时
-- 实操练习：30-40 小时（多个实战项目）
-- 总计：4-6 周
+- 理论学习：8～10 小时
+- 实操练习：30～40 小时
 
 **项目实战：**
 ```text
@@ -143,7 +141,7 @@ Docker Compose
 - 备份恢复策略
 ```
 
-#### 第三阶段：生产优化（6-12 周）
+#### 第三阶段：生产优化（第 7～12 周）
 
 **学习目标：**
 
@@ -195,10 +193,10 @@ Docker Compose
 │   ├── Pod / Deployment / Service
 │   ├── ConfigMap / Secret
 │   └── 健康检查和自动恢复
-├── 容器执行环境
+├── 容器运行时
 │   ├── containerd
 │   ├── CRI-O
-│   └── Docker
+│   └── Docker Engine（通过 cri-dockerd）
 ├── 网络插件
 │   ├── CNI 标准
 │   ├── Calico / Flannel / Cilium
@@ -225,15 +223,14 @@ CI/CD 集成
 ```
 **学习资源：**
 
-- 本书第 12-21 章：深入篇和实战篇
+- 本书第 12～21 章：深入篇和实战篇
 - [Kubernetes 官方文档](https://kubernetes.io/docs/)
-- [CNCF 学习路线](https://landscape.cncf.io/)
+- [CNCF Trail Map](https://github.com/cncf/trailmap)
 
 **时间投入：**
 
-- 理论学习：15-20 小时
-- 实操练习：60-80 小时（多个生产级项目）
-- 总计：6-12 周
+- 理论学习：15～20 小时
+- 实操练习：60～80 小时
 
 **项目实战：**
 ```text
@@ -254,19 +251,19 @@ CI/CD 集成
 - 自动化部署到 Kubernetes
 
 项目 4: Kubernetes 集群部署
-- 本地 K3s/Kind 集群
+- 本地 K3s 或 kind 集群
 - 部署有状态应用
 - 配置持久化存储
 ```
 
-#### 第四阶段：专家深造（12+ 周）
+#### 第四阶段：深入进阶（第 13 周以后）
 
 **学习目标：**
 
 - 掌握 Kubernetes 高级特性
-- 理解容器运行时底层实现
+- 理解容器运行时的底层实现
 - 能够设计和优化大规模容器平台
-- 贡献开源社区
+- 参与开源项目
 
 **核心内容：**
 ```text
@@ -291,7 +288,7 @@ Kubernetes 高级特性
 └── 性能和扩展性
     ├── 大规模集群优化
     ├── 自定义 Operator
-    └── 集群联邦
+    └── 多集群管理
 
 容器运行时底层
 ├── Linux 内核机制
@@ -306,7 +303,8 @@ Kubernetes 高级特性
 │   └── Firecracker
 └── OCI 标准
     ├── Image Spec
-    └── Runtime Spec
+    ├── Runtime Spec
+    └── Distribution Spec
 
 DevOps 工程化
 ├── 大规模集群管理
@@ -324,9 +322,9 @@ DevOps 工程化
 └── 团队协作
     ├── GitFlow 工作流
     ├── 代码审查
-    └── 文档和最佳实践传播
+    └── 文档编写
 ```
-**贡献机会：**
+**可以参与的开源项目：**
 
 - [Kubernetes](https://github.com/kubernetes/kubernetes)
 - [Cilium](https://github.com/cilium/cilium)
@@ -335,55 +333,57 @@ DevOps 工程化
 
 ### 知识点依赖关系
 
+下图从上到下表示建议的学习顺序，同一行并列的主题可以同时学习。
+
 ```text
-基础概念 (Week 0-2)
-├── 容器 vs 虚拟机
+基础概念
+├── 容器与虚拟机
 ├── Docker 三大概念
 └── 基础命令
     ↓
-Dockerfile 和镜像构建 (Week 2-4)
+Dockerfile 和镜像构建
 ├── Dockerfile 指令
 ├── 多阶段构建
 └── 镜像优化
     ↓ ↓ ↓
-数据管理 ← 网络配置 ← Docker Compose (Week 4-6)
-├── Volume    ├── Bridge    ├── YAML 编写
-├── Bind Mount├── Overlay   ├── 多容器编排
-└── tmpfs     └── 自定义网络└── 开发工作流
-    ↓            ↓            ↓
-    └─────────────────────────┘
-          实战项目开发 (Week 6-10)
+数据管理       网络配置       Docker Compose
+├── Volume     ├── Bridge     ├── YAML 编写
+├── Bind Mount ├── Overlay    ├── 多容器编排
+└── tmpfs      └── 自定义网络 └── 开发工作流
+    ↓              ↓              ↓
+    └─────────────────────────────┘
+          实战项目开发
           ├── Web 应用容器化
           ├── 数据库容器化
           ├── 微服务架构
           └── 本地开发环境
               ↓
-容器安全 ← 性能优化 ← 监控和日志 (Week 10-14)
+容器安全      性能优化      监控和日志
 ├── 镜像扫描  ├── 大小优化  ├── Prometheus
 ├── 漏洞管理  ├── 内存优化  ├── Grafana
 ├── 镜像签名  ├── CPU 优化  └── ELK Stack
-└── SBOM    └── 诊断工具
+└── SBOM      └── 诊断工具
     ↓          ↓          ↓
     └─────────────────────┘
-          安全生产环境 (Week 14-18)
+          生产环境
           ├── CI/CD 流程
           ├── 镜像仓库
           ├── 日志集中
           └── 告警系统
               ↓
-Kubernetes 基础 (Week 18-24)
+Kubernetes 基础
 ├── Pod / Service / Deployment
 ├── 资源管理
 ├── 存储管理
 └── 网络策略
     ↓
-Kubernetes 进阶 (Week 24-36)
+Kubernetes 进阶
 ├── StatefulSet / DaemonSet
 ├── Operator 开发
 ├── 集群管理
 └── 服务网格
     ↓
-企业级平台设计 (Week 36+)
+企业级平台设计
 ├── 多集群管理
 ├── GitOps 工作流
 ├── 成本优化
@@ -392,125 +392,68 @@ Kubernetes 进阶 (Week 24-36)
 
 ### 推荐学习资源
 
-#### 官方文档
-
-| 资源 | URL | 推荐程度 |
-|------|-----|--------|
-| Docker 官方文档 | [docs.docker.com](https://docs.docker.com) | ⭐⭐⭐⭐⭐ |
-| Docker Hub | [hub.docker.com](https://hub.docker.com) | ⭐⭐⭐⭐⭐ |
-| Kubernetes 官方 | [kubernetes.io/docs](https://kubernetes.io/docs) | ⭐⭐⭐⭐⭐ |
-| CNCF 景观 | [landscape.cncf.io](https://landscape.cncf.io) | ⭐⭐⭐⭐ |
+官方文档、发布说明和源码仓库见[附录六：资源链接](resources.md)。
 
 #### 在线课程
 
-- **Udemy**：Docker 和 Kubernetes 完整课程（70-100 小时）
-- **Linux Academy**：Linux 和容器管理
-- **A Cloud Guru**：AWS/Azure 容器服务
-- **Pluralsight**：Docker 和容器生态系统
+- [Docker 官方学习路径](https://docs.docker.com/learn/)：可以在浏览器中完成的入门练习
+- [Introduction to Kubernetes（LFS158）](https://training.linuxfoundation.org/training/introduction-to-kubernetes/)：Linux 基金会的 Kubernetes 入门课程
+- [Pluralsight](https://www.pluralsight.com/cloud-guru)：提供 Docker、Kubernetes 和云平台课程，已合并 A Cloud Guru 的内容
 
 #### 书籍推荐
 
-- 《深入浅出 Docker》- Nigel Poulton 著，《Docker Deep Dive》的中译本
-- 《Kubernetes 权威指南》- 深入 Kubernetes 的必读书
-- 《SRE：Google 运维解密》- 生产环境最佳实践
+- 《深入浅出 Docker》：Nigel Poulton 著，*Docker Deep Dive* 的中译本
+- 《Kubernetes 权威指南》：系统介绍 Kubernetes 的原理与使用
+- 《SRE：Google 运维解密》：介绍大规模生产系统的运维方法
 
-#### 博客和社区
+#### 博客
 
 - [Docker 官方博客](https://www.docker.com/blog/)
 - [Kubernetes 官方博客](https://kubernetes.io/blog/)
 - [CNCF 博客](https://www.cncf.io/blog/)
-- [DZone Cloud Architecture](https://dzone.com/cloud-architecture)
 
 ### 认证指南
 
+以下费用和考试安排可能调整，报名前请以官网为准。
+
 #### Docker 认证
 
-**Docker Certified Associate (DCA)**
+Docker Certified Associate（DCA）由 Mirantis 负责，考试信息见[官方页面](https://training.mirantis.com/certification/dca-certification-exam/)：
 
-考试信息：
-
-- 题目数：55 道
-- 时间限制：90 分钟
-- 及格分数：73%（约 41 道题）
-- 费用：$199 USD
+- 题目：55 道，包括 13 道选择题和 42 道逐项判断选择题（DOMC）
+- 时间：90 分钟
+- 费用：199 美元
 - 有效期：2 年
+- 及格分数：官方未公布
 
-考试内容比例：
-```text
-镜像和仓库（20%）
-- 镜像构建和管理
-- 镜像层和缓存
-- 私有仓库配置
+各领域所占比例如下：
 
-容器运行（15%）
-- 容器生命周期
-- 资源限制
-- 容器隔离
+| 领域 | 比例 |
+|------|------|
+| 编排 | 25% |
+| 镜像创建、管理和 Registry | 20% |
+| 安装与配置 | 15% |
+| 网络 | 15% |
+| 安全 | 15% |
+| 存储与卷 | 10% |
 
-网络（15%）
-- 网络驱动
-- 容器通信
-- 端口映射
+其中“编排”主要考查 Swarm，也涉及 Kubernetes 的基本概念。考试还包括 Mirantis 企业版产品的内容，本书没有涉及，需要另外学习官方大纲列出的资料。
 
-存储（10%）
-- Volume 管理
-- 数据持久化
-- 绑定挂载
-
-编排（20%）
-- Docker Compose
-- Docker Swarm 基础
-
-安全（15%）
-- 用户和权限
-- 密钥管理
-- 镜像安全
-- 守护进程安全
-
-和日志（5%）
-- Logging drivers
-- 事件处理
-```
 准备建议：
-```bash
-# 1. 学习本书第 1-11 章（基础到中级）
-# 2. 完成 20+ 个实战项目
-# 3. 参考官方学习指南
-# 参考 Docker 官方学习入口：https://www.docker.com/resources/
 
-# 4. 模拟考试
-- Linux Academy DCA 练习题
-- Whizlabs DCA 模拟考试
-
-# 5. 重点掌握的命令
-docker build / push / pull / tag
-docker run / exec / logs / inspect / ps
-docker volume / network / service
-docker compose up / down / logs / ps
-docker stats / events / inspect
-```
+1. 学习本书第 1～11 章，掌握镜像、容器、网络、存储和 Compose 的用法；
+2. 按照官方大纲，在多节点环境中练习 Swarm 的服务、网络、密钥和节点管理；
+3. 熟练使用 `docker build`、`docker run`、`docker inspect`、`docker service`、`docker stack`、`docker network` 和 `docker volume` 等命令。
 
 #### Kubernetes 认证
 
-**认证路径：**
+Kubernetes 的三项认证由 CNCF 和 Linux 基金会提供，均为 2 小时的在线实操考试，费用 445 美元，有效期 2 年。考试大纲见 [cncf/curriculum](https://github.com/cncf/curriculum)。
 
-1. **CKA - Certified Kubernetes Administrator**
-   - 难度：高
-   - 时间：3 小时（实操）
-   - 费用：$395
-   - 内容：集群安装、管理、故障排查
-
-2. **CKAD - Certified Kubernetes Application Developer**
-   - 难度：中
-   - 时间：2 小时（实操）
-   - 费用：$395
-   - 内容：应用开发和部署
-
-3. **CKS - Certified Kubernetes Security Specialist**
-   - 难度：很高
-   - 时间：2 小时（实操）
-   - 费用：$395
-   - 内容：安全最佳实践
+| 认证 | 主要内容 | 及格分数 |
+|------|----------|----------|
+| [CKA](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)（管理员） | 集群安装、管理和故障排查 | 66% |
+| [CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/)（应用开发者） | 应用的设计、部署和维护 | 66% |
+| [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/)（安全专家） | 集群和工作负载安全，报考前必须通过 CKA | 67% |
 
 ### 常见面试题与答案要点
 
@@ -518,111 +461,115 @@ docker stats / events / inspect
 
 **Q1: Docker 容器和虚拟机有什么区别？**
 
-A（要点）：
+要点：
+
 ```text
 虚拟机：
-- 完整的操作系统环境（GB 级）
-- 启动时间：分钟级
-- 隔离级别：完全硬件隔离
-- 性能开销：高（5-20%）
+- 通过硬件虚拟化运行，拥有独立的内核和完整的操作系统
+- 启动时间：通常为几十秒到几分钟
+- 额外内存占用：通常为数百 MB 到数 GB
+- 有虚拟化开销，大小取决于负载
 
 容器：
-- 共享内核，包含应用和依赖（MB 级）
-- 启动时间：秒级
-- 隔离级别：进程级隔离（Namespace/Cgroup）
-- 性能开销：低（1-5%）
+- 是宿主机上的进程，与宿主机共享内核
+- 启动时间：通常为几秒或更短
+- 额外内存占用：通常为 MB 级
+- 性能接近原生
 
-总结：容器更轻量、更快、密度更高
+取舍：容器启动快、密度高；虚拟机隔离更强，
+可以运行与宿主机不同的内核
 ```
-**Q2: 什么是 Docker 镜像？它如何存储的？**
+**Q2: 什么是 Docker 镜像？它是如何存储的？**
 
-A（要点）：
+要点：
+
 ```text
-镜像本质：
-- 只读的文件系统快照
-- 分层存储结构
-- 每一层是前一层的增量
+镜像的组成：
+- 一组只读的文件系统层，每层记录相对前一层的变化
+- 一份配置，包括默认命令、环境变量和目标平台等
 
 存储方式：
-- Union FS：多个只读层 + 一个可写层
-- 每个 RUN/COPY/ADD 指令创建一层
-- 层之间通过 diff 增量存储，节省空间
+- RUN、COPY、ADD 指令创建新的文件系统层
+- 各层按内容摘要标识，多个镜像可以共用相同的层
+- 启动容器时，在只读层之上增加一个可写层；
+  可写层属于容器，不属于镜像
 
 优点：
-- 共享基础层减少存储
-- 层级缓存加快构建
-- 支持高效分发
+- 共用基础层，减少存储和传输
+- 层缓存可以加快构建
 ```
 **Q3: 容器如何实现隔离？**
 
-A（要点）：
+要点：
+
 ```text
-技术手段：
-1. Namespace（资源隔离）：
-   - PID Namespace：进程隔离
-   - Network Namespace：网络隔离
-   - Mount Namespace：文件系统隔离
-   - UTS Namespace：主机名隔离
-   - IPC Namespace：进程间通信隔离
+1. Namespace（隔离可见的资源）：
+   - PID：进程
+   - Network：网络接口、路由和端口
+   - Mount：挂载点
+   - UTS：主机名
+   - IPC：进程间通信
+   - User：用户和用户组（Docker 默认不启用）
+   - Cgroup：cgroup 目录视图
 
-2. Cgroup（资源限制）：
-   - 限制 CPU 使用
-   - 限制内存使用
-   - 限制磁盘 I/O
-   - 限制网络带宽
+2. Cgroup（限制资源用量）：
+   - CPU、内存、磁盘 I/O 和进程数
 
-3. Linux 能力机制（权限控制）：
-   - 削减不必要的 root 权限
-   - 限制容器能力
+3. Linux 能力机制：
+   - 默认只保留部分 root 权限
 
-4. SELinux / AppArmor（强制访问控制）
+4. seccomp：
+   - 默认禁止一部分系统调用
+
+5. SELinux / AppArmor（强制访问控制）
 ```
 
 #### Dockerfile 面试题
 
 **Q4: 如何优化 Docker 镜像大小？**
 
-A（要点）：
+要点：
+
 ```text
-1. 选择合适的基础镜像：
-   scratch < alpine:3.21 < python:3.14-slim < python:3.14
+1. 选择合适的基础镜像，体积从小到大依次为：
+   scratch < alpine:3.24 < python:3.14-slim < python:3.14
 
 2. 多阶段构建：
-   - 构建阶段只保留编译工具
-   - 运行阶段只包含最终二进制
-   - 典型场景：Go、Node.js、Java
+   - 编译工具只留在构建阶段
+   - 最终阶段只包含运行所需的文件
+   - 适用于 Go、Java、Node.js 等项目
 
-3. 清理包管理器缓存：
-   apt-get clean && rm -rf /var/lib/apt/lists/*
-   yum clean all && rm -rf /var/cache/yum
-   pip install --no-cache-dir
+3. 在同一条 RUN 指令中清理包管理器缓存：
+   apt-get install ... && rm -rf /var/lib/apt/lists/*
+   dnf install ... && dnf clean all
+   apk add --no-cache ...
+   pip install --no-cache-dir ...
 
-4. 合并 RUN 指令：
-   减少镜像层数
+4. 不安装推荐但非必需的包：
+   apt-get install --no-install-recommends
 
 5. 使用 .dockerignore：
-   排除不必要的构建上下文
+   避免 COPY . . 把无关文件复制到镜像中
 
 6. 去除调试符号：
    Go: -ldflags="-w -s"
    C/C++: strip binary
-
-7. 压缩资源：
-   gzip 静态文件，压缩图片
 ```
 **Q5: CMD 和 ENTRYPOINT 有什么区别？**
 
-A（要点）：
+要点：
+
 ```text
 CMD：
 - 定义容器默认命令
 - 容器运行时可被覆盖：docker run image_name custom_cmd
-- 可以有多个 CMD，只有最后一个生效
+- Dockerfile 中有多个 CMD 时，只有最后一个生效
 
 ENTRYPOINT：
-- 定义容器的可执行程序
-- 容器运行时参数追加而非覆盖
-- 与 CMD 配合使用
+- 定义容器运行的程序
+- docker run 中镜像名后面的参数会追加到它之后
+- 需要替换时使用 docker run --entrypoint
+- CMD 可以为它提供默认参数
 
 推荐用法：
 ENTRYPOINT ["python", "app.py"]
@@ -636,59 +583,62 @@ CMD ["--port", "8000"]
 
 **Q6: Docker 网络驱动的区别？**
 
-A（要点）：
+要点：
+
 ```text
-Bridge（默认）：
-- 虚拟网桥，容器间通过网桥通信
-- 支持端口映射
-- 隔离性好，性能适中
+bridge（默认）：
+- 容器连接到宿主机上的虚拟网桥
+- 通过端口映射对外提供服务
+- 自定义 bridge 网络支持用容器名互相访问
 
-Host：
-- 使用宿主机网络栈
-- 性能最优，隔离性最差
-- 容器端口直接映射到宿主机
+host：
+- 容器直接使用宿主机的网络栈
+- 没有网络隔离，也不需要端口映射，-p 选项不生效
 
-Overlay：
-- 跨主机通信，基于 VXLAN
-- Docker overlay 网络默认使用 UDP 4789 传输数据
-- Swarm 标准；Kubernetes 通常由 CNI 插件实现跨主机网络
-- 性能略低，支持分布式
+overlay：
+- 基于 VXLAN 实现跨主机通信，用于 Swarm
+- 默认使用 UDP 4789 端口传输数据
+- 有封装开销
+- Kubernetes 通常由 CNI 插件实现跨主机网络
 
-macvlan：
-- 容器获得 MAC 地址
-- 表现为物理机，性能好
-- 用于物理网络集成
+macvlan / ipvlan：
+- 容器直接使用物理网络中的 IP 地址
+- macvlan 为每个容器分配独立的 MAC 地址，
+  ipvlan 的容器共用父接口的 MAC 地址
+- 用于与物理网络集成
 
-None：
-- 无网络，完全隔离
+none：
+- 只有回环接口，不能访问外部网络
 ```
 **Q7: Volume 和 Bind Mount 有什么区别？**
 
-A（要点）：
+要点：
+
 ```text
 Volume：
-- Docker 管理，存储位置：/var/lib/docker/volumes/
-- 跨平台兼容，隔离性好
-- 支持驱动，可扩展
-- 推荐在生产环境使用
+- 由 Docker 创建和管理
+- 在 Linux 上默认位于 /var/lib/docker/volumes/
+- 不依赖宿主机的目录结构
+- 可以通过卷驱动使用远程存储
+- 适合保存数据库等需要持久化的数据
 
 Bind Mount：
-- 宿主机管理，任意位置
-- 跨平台兼容性一般
-- 性能好，用于开发环境
-- 权限管理复杂
+- 挂载宿主机上的指定目录或文件
+- 依赖宿主机的目录结构和文件权限
+- 容器可以修改宿主机上的文件
+- 适合在开发时挂载源代码、在部署时挂载配置文件
 
 tmpfs：
-- 内存文件系统，不持久化
-- 用于临时文件、敏感数据
-- 性能最好，重启丢失
+- 数据只保存在内存中，容器停止后丢失
+- 适合临时文件和不应写入磁盘的敏感数据
 ```
 
 #### 安全和生产面试题
 
 **Q8: 如何提高 Docker 安全性？**
 
-A（要点）：
+要点：
+
 ```text
 镜像安全：
 - 使用官方镜像或可信镜像源
@@ -698,85 +648,74 @@ A（要点）：
 
 容器运行：
 - 以非 root 用户运行
-- 使用 read-only 文件系统
-- 限制 Linux 能力
-- 使用 AppArmor 或 SELinux
+- 使用只读根文件系统（--read-only）
+- 移除不需要的 Linux 能力（--cap-drop）
+- 限制内存、CPU 和进程数
+- 启用 seccomp，以及 AppArmor 或 SELinux
 
 宿主机安全：
-- 启用 TLS 认证 API
-- 不暴露 /var/run/docker.sock
-- 使用 Rootless 容器
+- 远程访问 API 时使用 SSH 或双向 TLS 认证
+- 不把 /var/run/docker.sock 挂载到容器中
+- 使用 rootless 模式
 - 定期更新 Docker
 
 网络安全：
-- 使用自定义网络隔离
-- 配置网络策略
-- 限制出入站流量
+- 用自定义网络隔离不同的应用
+- 只发布必要的端口，内部服务绑定到 127.0.0.1
 ```
 **Q9: 容器被 OOM 杀死，如何诊断和解决？**
 
-A（要点）：
+要点：
+
 ```text
 诊断：
-1. 检查容器是否被 OOM 杀死：
-   docker inspect <container> | grep OOMKilled
+1. 检查容器是否发生过内存不足：
+   docker inspect --format '{{.State.OOMKilled}}' <container>
 
-2. 查看宿主机日志：
-   dmesg | grep -i oom
-   journalctl -u docker | grep -i oom
+2. 查看宿主机内核日志：
+   sudo dmesg -T | grep -i 'out of memory'
 
 3. 监控内存使用：
    docker stats <container>
-   docker exec <container> ps aux --sort=-%mem
+   docker top <container> -eo pid,rss,args
 
 解决：
-1. 增加内存限制：
-   docker update -m 2g <container>
+1. 检查应用是否存在内存泄漏：
+   使用内存分析工具（如 Java 的 heap dump、Go 的 pprof）
 
-2. 检查内存泄漏：
-   使用内存分析工具（heapdump、pprof）
+2. 让运行时的堆上限低于容器的内存限制：
+   Java: -XX:MaxRAMPercentage
+   Node.js: --max-old-space-size
 
-3. 优化应用：
-   - 增加垃圾回收频率
-   - 减少缓存大小
-   - 使用对象池模式
-
-4. 使用内存交换（最后手段）：
-   docker run -m 512m --memory-swap 1g
+3. 确认用量合理后，增加内存限制：
+   docker update -m 2g --memory-swap 2g <container>
+   （已有的 swap 上限小于新的内存限制时，
+   只修改 -m 会报错）
 ```
 **Q10: 如何在 CI/CD 中集成 Docker？**
 
-A（要点）：
+要点：
+
 ```text
-构建阶段：
-- 触发器：Push / PR 事件
-- 构建镜像：docker build
-- 标记：git sha、版本号
-- 扫描：Trivy 漏洞扫描
-- 签名：Cosign 镜像签名
+构建和测试：
+- 由 push 或合并请求触发
+- 运行单元测试
+- 用 docker build 构建镜像，以 Git 提交哈希和版本号作为标签
+- 用 Trivy 等工具扫描漏洞
 
-存储阶段：
-- 推送到镜像仓库：docker push
-- 记录 SBOM 和扫描报告
+发布：
+- 将镜像推送到 Registry，记录镜像摘要
+- 生成并保存 SBOM 和构建来源证明
+- 用 Cosign 对镜像摘要签名
 
-部署阶段：
+部署：
 - 验证镜像签名
-- 获取镜像摘要
-- 更新部署配置
-- 触发 GitOps 工作流
+- 在部署配置中引用镜像摘要
+- 由 Argo CD、Flux 等工具同步到集群
 
-监控阶段：
-- 收集应用日志
-- 监控性能指标
-- 告警异常情况
-
-示例工作流：
-1. GitHub Actions / GitLab CI 监听 push
-2. 运行单元测试
-3. 构建 Docker 镜像
-4. 推送到 Docker Hub / ECR
-5. 触发 ArgoCD / Flux 自动部署
-6. 监控部署状态
+监控：
+- 收集日志和指标，异常时告警
+- 出现问题时回滚到上一个镜像摘要
 ```
 
 ### 学习进度跟踪模板
@@ -784,78 +723,64 @@ A（要点）：
 ```markdown
 # Docker 学习进度跟踪
 
-## 第一阶段：基础入门（目标：2 周）
-- [ ] 学完第 1-3 章（6 小时）
-- [ ] 完成基础命令练习（10 小时）
-- [ ] 运行官方镜像
-- [ ] 创建和推送第一个镜像到 Docker Hub
-- [ ] 完成度：___%
+## 第一阶段：基础入门
+- [ ] 学完第 1～3 章
+- [ ] 完成基础命令练习
+- [ ] 创建第一个镜像并推送到 Docker Hub
 
-## 第二阶段：核心开发（目标：4-6 周）
-- [ ] 学完第 4-11 章（15 小时）
-- [ ] 完成 3 个 Dockerfile 最佳实践项目
-- [ ] 掌握 Docker Compose（5 个项目）
-- [ ] 学习数据管理和网络（8 小时）
-- [ ] 完成度：___%
+## 第二阶段：核心开发
+- [ ] 学完第 4～11 章
+- [ ] 用多阶段构建将一个 Web 应用容器化
+- [ ] 用 Compose 部署包含数据库的多容器应用
+- [ ] 完成一次数据卷的备份和恢复
 
-## 第三阶段：生产优化（目标：6-12 周）
-- [ ] 学完第 12-21 章（25 小时）
-- [ ] 镜像安全扫描和签名
-- [ ] 搭建完整监控栈
+## 第三阶段：生产优化
+- [ ] 学完第 12～21 章
+- [ ] 为镜像增加漏洞扫描和签名
+- [ ] 搭建监控和日志系统
 - [ ] 配置 CI/CD 流程
-- [ ] Kubernetes 基础（30 小时）
-- [ ] 完成度：___%
+- [ ] 在本地 Kubernetes 集群中部署应用
 
-## 第四阶段：专家深造（目标：12+ 周）
-- [ ] Kubernetes 高级特性
-- [ ] 服务网格学习
-- [ ] 底层实现研究
-- [ ] 贡献开源项目
-- [ ] 完成度：___%
+## 第四阶段：深入进阶
+- [ ] 学习 Kubernetes 高级特性和服务网格
+- [ ] 研究容器运行时的底层实现
+- [ ] 参与开源项目
 
-## 证书目标
-- [ ] Docker DCA 认证
-- [ ] CKA 认证
-- [ ] CKAD 认证
-
-## 实战项目清单
-- [ ] Python Web 应用容器化
-- [ ] Node.js 微服务
-- [ ] 数据库容器化
-- [ ] 完整微服务架构
-- [ ] 监控和日志系统
-- [ ] CI/CD 流程实现
+## 证书目标（可选）
+- [ ] DCA
+- [ ] CKA
+- [ ] CKAD
 ```
 
 ### 快速参考速查表
 
-**常用命令速查：**
+下面列出最常用的命令，完整列表见[附录三](command/docker.md)。
 
 ```bash
 # 镜像管理
-docker build -t image:tag .              # 构建镜像
+docker build -t image:tag .               # 构建镜像
 docker images                             # 列出镜像
 docker rmi image:tag                      # 删除镜像
-docker tag source:tag target:tag          # 标记镜像
+docker tag source:tag target:tag          # 为镜像添加标签
 docker push registry/image:tag            # 推送镜像
 docker pull image:tag                     # 拉取镜像
 docker history image:tag                  # 查看镜像历史
 docker inspect image:tag                  # 查看镜像详情
 
 # 容器管理
-docker run [OPTIONS] image                # 运行容器
-docker ps [-a]                            # 列出容器
-docker stop/start/restart container       # 容器生命周期
-docker rm container                       # 删除容器
+docker run [OPTIONS] image                # 创建并启动容器
+docker ps [-a]                            # 列出运行中的（全部）容器
+docker stop/start/restart container       # 停止、启动或重启容器
+docker rm container                       # 删除已停止的容器
 docker logs [-f] container                # 查看日志
-docker exec -it container cmd             # 进入容器
+docker exec -it container cmd             # 在运行中的容器内执行命令
 docker inspect container                  # 查看容器详情
 docker stats [container]                  # 查看资源使用
 
 # 网络管理
 docker network ls                         # 列出网络
 docker network create name                # 创建网络
-docker network connect/disconnect         # 连接/断开网络
+docker network connect name container     # 将容器连接到网络
 docker network inspect name               # 查看网络详情
 
 # 卷管理
@@ -865,10 +790,10 @@ docker volume rm name                     # 删除卷
 docker volume inspect name                # 查看卷详情
 
 # Docker Compose
-docker compose up [-d]                    # 启动服务
-docker compose down                       # 停止服务
-docker compose ps                         # 列出服务
+docker compose up [-d]                    # 创建并启动服务
+docker compose down                       # 停止并删除容器和网络
+docker compose ps                         # 列出服务的容器
 docker compose logs [-f] [service]        # 查看日志
-docker compose exec service cmd           # 在服务中执行命令
+docker compose exec service cmd           # 在服务的容器中执行命令
 docker compose build                      # 构建服务镜像
 ```

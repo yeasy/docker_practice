@@ -1,6 +1,6 @@
 ## Contributing
 
-Choose an existing [issue](https://github.com/yeasy/docker_practice/issues) or open a new one. Assign it to yourself. See [issue #235](https://github.com/yeasy/docker_practice/issues/235) for an example.
+Choose an existing [issue](https://github.com/yeasy/docker_practice/issues), or open a new one that describes the change. Leave a comment to say that you plan to work on it so that others do not duplicate the effort.
 
 [Fork the repository](https://github.com/yeasy/docker_practice/fork) on GitHub, clone your fork, and configure your Git identity. The commands below use `docker_user` as the account name.
 
@@ -22,9 +22,9 @@ $ git commit -a -s
 $ git push
 ```
 
-[Open a pull request](https://github.com/yeasy/docker_practice/pulls), add the relevant labels, and request a review from a maintainer.
+[Open a pull request](https://github.com/yeasy/docker_practice/pulls) on GitHub and wait for a maintainer to review it.
 
-Keep your fork in sync with the upstream repository. Add the remote once. Before force-pushing, check that you will not overwrite someone else’s changes.
+Keep your fork in sync with the upstream repository. Add the remote only once. You need to force-push after a rebase, so check first that you will not overwrite someone else’s changes.
 
 ```bash
 $ git remote add upstream https://github.com/yeasy/docker_practice
@@ -33,7 +33,7 @@ $ git fetch upstream
 
 $ git rebase upstream/master
 
-$ git push -f origin master
+$ git push --force-with-lease origin master
 ```
 
 ## Style Guide

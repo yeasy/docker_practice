@@ -1,33 +1,22 @@
-## Chapter Summary
+## Summary
 
-Docker is one of several options in the container ecosystem. Understanding the alternatives helps you choose the right technology for each use case.
+**Images and runtimes follow common OCI specifications, so you can combine different tools as needed without replacing your existing images.**
 
-| Project | Role | Features |
+| Project | Purpose | Key Points |
 |------|------|------|
-| **Fedora CoreOS** | Container-focused operating system | Automatic updates, immutable infrastructure, purpose-built for running containers |
-| **Podman** | Container management engine | Daemonless operation, Docker CLI compatibility, rootless mode, native Pod support |
-| **Buildah** | Image build tool | Daemonless operation, flexible scripted builds |
-| **Skopeo** | Image registry management | Remote image inspection without pulling images, seamless transfers across registries and formats |
-| **containerd** | Core low-level runtime | Stable, efficient, CRI-compliant, and one of Docker’s foundations |
-| **Secure containers** | Sandboxed execution with strong isolation | Very high security through lightweight VMs (Kata) or a user-space kernel (gVisor) that prevent container escapes |
-| **Wasm** | Emerging workload type | Complements Linux containers and runs through a containerd shim; Docker Desktop’s built-in support is deprecated |
-
-### Podman vs Docker
-
-The main differences between the two are:
-
-| Feature | Docker | Podman |
-|--------|--------|--------|
-| **Daemon** | Requires dockerd | No daemon required |
-| **Privileges** | Requires root by default | Native rootless support |
-| **CLI compatibility** | - | Compatible with Docker commands |
-| **Pod support** | Unsupported | Native Pod support |
-| **Compose** | docker compose | podman-compose or compatibility mode |
+| **Fedora CoreOS** | Container operating system | Configured by Ignition on first boot, then updated automatically; supports rollback |
+| **Podman** | Runs and manages containers | No daemon; supports rootless mode and Pods; integrates with systemd through Quadlet |
+| **Buildah** | Builds images | Supports Dockerfiles and step-by-step builds with shell scripts |
+| **Skopeo** | Inspects and copies images | Works directly with registries; use `--all` to copy multi-platform images |
+| **containerd** | Manages the container lifecycle | Underlies Docker Engine; Kubernetes can also use it directly through CRI |
+| **Kata Containers and gVisor** | Strengthen isolation | Use lightweight virtual machines and a user-space kernel, respectively; suited to untrusted code |
+| **Wasm** | A new type of workload | Complements Linux containers and runs through a containerd shim; Docker Desktop’s built-in support is deprecated |
 
 ### Further Reading
 
 - [Underlying Implementation](../12_implementation/README.md): The kernel foundations of container technology
 - [Security](../18_security/README.md): Container security practices
+
 ---
 
 > 📝 **Found an error or have a suggestion?** Please open an [Issue](https://github.com/yeasy/docker_practice/issues) or submit a [PR](https://github.com/yeasy/docker_practice/pulls).

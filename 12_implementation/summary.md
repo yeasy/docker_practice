@@ -1,35 +1,32 @@
 ## 本章小结
 
-本章深入介绍了 Docker 的底层实现，包括命名空间、控制组和联合文件系统三大核心技术。
+Docker 由 dockerd 接收请求，经 containerd 和 shim 调用 runc 创建容器。隔离、资源限制和分层存储依靠以下内核机制：
 
 | 技术 | 作用 | 要点 |
 |------|------|------|
-| **Namespace** | 资源隔离 | Docker 默认启用 PID、NET、MNT、UTS、IPC（cgroup v2 主机上还有 Cgroup）；USER 默认**不**启用，Time 未被使用 |
-| **Cgroups** | 资源限制 | 限制 CPU、内存、磁盘 I/O、进程数 |
-| **Union FS** | 分层存储 | 镜像分层与 Copy-on-Write 是核心；Engine 29 新装默认 containerd image store，overlay2 是经典 graph driver 场景的主要后备 |
+| **Namespace** | 资源隔离 | 默认创建 PID、NET、MNT、UTS、IPC；cgroup v2 主机上还有 Cgroup，Engine 29.5 起在支持的内核上还有 Time；USER 默认**不**启用 |
+| **Cgroups** | 资源限制 | 限制 CPU、内存、磁盘 I/O、进程数，默认不设限制 |
+| **Union FS** | 分层存储 | 只读镜像层加可写容器层，修改时写时复制；Engine 29 新安装默认使用 containerd 镜像存储，升级的环境继续使用 overlay2 |
 
 | Namespace | 隔离内容 | 一句话说明 |
 |-----------|---------|-----------|
 | PID | 进程 ID | 容器有自己的进程树 |
-| NET | 网络 | 容器有自己的 IP 和端口 |
+| NET | 网络 | 容器有自己的 IP 和端口，bridge 网络通过 veth pair 接入网桥 |
 | MNT | 文件系统 | 容器有自己的根目录 |
 | UTS | 主机名 | 容器有自己的 hostname |
 | IPC | 进程间通信 | 容器间 IPC 隔离 |
-| USER | 用户 ID | 启用 `userns-remap` 后容器 root 才 ≠ 宿主机 root；**默认不启用** |
+| USER | 用户 ID | 启用 `userns-remap` 后，容器 root 映射为宿主机非特权用户 |
 
 | 资源 | 限制参数 | 示例 |
 |------|---------|------|
 | **内存** | `-m` | `-m 512m` |
-| **CPU 核心数** | `--cpus` | `--cpus=1.5` |
+| **CPU 用量上限** | `--cpus` | `--cpus=1.5` |
 | **CPU 绑定** | `--cpuset-cpus` | `--cpuset-cpus="0,1"` |
 | **磁盘 I/O** | `--device-write-bps` | `--device-write-bps /dev/sda:10mb` |
 | **进程数** | `--pids-limit` | `--pids-limit=100` |
 
 ### 延伸阅读
 
-- [命名空间](12.2_namespace.md)：资源隔离机制详解
-- [控制组 (Cgroups)](12.3_cgroups.md)：资源限制机制
-- [联合文件系统](12.4_ufs.md)：分层存储的实现
 - [安全](../18_security/README.md)：容器安全实践
 - [镜像](../02_basic_concept/2.1_image.md)：理解镜像分层
 - [容器](../02_basic_concept/2.2_container.md)：容器存储层

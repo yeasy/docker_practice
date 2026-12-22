@@ -10,7 +10,7 @@ Start with a single container, deploy a multi-service application with Compose, 
 - **[Deploying several services?](11_compose/11.3_usage.md)** Use Compose to start Flask and Redis together.
 - **[Learning container orchestration?](13_kubernetes_concepts/13.5_practice.md)** Set up a cluster with kind, deploy Nginx, and watch a rolling update.
 
-[Appendix VIII](appendix/learning_roadmap.md) offers a study plan with exercises and self-assessments.
+[Appendix VIII](appendix/learning_roadmap.md) offers a staged study plan with exercises and self-assessments.
 
 ## About This Book
 
@@ -75,7 +75,7 @@ To report an error or suggest an improvement, [open an issue](https://github.com
 
 <summary>Local preview and PDF</summary>
 
-Run the following command from the repository root and open the [local preview](http://127.0.0.1:9000/). The page reloads when you save a file.
+Run the following command from the repository root and open the [local preview](http://127.0.0.1:9000/). The page reloads when you edit and save a file.
 
 ```bash
 docker compose up -d --wait
@@ -83,7 +83,7 @@ docker compose up -d --wait
 
 By default, Compose pulls the latest stable mdPress image (`ghcr.io/yeasy/mdpress:latest`) from the [GitHub Container Registry](https://github.com/yeasy/mdpress/pkgs/container/mdpress). If the image is already cached, use `docker compose up -d --wait --pull never` to start the preview offline. Run `docker compose down` when you finish.
 
-On macOS, you can also install mdPress directly and use the same preview address. We verified language switching with `mdpress serve` in mdPress 0.23.1. The Homebrew command for that version is `mdpress-cli serve`.
+On macOS, you can also install mdPress with Homebrew. The installed command is named `mdpress-cli`, and the preview address is the same.
 
 ```bash
 brew install --cask yeasy/tap/mdpress-cli

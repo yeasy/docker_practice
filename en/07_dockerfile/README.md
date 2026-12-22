@@ -9,23 +9,23 @@ A Dockerfile is a text file containing **instructions** for building an image. I
 Building images with a Dockerfile offers several advantages:
 
 *   **Automation**: You can automate image builds with the `docker build` command.
-*   **Reproducibility**: A Dockerfile records the build steps in plain text, helping ensure consistent results across builds.
+*   **Repeatability**: A Dockerfile records the build steps in plain text, so anyone can repeat the same process. To get the same contents every time, you also need to pin the versions of the base image and packages.
 *   **Version control**: You can track changes to a Dockerfile in a version control system such as Git.
 *   **Transparency**: Anyone can read the Dockerfile to see how the image is built.
 
 ## Designing Image Layers
 
-**A Dockerfile describes how to build an image.** Each file system change has a lasting effect on the image’s contents and size.
+A Dockerfile specifies the order in which commands run and also determines which changes belong in each layer. Keep three points in mind:
 
-A Bash script specifies a sequence of commands. A Dockerfile also determines which changes belong in each layer.
-
-- **Group related commands.** Keep `RUN apt-get update && apt-get install ...` in a single instruction so installation uses the package index from the same step.
+- **Group related commands.** Keep `apt-get update` and `apt-get install` in the same `RUN` instruction so that installation never uses a stale package index from the build cache.
 - **Choose the instruction that matches the task.** Compare `COPY` with `ADD` for adding files and `CMD` with `ENTRYPOINT` for starting the application.
-- **Limit image size.** Clear caches and remove temporary files in the same layer that created them.
+- **Limit image size.** Clear caches and remove temporary files in the layer that created them. Deleting them in a later layer does not make the image smaller.
 
 ## Basic Dockerfile Structure
 
-A typical Dockerfile identifies the base image, provides maintainer metadata, describes file system changes, and specifies how to start the container.
+A typical Dockerfile identifies the base image, provides metadata, describes file system changes, and specifies how to start the container. [Section 4.5](../04_image/4.5_build.md) covers `FROM`, which sets the base image.
+
+Comments start with `#` and must be on their own line. A `#` after an instruction is treated as an argument, so `COPY . . # copy source` breaks the build. The shell forms of `RUN` and `CMD` are exceptions because the shell treats a trailing `#` as a comment.
 
 The repository contains a [complete sample Dockerfile](https://github.com/yeasy/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile) that you can validate with `docker buildx build --check`, along with its companion `index.html` file. The example uses `scratch`, so the structural check does not need to resolve remote base image metadata. Tests ensure that the code block below matches the file.
 
@@ -61,8 +61,6 @@ COPY index.html /index.html
 
 ### References and Best Practices
 
-The reference below covers common questions and best practices.
-
 *   [References](7.16_references.md)
 
 ## Building Images with a Dockerfile
@@ -78,15 +76,10 @@ For example, run the following command in the directory containing the Dockerfil
 docker build -t my-image:1.0 .
 ```
 
-### Best Practices for Version Numbers
+### Base Image Tags
 
-The base image tags in this chapter’s Dockerfile examples follow these guidelines:
+- **Examples in this chapter** use major or minor version tags such as `ubuntu:24.04`, `node:24-alpine`, and `nginx:1.30-alpine`. Rebuilding with `docker build --pull` picks up the latest patch in that release line.
+- **Do not use `latest` or omit the tag**, which means the same thing. `latest` can move to a new major version, breaking the build or changing its behavior without warning.
+- **In production**, pin an exact version together with its digest, such as `nginx:1.30.9@sha256:<digest>`, so that every build uses the same base image. A pinned image does not receive security updates automatically. Update the version and rebuild regularly, with the help of a tool such as Dependabot or Renovate.
 
-- **Example tags**. The examples use familiar references such as `ubuntu:24.04`, `alpine`, and `nginx` as written.
-- **Base images**. A major or minor version tag such as `node:22` or `python:3.12` lets rebuilds pick up new patches, including security fixes, when Docker pulls the updated base image.
-- **Service images**. Pin the exact version at deployment time, as described in [Chapter 5](../05_container/README.md).
-- **Version trade-offs**. The `latest` tag can change unexpectedly. A full version such as `20.10.0` requires an explicit update to pick up newer patches.
-
-When using these examples, choose versions that meet the requirements of your production environment.
-
-The examples throughout this chapter illustrate additional uses of `docker build`.
+[Chapter 5](../05_container/README.md) covers tags for deploying service images.

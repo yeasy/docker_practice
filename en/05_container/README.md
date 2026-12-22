@@ -1,20 +1,18 @@
 # Chapter 5. Managing Containers
 
-A container isolates one or more applications and their runtime environment. A virtual machine runs applications within a complete guest operating system, including its runtime and system services.
+A container isolates one or more applications and their runtime environment. A virtual machine runs applications within a complete guest operating system.
 
-This chapter covers the container lifecycle, from creation and startup to shutdown and removal.
+This chapter shows how to create, start, stop, access, export, and remove containers.
 
 ## A Note on Version Numbers
 
-The examples use the following conventions for image versions.
+The image tags in this chapter follow these conventions.
 
-- **Official images**. For `ubuntu`, `nginx`, `mysql`, and similar images, prefer a release tag such as `ubuntu:24.04` or `mysql:8.4` to `latest` for more reproducible results.
-- **Image tag conventions**:
-  - `latest`, `v1.0.0`, and similar tags: Tags for custom images. The examples specify a particular version.
-  - `24.04`, `8.4`: Stable release branches of official images.
-  - **Production deployments**. Specify an exact version such as `nginx:1.28.0` or `mysql:8.4.4` to make deployments reproducible and upgrades explicit.
+- Official images use a major or minor version tag, such as `ubuntu:24.04` or `mysql:8.4`. The examples avoid `latest` so that image updates do not change their results.
+- Custom images carry an explicit version tag, such as `myapp:v1.0.0`.
+- Production deployments should pin an exact version, such as `nginx:1.30.9` or `mysql:8.4.13`, together with the image digest. Each deployment is then reproducible, and upgrades happen only when you choose.
 
-For **base images in Dockerfiles**, [Chapter 7](../07_dockerfile/README.md) recommends major or minor version tags so rebuilds can pick up patch releases automatically.
+For base images in Dockerfiles, [Chapter 7](../07_dockerfile/README.md) uses major or minor version tags so that rebuilds pick up patch releases automatically.
 
 * [Starting Containers](5.1_run.md)
 * [Running in Detached Mode](5.2_daemon.md)

@@ -1,8 +1,6 @@
-# Chapter 16 Containers and Cloud Computing
+# Chapter 16. Containers in the Cloud
 
-> **Version note:** Kubernetes versions and container service features change rapidly across cloud platforms. The examples in this chapter use common API versions such as `apps/v1`. Consult each cloud provider's official documentation for the latest service versions and configuration guidance.
-
-AWS, Google Cloud, Azure, and major cloud providers in China offer managed Kubernetes services alongside virtual machines. Some also provide image storage and distribution through services such as [Tencent Container Registry](https://cloud.tencent.com/document/product/1141).
+Cloud providers offer managed Kubernetes clusters, services that run containers without servers to manage, and image registries. This chapter explains how these services differ and how to push images and deploy applications on major cloud platforms. Features, prices, and console interfaces change often, so check the official documentation before you start.
 
 ## Chapter Contents
 

@@ -1,13 +1,11 @@
-FROM golang:alpine
-
-RUN apk --no-cache add ca-certificates
+FROM golang:1.27-alpine
 
 WORKDIR /go/src/github.com/go/helloworld/
 
 COPY app.go .
 
 RUN go mod init helloworld \
-  && CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app . \
+  && CGO_ENABLED=0 GOOS=linux go build -o app . \
   && cp /go/src/github.com/go/helloworld/app /root
 
 WORKDIR /root/

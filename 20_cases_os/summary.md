@@ -1,14 +1,12 @@
 ## 本章小结
 
-本章讲解了典型操作系统镜像的下载和使用。
+**选择基础镜像，先确认依赖能否运行，再比较体积和维护期。**
 
-除了官方的镜像外，在 `Docker Hub` 上还有许多第三方组织或个人上传的 Docker 镜像。
-
-读者可以根据具体情况来选择。一般来说：
-
-* 官方镜像体积都比较小，只带有一些基本的组件。精简的系统有利于安全、稳定和高效的运行，也适合进行个性化定制。
-
-* 出于安全考虑，几乎所有官方制作的镜像都没有安装 SSH 服务，无法通过用户名和密码直接登录到容器中。
+* BusyBox 把常用命令集成在一个文件中，没有包管理器，适合临时调试。
+* Alpine 体积小，使用 musl libc 和 `apk`；依赖只提供 glibc 二进制时不宜迁移。
+* Debian 和 Ubuntu 使用 glibc 和 `apt`，软件包丰富，安装软件前要先执行 `apt-get update`。
+* CentOS Linux 已停止维护，新项目可按需选用 AlmaLinux、Rocky Linux、UBI 或 CentOS Stream。
+* Fedora 的软件版本较新，每个版本只维护约 13 个月，适合开发和测试。
 ---
 
 > 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。

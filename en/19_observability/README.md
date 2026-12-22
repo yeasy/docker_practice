@@ -1,28 +1,14 @@
-# Chapter 19 Container Monitoring and Logging
+# Chapter 19. Monitoring and Logging
 
-Production systems need real-time monitoring and centralized logs. This chapter explains how to set up and verify both for applications running under Docker and Compose.
-
-Kubernetes deployments typically use different observability pipelines and components, such as Prometheus Operator and DaemonSets for log collection. This chapter offers migration tips at key points but does not cover Kubernetes in full.
-
-The two main tasks are:
-
-- **Container monitoring**: How to collect and display container performance metrics, primarily with Prometheus.
-- **Log management**: How to build a centralized log collection platform using the ELK stack (Elasticsearch, Logstash, Kibana) as an example.
-
-To help you put these techniques to use in production, this chapter also covers the essentials of an end-to-end setup:
-
-* How to verify key metrics and logs
-* How to troubleshoot common problems
-* A basic end-to-end alerting pipeline (Prometheus -> Alertmanager -> receiver)
-* Basic practices for managing log storage capacity
+Containers can be recreated at any time, and logs and state kept only inside a container are lost with it. This chapter shows how to collect metrics and logs centrally in Docker and Compose environments, and how to use them for alerting and performance troubleshooting. Kubernetes deployments usually use Prometheus Operator and log collectors deployed as DaemonSets, which this chapter does not cover.
 
 ## Chapter Contents
 
-* [Monitoring with Prometheus](19.1_prometheus.md)
-  * Container monitoring basics, metric collection, and alert configuration.
+* [19.1 Prometheus](19.1_prometheus.md)
+  * Collect and display metrics with Prometheus, Grafana, node-exporter, and cAdvisor, and send alerts with Alertmanager.
 
-* [Log Management with ELK](19.2_elk.md)
-  * Centralized log collection, storage, and search.
+* [19.2 The ELK Stack](19.2_elk.md)
+  * Collect and search logs with Fluentd, Elasticsearch, and Kibana, and delete expired indices automatically.
 
-* [Performance Optimization](19.3_performance_optimization.md)
-  * Techniques for optimizing container and application performance.
+* [19.3 Performance Tuning and Troubleshooting](19.3_performance_optimization.md)
+  * Use metrics and command-line tools to diagnose OOM events, CPU throttling, and network problems, and reduce image size.

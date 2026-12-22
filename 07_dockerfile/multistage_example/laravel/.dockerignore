@@ -14,4 +14,6 @@ yarn-error.log
 bootstrap/cache/*
 storage/
 
-# 自行添加其他需要排除的文件，例如 .env.* 文件
+# 含有密钥和密码，不能打包进镜像
+.env
+.env.*

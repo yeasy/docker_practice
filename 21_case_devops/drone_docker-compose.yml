@@ -1,26 +1,27 @@
-
-
 services:
 
   drone-server:
-    image: drone/drone:2.3.1
+    image: drone/drone:2.28
     ports:
       - 443:443
       - 80:80
     volumes:
       - drone-data:/data:rw
-      - ./ssl:/etc/certs
     restart: always
     environment:
-      - DRONE_SERVER_HOST=${DRONE_SERVER_HOST:-drone.domain.com}
-      - DRONE_SERVER_PROTO=${DRONE_SERVER_PROTO:-https}
+      - DRONE_SERVER_HOST=${DRONE_SERVER_HOST:?set DRONE_SERVER_HOST}
+      - DRONE_SERVER_PROTO=https
+      # Request a certificate from Let's Encrypt; ports 80 and 443 must be reachable from the Internet.
+      - DRONE_TLS_AUTOCERT=true
       - DRONE_RPC_SECRET=${DRONE_RPC_SECRET:?set DRONE_RPC_SECRET}
+      # Registration is open by default; allow only the listed GitHub users or organizations.
+      - DRONE_USER_FILTER=${DRONE_USER_FILTER:?set DRONE_USER_FILTER}
       - DRONE_GITHUB_SERVER=https://github.com
-      - DRONE_GITHUB_CLIENT_ID=${DRONE_GITHUB_CLIENT_ID}
-      - DRONE_GITHUB_CLIENT_SECRET=${DRONE_GITHUB_CLIENT_SECRET}
+      - DRONE_GITHUB_CLIENT_ID=${DRONE_GITHUB_CLIENT_ID:?set DRONE_GITHUB_CLIENT_ID}
+      - DRONE_GITHUB_CLIENT_SECRET=${DRONE_GITHUB_CLIENT_SECRET:?set DRONE_GITHUB_CLIENT_SECRET}
 
   drone-agent:
-    image: drone/drone-runner-docker:1
+    image: drone/drone-runner-docker:1.8
     restart: always
     depends_on:
       - drone-server
@@ -33,7 +34,6 @@ services:
       - DRONE_RPC_SECRET=${DRONE_RPC_SECRET:?set DRONE_RPC_SECRET}
       - DRONE_RUNNER_NAME=${HOSTNAME:-demo}
       - DRONE_RUNNER_CAPACITY=2
-    dns: 114.114.114.114
 
 volumes:
   drone-data:

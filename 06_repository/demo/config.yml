@@ -2,7 +2,7 @@ version: 0.1
 log:
   accesslog:
     disabled: true
-  level: debug
+  level: info
   formatter: text
   fields:
     service: registry
@@ -17,7 +17,7 @@ storage:
 auth:
   htpasswd:
     realm: basic-realm
-    path: /etc/docker/registry/auth/nginx.htpasswd
+    path: /etc/distribution/auth/nginx.htpasswd
 http:
   addr: :5000
   host: https://docker.domain.com
@@ -26,10 +26,10 @@ http:
   http2:
     disabled: false
   tls:
-    certificate: /etc/docker/registry/ssl/docker.domain.com.crt
-    key: /etc/docker/registry/ssl/docker.domain.com.key
+    certificate: /etc/distribution/ssl/docker.domain.com.crt
+    key: /etc/distribution/ssl/docker.domain.com.key
 health:
   storagedriver:
     enabled: true
     interval: 10s
-threshold: 3
+    threshold: 3

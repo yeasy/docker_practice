@@ -1,84 +1,95 @@
-## Appendix 5: Debugging Docker
+## Appendix V. Debugging Docker
 
 ### Enable Debug Mode
 
-Add the following to daemon.json, the dockerd configuration file, located in /etc/docker/ by default:
+On Linux, add the following to `/etc/docker/daemon.json`, the daemon configuration file. If the file already contains other settings, add only the `debug` entry.
 
 ```json
 {
   "debug": true
 }
 ```
-Restart the daemon.
+Send a `SIGHUP` signal to make the daemon reload its configuration. You do not need to restart it.
 
 ```bash
 $ sudo kill -SIGHUP $(pidof dockerd)
 ```
-dockerd now logs more information for analysis.
+dockerd now writes more detailed logs. On distributions that use systemd, view them as follows:
+
+```bash
+$ sudo journalctl -u docker.service -f
+```
+On Docker Desktop, change the configuration on the Docker Engine page in Settings.
 
 ### Check the Kernel Logs
 
+The kernel logs usually contain relevant entries when a container process is killed for lack of memory or when a bridge or storage driver fails.
+
 ```bash
-$ sudo dmesg |grep dockerd
-$ sudo dmesg |grep runc
+$ sudo dmesg -T | grep -i 'out of memory'
+$ sudo dmesg -T | grep -i -E 'docker|veth|overlay'
 ```
 
 ### When Docker Stops Responding
 
-You can use `kill` to signal the dockerd process to dump its stack traces.
+Send a `SIGUSR1` signal to dockerd. The daemon writes the stacks of all goroutines to a file and logs the file path. The signal does not stop the daemon.
 
 ```bash
 $ sudo kill -SIGUSR1 $(pidof dockerd)
+$ sudo journalctl -u docker.service | grep -i 'goroutine stacks'
 ```
 
 ### Reset Local Docker Data
 
-*Warning: This operation removes all local Docker data, including images and containers.*
-
-For a safer alternative, try cleaning up with the following command first:
+If you only need to free up space, use the following command first. It removes stopped containers, unused networks, dangling images, and unused build cache. It does not remove volumes by default.
 
 ```bash
 $ docker system prune
 ```
-If you simply want to restore the factory settings, Docker Desktop also provides an option to do so.
+On Docker Desktop, you can restore the factory settings from the Troubleshoot page.
 
-Deleting the Docker data directory discards all local images, containers, volumes, and build cache. Proceed only if you intend to remove all of them. First back up or export your data and stop the Docker service:
+> ⚠️ The following steps delete all images, containers, volumes, and build cache on the machine. Before you start, make sure you can discard this data, and back up anything you need to keep.
+
+On Linux, Docker stores its data in `/var/lib/docker`. With the containerd image store, images and container snapshots are in `/var/lib/containerd`. If Kubernetes or another program on the same host uses this containerd instance, do not delete the second directory.
 
 ```bash
-$ sudo systemctl stop docker containerd
+$ sudo systemctl stop docker.socket docker containerd
 $ sudo cp -a /var/lib/docker /var/lib/docker.backup
-$ sudo rm -rf /var/lib/docker
-$ sudo systemctl start docker
+$ sudo cp -a /var/lib/containerd /var/lib/containerd.backup
+$ sudo rm -rf /var/lib/docker /var/lib/containerd
+$ sudo systemctl start containerd docker
 ```
 
 ### Troubleshooting Common Problems
 
 #### Container Fails to Start
 
-If a container exits immediately after startup, use `docker logs` to find out why.
+If a container exits immediately after startup, check its output with `docker logs <container>`. Then use the exit code shown by `docker ps -a` to narrow down the cause.
 
-* **Exit Code 1**: Application error, usually caused by a configuration error or a missing dependency.
-* **Exit Code 137**: Out of memory (OOM). The container ran out of memory, and the kernel killed it.
-  * Check the host's memory.
-  * Adjust the container's memory limit (`--memory`).
-* **Exit Code 127**: Command not found. The command specified by `ENTRYPOINT` or `CMD` may be missing.
+* **Exit code 1**: The application exited with an error, often because of a configuration error or a missing dependency.
+* **Exit code 126**: The command exists but cannot be executed, usually because the file lacks execute permission.
+* **Exit code 127**: The command was not found. Check that the program specified by `ENTRYPOINT` or `CMD` exists.
+* **Exit code 137**: The main process was terminated by `SIGKILL`. The container may have run out of memory, or it may have been stopped by `docker kill` or a stop timeout. Run the following command. If it prints `true`, the container ran out of memory. Check the application's memory usage and adjust the `--memory` limit.
+
+  ```bash
+  $ docker inspect --format '{{.State.OOMKilled}}' <container>
+  ```
 
 #### Network Connectivity Problems
 
 ##### No Internet Access Inside the Container
 
-1. Check Docker's DNS configuration (`/etc/docker/daemon.json`).
-2. Check whether the host firewall (iptables/firewalld) blocks packet forwarding.
-3. Inside the container, run `ping 8.8.8.8` to test connectivity and `nslookup google.com` to test DNS.
+1. Inside the container, run `ping 8.8.8.8` to test connectivity and `nslookup docker.com` to test name resolution. Minimal images may not include these tools.
+2. If only name resolution fails, check the DNS settings in `/etc/docker/daemon.json`.
+3. If both fail, check whether the host firewall (iptables, nftables, or firewalld) blocks forwarded packets.
 
 ##### Port Mapping Doesn't Work
 
-1. Check whether the application is listening on the correct container port. Run `netstat -tunlp` on the host or `docker exec <container> netstat -tunlp`.
-2. Make sure the application listens on `0.0.0.0` rather than `127.0.0.1`.
-   * If the application listens on `127.0.0.1`, only processes inside the container can access it. External requests cannot reach it even if you publish the port on the host.
+1. Run `docker port <container>` to check the mapping and `sudo ss -tnlp` to check that the host port is listening.
+2. Make sure the application in the container listens on `0.0.0.0`, not `127.0.0.1`. If it listens on `127.0.0.1`, only processes in the same network namespace can reach it, and the port mapping has no effect.
 
 #### Image Pull Fails
 
-* **connection refused**: Check your network or proxy settings.
-* **image not found**: Check the spelling of the image name and tag.
-* **EOF / timeout**: The network connection is unstable. Try configuring a registry mirror.
+* **connection refused**: Check your network and proxy settings.
+* **not found**: Check the spelling of the image name and tag.
+* **EOF or timeout**: The network connection is unstable. Retry, or configure a [registry mirror](../03_install/3.9_mirror.md).

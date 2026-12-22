@@ -1,14 +1,11 @@
-## Chapter Summary
+## Summary
 
-Docker helped shape cloud computing. Public cloud providers now support Docker on virtual machines and offer dedicated container platforms.
+**When choosing a cloud container service, first decide whether you need Kubernetes, and then decide who should manage the nodes.**
 
-Running Docker on cloud virtual machines can offer three advantages:
-
-* Faster continuous delivery and deployment
-* More efficient use of public cloud server resources through kernel-level virtualization
-* Easier application migration and scaling using the capabilities of both the public cloud and Docker
-
-Managed container services let developers provision containers much as they would virtual machines, giving them more options for building and deploying applications.
+* **Service types**: With managed Kubernetes, the provider maintains the control plane. Container instance services have no servers to manage. Image registries store images and control access to them.
+* **Tencent Cloud and Alibaba Cloud**: The basic workflow is the same: push an image, create pull credentials, and deploy the application. The Personal Editions of TCR and ACR have no SLA, so use the Enterprise Editions in production.
+* **AWS**: EKS and ECS handle orchestration, Fargate provides compute capacity without servers to manage, and ECR stores images.
+* **Multicloud deployment**: Disaster recovery, active-active, and hybrid cloud differ in cost and complexity. Choose based on how much downtime and data loss you can accept.
 
 ---
 

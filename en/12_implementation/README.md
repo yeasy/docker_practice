@@ -1,8 +1,8 @@
-# Chapter 12 Docker Internals
+# Chapter 12. How Docker Works
 
 Linux containers rely on namespaces, control groups, layered file systems, and standard container formats.
 
-A traditional virtual machine runs its own operating system on virtual hardware provided by a hypervisor. The hypervisor isolates guests and limits their resources. Even when both host and guest run Linux, each runs a separate kernel.
+A traditional virtual machine runs its own operating system on virtual hardware provided by a hypervisor. The hypervisor isolates guests and limits their resources. Even when both host and guest run Linux, each runs a separate kernel, which gives strong isolation at a higher resource cost.
 
 Linux containers share the host kernel. The operating system must therefore control which resources each process can see and how much of each resource it can use.
 
@@ -10,7 +10,7 @@ Linux containers share the host kernel. The operating system must therefore cont
 
 ## In This Chapter
 
-* [Basic Architecture](12.1_arch.md)
+* [Architecture](12.1_arch.md)
 * [Namespaces](12.2_namespace.md)
 * [Control Groups](12.3_cgroups.md)
 * [Union File Systems](12.4_ufs.md)

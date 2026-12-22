@@ -1,4 +1,4 @@
-# Appendix 1: Frequently Asked Questions and Common Errors
+# Appendix I. Frequently Asked Questions and Common Errors
 
 For more troubleshooting guidance, see [Troubleshooting Common Errors](errors.md).
 
@@ -6,11 +6,11 @@ For more troubleshooting guidance, see [Troubleshooting Common Errors](errors.md
 
 ### How do I remove temporary images in bulk?
 
-Answer: Use `docker image prune`.
+Answer: Use `docker image prune`, which removes only dangling images by default. The `-a` option removes all images not used by a container, so check what you still need first.
 
 ### How do I see which environment variables an image supports?
 
-Answer: Use `docker run IMAGE env`.
+Answer: `docker run --rm IMAGE env` lists the environment variables already set in the image. It does not show supported variables that have no default value. For those, check the image’s documentation.
 
 ### Where are local images stored?
 
@@ -20,24 +20,26 @@ Answer: On Linux, fresh installations of Docker Engine 29 and later use the cont
 
 Answer: Give each image a clear purpose and keep its contents to a minimum. Follow these guidelines:
 
-* Choose a small base image that meets your needs. For example, `alpine` is often a good choice and takes up less than 6 MB.
-* Remove temporary files, including build artifacts and cached installation packages.
-* Specify exact software versions during installation and avoid unnecessary dependencies.
-* For security, use system libraries and dependencies whenever possible.
-* If an application requires special environment variable settings during installation, restore the previous values afterward for any settings you no longer need.
-* When building an image from a Dockerfile, add a .dockerignore file or use a clean working directory.
+* Choose a small base image that meets your needs, such as `alpine` or the `slim` variant of a language image.
+* Use multi-stage builds to keep build tools in the build stage, and remove temporary files such as package caches in the same `RUN` instruction that creates them.
+* Specify versions for the base image and major software, and do not install unnecessary dependencies.
+* Prefer libraries from the distribution’s package repositories, and rebuild images regularly to pick up security updates.
+* Set variables needed only during installation in the corresponding `RUN` instruction. Do not use `ENV`, which keeps them in the image.
+* Use a `.dockerignore` file to exclude files that the build does not need.
 
 For more information, see [Dockerfile Best Practices](../best_practices.md).
 
 ### Why can’t I pull images even after setting http\_proxy on the command line?
 
-Answer: First, determine which component needs the proxy. For image pulls by the Docker daemon, configure the proxy in the `proxies` field of `daemon.json` or set `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` in a systemd drop-in. Then restart the Docker service. Configure proxies separately for the Docker CLI, builds, and applications running in containers using `~/.docker/config.json`, `--build-arg`, and `docker run --env`, respectively. Do not put `export http_proxy=...` in `daemon.json`.
+Answer: The Docker daemon pulls images, but running `export http_proxy=...` on the command line affects only the client. [Configure a proxy for the daemon](https://docs.docker.com/engine/daemon/proxy/) in the `proxies` field of `daemon.json`, or set the `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` environment variables in a systemd drop-in file. Then restart the Docker service.
+
+Builds and applications running in containers need separate proxy settings. You can configure both in the `proxies` field of `~/.docker/config.json`, or use `--build-arg` for builds and `docker run --env` for containers.
 
 ## Containers
 
 ### After a container exits, it no longer appears in docker container ls. Is its data lost?
 
-Answer: When a container exits, its status changes to `exited`. You can still see it with `docker container ls -a`. Its data remains intact, and you can restart it with `docker start`. Docker clears all data in the container only when you remove it.
+Answer: No. A stopped container has the status `exited`. You can see it with `docker container ls -a` and restart it with `docker start`. Removing the container also deletes the data in its writable layer. Data in named volumes is kept.
 
 ### How do I stop all running containers?
 
@@ -49,89 +51,100 @@ Answer: Use `docker container prune`.
 
 ### How do I find a container’s PID?
 
-Answer: Run the following command:
+Answer: Use the following command to get the PID of the container’s main process on the host:
 
 ```bash
-docker inspect --format '{{ .State.Pid }}' <CONTAINER ID or NAME>
+$ docker inspect --format '{{.State.Pid}}' <CONTAINER ID or NAME>
 ```
 
 ### How do I find a container’s IP address?
 
-Answer: Run the following command:
+Answer: Use the following command. If the container is connected to several networks, the command prints its address in each network on a separate line.
 
 ```bash
-docker inspect --format '{{ .NetworkSettings.IPAddress }}' <CONTAINER ID or NAME>
+$ docker inspect --format '{{range .NetworkSettings.Networks}}{{println .IPAddress}}{{end}}' <CONTAINER ID or NAME>
 ```
+
+The `{{ .NetworkSettings.IPAddress }}` template in older tutorials fails in Docker Engine 29 because the field has been removed.
 
 ### How do I assign a container a fixed IP address so it doesn’t change every time the container restarts?
 
-Answer: Use the following commands to start a container with a fixed IP address:
+Answer: Create a user-defined network with a subnet, then use `--ip` to specify the address when you start the container:
 
 ```bash
 $ docker network create -d bridge --subnet 172.25.0.0/16 my-net
 
-$ docker run --network=my-net --ip=172.25.3.3 -itd --name=my-container busybox
+$ docker run --network=my-net --ip=172.25.3.3 -itd --name=my-container busybox:1.38
 ```
 
-This fixed IP address is primarily for communication between containers managed by the same Docker daemon. On Docker Desktop, do not rely on the host being able to reach Linux container IP addresses directly. To access container services from the host, use port mappings or mechanisms such as `host.docker.internal`.
+Containers on the same user-defined network can reach each other by container name, so you usually do not need fixed IP addresses. On Docker Desktop, the host cannot reach the IP addresses of Linux containers directly. Use port mappings instead.
 
 ### How do I temporarily detach from an interactive container’s terminal without stopping the container?
 
-Answer: Press `Ctrl-p Ctrl-q`. Pressing `Ctrl-c` often terminates the application process inside the container, which in turn stops the container.
+Answer: If you started the container with `-it`, press `Ctrl-p` and then `Ctrl-q`. Pressing `Ctrl-c` usually terminates the main process in the container, which stops the container.
 
-### Why does `docker port` report “Error：No public port ‘80’ published for xxx” when I try to map a container port?
+### What should I do when `docker port` reports `no public port '80' published for xxx`?
 
-Answer:
+Answer: `docker port` only displays port mappings. It cannot create them. The message means that the port was not published when the container was created, so you need to create the container again:
 
-* When creating the container, explicitly publish the port with `-p HOST_PORT:CONTAINER_PORT` or `--publish`. For example, run `docker run -p 8080:80 nginx`.
-* To publish all ports declared by `EXPOSE` in the image to randomly assigned host ports, use `-P` / `--publish-all`. Then run `docker ps` to see the assigned ports.
-* `EXPOSE` in a `Dockerfile` only adds image metadata. It does not automatically publish ports.
+* Use `-p HOST_PORT:CONTAINER_PORT` to specify the mapping. For example, run `docker run -d -p 8080:80 nginx:1.30-alpine`.
+* Alternatively, use `-P` to publish all ports declared by `EXPOSE` in the image to random host ports, then run `docker port` to see the assigned ports.
+
+`EXPOSE` in a `Dockerfile` only adds image metadata. It does not publish ports.
 
 ### Can I run multiple application processes in a single container?
 
-Answer: Running multiple application processes in the same container is generally discouraged. If you need to do so, you can use a process manager such as `supervisord` to manage them. See the [official Docker documentation](https://docs.docker.com/engine/containers/multi-service_container/).
+Answer: Yes, but it is usually better to run one service per container so that you can upgrade, scale, and view logs for each service separately. If you do need several services in one container, you can use a process manager such as `supervisord`. See the [official Docker documentation](https://docs.docker.com/engine/containers/multi-service_container/).
 
 ### How do I control a container’s share of system resources such as CPU and memory?
 
-Answer: When you create a container with `docker create` or create and start one with `docker run`, use -c|--cpu-shares\[=0] to set its relative CPU weight and -m|--memory\[=MEMORY] to set its memory limit.
+Answer: Use the following options with `docker run` or `docker create`:
+
+* `--cpus` limits the number of CPUs the container can use, as in `--cpus 1.5`.
+* `-c, --cpu-shares` sets a CPU weight that affects allocation only when CPU time is scarce.
+* `-m, --memory` limits memory usage, as in `-m 512m`.
+* `--pids-limit` limits the number of processes.
+
+To change these limits for an existing container, use `docker update`.
 
 ## Repositories
 
-### How do repositories, registries, and registry indexes relate to one another?
+### How do registries, repositories, and tags relate to one another?
 
-A repository holds a collection of related images, such as images for different versions of the same application.
-
-A registry stores the image files themselves. A registry index manages user accounts, permissions, searches, tags, and related information. The registry relies on the index for administrative functions such as authentication.
+Answer: A registry is a service that stores and distributes images, such as Docker Hub. It contains multiple repositories. Each repository holds a set of images for the same software and uses tags to distinguish the versions. In `docker.io/library/nginx:1.30-alpine`, for example, `docker.io` is the registry, `library/nginx` is the repository, and `1.30-alpine` is the tag. For details, see [Repositories](../../02_basic_concept/2.3_repository.md).
 
 ## Configuration
 
 ### Where is the Docker configuration file, and how do I change the configuration?
 
-Answer: On systems that use `systemd`, such as Ubuntu 22.04+, Debian 12+, and Rocky/Alma/CentOS Stream 9+, edit `/etc/docker/daemon.json`.
+Answer: On Linux, the daemon configuration file is `/etc/docker/daemon.json`. In rootless mode, it is `~/.config/docker/daemon.json`. Create the file if it does not exist. After you change it, run `sudo systemctl restart docker` to apply the configuration, or `systemctl --user restart docker` in rootless mode.
+
+On Docker Desktop, edit the configuration on the Docker Engine page in Settings. For descriptions of the options, see [dockerd](../command/dockerd.md).
 
 ### How do I change Docker’s default storage location?
 
-Answer: On Linux, run `docker info --format '{{.DockerRootDir}}'` to see Docker’s data directory. Set `data-root` in `/etc/docker/daemon.json` to specify a new location. If you use a standalone containerd image store, you must also configure containerd’s `root` separately. Back up the original data before configuring the new path. Changing the path alone does not move existing data. See [Configure the Docker data directory location](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location).
+Answer: On Linux, run `docker info --format '{{.DockerRootDir}}'` to see Docker’s data directory. Set `data-root` in `/etc/docker/daemon.json` to specify a new location. If a standalone containerd instance stores your images, you must also set containerd’s `root`. Changing the path does not move existing data, so back up the data first. See [Configure the Docker data directory location](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location).
 
 ### Why do I get a kernel support warning when starting a container with memory and swap limits?
 
-Answer: Warnings such as `WARNING: Your kernel does not support cgroup swap limit` appear because the system disables memory and swap accounting by default. Enabling accounting incurs a performance penalty. To enable it, follow these steps:
+Answer: The warning reads `Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.` It means that swap accounting is not enabled in the kernel, so only the memory limit takes effect. Linux 6.1 and later always enable swap accounting and do not have this problem. On Ubuntu or Debian with an older kernel, enable it as follows:
 
-* Edit `/etc/default/grub` (on Ubuntu, for example) and set `GRUB_CMDLINE_LINUX="cgroup_enable=memory swapaccount=1"`.
-* Update GRUB with `$ sudo update-grub`.
+* Edit `/etc/default/grub` and set `GRUB_CMDLINE_LINUX="cgroup_enable=memory swapaccount=1"`.
+* Run `sudo update-grub`.
 * Restart the system.
+
+According to the [Docker documentation](https://docs.docker.com/engine/daemon/troubleshoot/#kernel-cgroup-swap-limit-capabilities), accounting uses about 1% of memory and reduces overall performance by about 10%. You can ignore the warning if you do not need to limit swap.
 
 ## Docker and Virtualization
 
 ### How does Docker differ from LXC?
 
-Answer: LXC uses Linux technologies to implement containers. Docker improves on this approach in several areas:
+Answer: Both use Linux namespaces and cgroups for isolation. Docker originally ran containers through LXC, then switched to its own libcontainer and no longer depends on LXC. The main differences are:
 
-* Portability: Docker abstracts container configuration so you can move containers from one platform to another.
-* Image system: The OverlayFS-based image system simplifies container distribution and uses storage efficiently by keeping only one copy of each shared image layer.
-* Version management: Docker uses a versioning model similar to Git’s, making images easier to create and manage.
-* Repository system: Repositories significantly reduce the cost of distributing and managing images.
-* Ecosystem: Support for Docker in existing tools and platforms, such as configuration management tools and cloud platforms, along with Docker-based PaaS and CI systems, makes Docker easier to use in a wider range of applications.
+* Purpose: An LXC container usually runs a complete system environment that includes init, and you use it much like a virtual machine. A Docker container usually runs a single application.
+* Images: Docker images are stored in layers that multiple images can share, and a Dockerfile makes builds repeatable.
+* Distribution: Tags and digests identify Docker image versions. You can push an image to a registry and pull it on another host.
+* Ecosystem: Docker images follow the OCI specification and work directly with Kubernetes, CI, and other systems.
 
 ### How does Docker differ from Vagrant?
 
@@ -145,7 +158,7 @@ Answer: If your team needs to reuse the same set of application services, define
 
 ### Can Docker run on platforms other than Linux, such as Windows or macOS?
 
-Answer: Yes. For installation instructions, see [Installing Docker](../../03_install/README.md).
+Answer: Yes. Docker Desktop runs Linux containers in a lightweight virtual machine on Windows and macOS. For installation instructions, see [Installing Docker](../../03_install/README.md).
 
 ### How do I migrate a Docker environment from one host to another?
 
@@ -164,6 +177,17 @@ $ sudo ip netns delete "docker-$pid"
 
 ### How do I find the host-side veth interface connected to a container?
 
-Answer: When a Docker container starts, it connects to the local bridge through a pair of veth interfaces. The interface names bear no relation to the container name, making it difficult to identify the corresponding pair.
+Answer: A container on a bridge network is connected to the host through a pair of veth interfaces. The name of the host-side interface has no relation to the container name, but you can find the interface by its index. Inside the container, `/sys/class/net/eth0/iflink` contains the index of the peer interface:
 
-One of the simplest methods is to check the interface indexes. Run `ip a` inside the container and note the index at the beginning of the local interface entry, such as `205`. Add 1 to get `206`. Then run `ip a` on the host and find the interface with index `206`. These two interfaces form the connected veth pair.
+```bash
+$ docker exec <CONTAINER ID or NAME> cat /sys/class/net/eth0/iflink
+206
+```
+
+Then find the interface with that index on the Linux host running Docker Engine:
+
+```bash
+$ ip -o link | grep '^206:'
+```
+
+The two indexes are not necessarily consecutive, so you cannot find the peer by adding 1 to the index of the interface in the container.

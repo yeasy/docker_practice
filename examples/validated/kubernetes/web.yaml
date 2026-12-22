@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: nginx:1.28-alpine
+          image: nginx:1.30-alpine
           ports:
             - name: http
               containerPort: 80

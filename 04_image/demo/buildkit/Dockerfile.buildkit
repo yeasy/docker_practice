@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -13,15 +13,15 @@ COPY src /app/src
 
 RUN npm run build
 
-FROM nginx:alpine
+FROM nginx:1.30-alpine
 
-COPY --from=builder /app/dist /app/dist
+COPY --from=builder /app/dist /usr/share/nginx/html
 
-RUN --mount=type=bind,from=php:alpine,source=/usr/local/bin/docker-php-entrypoint,target=/docker-php-entrypoint \
+RUN --mount=type=bind,from=php:8.5-alpine,source=/usr/local/bin/docker-php-entrypoint,target=/docker-php-entrypoint \
         cat /docker-php-entrypoint
 
 RUN --mount=type=tmpfs,target=/temp \
-        mount | grep /temp
+        grep /temp /proc/mounts
 
 RUN --mount=type=secret,id=aws,target=/root/.aws/credentials \
         test -s /root/.aws/credentials && echo "credentials mounted"

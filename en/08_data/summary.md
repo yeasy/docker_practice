@@ -4,9 +4,9 @@ This chapter covered three ways to manage data in Docker: volumes, bind mounts, 
 
 | Method | Characteristics | Use Cases |
 |------|------|---------|
-| **Volume** | Managed by Docker, with a lifecycle independent of the container | Databases, application data (recommended for production) |
-| **Bind mount** | Mounts a host directory for greater flexibility | Development environments, configuration files, logs |
-| **tmpfs mount** | Stores data only in memory. Data disappears when the container stops. | Sensitive temporary data, high-speed caches |
+| **Volume** | Managed by Docker, with a lifecycle independent of the container. An empty volume receives the image’s files on first mount. | Databases, application data (recommended for production) |
+| **Bind mount** | Mounts a host directory or file and hides the image’s contents at that path | Development environments, configuration files, logs |
+| **tmpfs mount** | Stores data in memory, counts toward the container’s memory limit, and loses the data when the container stops | Sensitive temporary data, high-speed caches |
 
 | Operation | Command |
 |------|------|
@@ -14,7 +14,7 @@ This chapter covered three ways to manage data in Docker: volumes, bind mounts, 
 | List volumes | `docker volume ls` |
 | Inspect a volume | `docker volume inspect name` |
 | Remove a volume | `docker volume rm name` |
-| Clean up unused volumes | `docker volume prune` |
+| Remove unused anonymous volumes | `docker volume prune` (add `-a` to include named volumes) |
 | Mount a volume | `-v name:/path` or `--mount source=name,target=/path` |
 
 ### Further Reading

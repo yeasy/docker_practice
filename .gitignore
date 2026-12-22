@@ -13,6 +13,10 @@ node_modules/
 
 docker-compose.override.yml
 06_repository/demo/auth/nginx.htpasswd
+06_repository/demo/*.crt
+06_repository/demo/*.csr
+06_repository/demo/*.key
+06_repository/demo/*.srl
 11_compose/demo/wordpress/secrets/
 
 # Editor configs

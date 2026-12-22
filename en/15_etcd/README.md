@@ -1,8 +1,8 @@
-# Chapter 15 The etcd Project
+# Chapter 15. etcd
 
-The CoreOS team created etcd to store configuration data and support service discovery. This chapter explains how etcd works and how to install it, build a cluster, and manage it with `etcdctl`.
+etcd is a distributed key-value store commonly used for configuration data and service discovery. Kubernetes also uses it to store cluster state. This chapter covers the characteristics of etcd, installation, clustering, and the command-line tools.
 
-> **Version note:** The examples in this chapter use the etcd 3.5 series. The project released etcd 3.7.0 in July 2026 and continues to maintain three release branches: 3.5, 3.6, and 3.7. See the [official etcd releases page](https://github.com/etcd-io/etcd/releases) for the latest version information.
+> **Version note:** This chapter is based on etcd 3.7, and the examples use v3.7.5. The etcd project maintains the three most recent minor versions: 3.7, 3.6, and 3.5. Support for 3.4 ended in June 2026. For other versions, see the [etcd releases page](https://github.com/etcd-io/etcd/releases).
 
 ## Chapter Contents
 

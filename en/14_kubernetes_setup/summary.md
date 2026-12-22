@@ -1,19 +1,22 @@
-## Chapter Summary
+## Summary
 
-There are several ways to deploy a Kubernetes cluster. Choose the one that best fits your use case.
+**Production clusters are usually deployed with kubeadm or an established distribution. For local development and testing, use Docker Desktop, Kind, or K3s.**
 
 | Deployment Method | Use Case | Key Features |
 |---------|---------|------|
-| **kubeadm** | Production environments | Officially recommended cluster deployment tool |
-| **Docker Desktop** | Local development | Ready to use with one click |
-| **Kind** | CI/CD testing | Kubernetes IN Docker, with fast cluster creation |
-| **K3s** | Edge computing/IoT | Lightweight, with low resource requirements |
-| **Manual deployment** | Learning the fundamentals | Configure each component step by step to understand how it works |
+| **kubeadm + containerd** | Production environments | Official cluster deployment tool. You install the CNI plugin yourself |
+| **kubeadm + Docker** | Maintaining legacy environments | Also requires cri-dockerd |
+| **Docker Desktop** | Local development | Enabled in the settings, with single-node or multi-node clusters |
+| **Kind** | Local testing and CI | Uses containers as nodes. Quick to create and delete |
+| **K3s** | Edge computing and IoT | A single binary with low resource requirements |
+| **Manual deployment** | Learning the fundamentals | Manages each component with systemd |
+
+Once a cluster is running, use `kubectl` for everyday operations and Headlamp when you need a graphical interface.
 
 ### Further Reading
 
 - [Container Orchestration Basics](../13_kubernetes_concepts/README.md): Core Kubernetes concepts
-- [Web Management Interfaces](14.7_dashboard.md): Headlamp and guidance on migrating from the legacy Dashboard
+- [Graphical Management Tools](14.7_dashboard.md): Headlamp and guidance on migrating from the legacy Dashboard
 - [kubectl](14.8_kubectl.md): A guide to the command-line tool
 ---
 
