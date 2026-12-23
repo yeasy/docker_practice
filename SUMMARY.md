@@ -168,7 +168,7 @@
   * [本章小结](18_security/summary.md)
 * [第十九章 容器监控与日志](19_observability/README.md)
   * [19.1 Prometheus](19_observability/19.1_prometheus.md)
-  * [19.2 ELK 套件](19_observability/19.2_elk.md)
+  * [19.2 EFK 日志套件](19_observability/19.2_elk.md)
   * [19.3 容器性能优化与故障诊断](19_observability/19.3_performance_optimization.md)
   * [本章小结](19_observability/summary.md)
 * [第二十章 实战案例 - 操作系统](20_cases_os/README.md)

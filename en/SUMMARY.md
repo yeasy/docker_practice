@@ -168,7 +168,7 @@
   * [Summary](18_security/summary.md)
 * [Chapter 19. Monitoring and Logging](19_observability/README.md)
   * [19.1 Prometheus](19_observability/19.1_prometheus.md)
-  * [19.2 The ELK Stack](19_observability/19.2_elk.md)
+  * [19.2 The EFK Logging Stack](19_observability/19.2_elk.md)
   * [19.3 Performance Tuning and Troubleshooting](19_observability/19.3_performance_optimization.md)
   * [Summary](19_observability/summary.md)
 * [Chapter 20. Working with Operating System Images](20_cases_os/README.md)

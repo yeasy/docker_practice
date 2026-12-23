@@ -7,7 +7,7 @@
 * [19.1 Prometheus](19.1_prometheus.md)
   * 用 Prometheus、Grafana、node-exporter 和 cAdvisor 采集并展示指标，用 Alertmanager 发送告警。
 
-* [19.2 ELK 套件](19.2_elk.md)
+* [19.2 EFK 日志套件](19.2_elk.md)
   * 用 Fluentd、Elasticsearch 和 Kibana 收集、检索日志，并自动删除过期索引。
 
 * [19.3 容器性能优化与故障诊断](19.3_performance_optimization.md)
