@@ -28,16 +28,6 @@ def parse_summary(book_dir):
                     items.append(("file", path, title, min(len(indent.replace("\t","  "))//2, 2)))
     return items
 
-def fix_inline_dollar(text):
-    def repl(m):
-        s, e = m.start(), m.end(); inner = m.group(1)
-        if "\n" in inner: return m.group(0)
-        ls = text.rfind("\n", 0, s) + 1
-        le = text.find("\n", e); le = len(text) if le < 0 else le
-        if text[ls:s].strip() == "" and text[e:le].strip() == "": return m.group(0)
-        return "$" + inner.strip() + "$"
-    return re.sub(r'\$\$(.+?)\$\$', repl, text, flags=re.DOTALL)
-
 def localize_gitbook_links(page_html, path_to_id, site):
     """Point same-book chapter links at the pages bundled in this reader."""
     prefix = "https://yeasy.gitbook.io/" + site + "/"
@@ -66,7 +56,6 @@ def process_file(text, reldir, mermaid_store, path_to_id):
         idx = len(mermaid_store); mermaid_store.append(m.group(1))
         return f"\n\nMERMAIDZZ{idx}ZZ\n\n"
     text = re.sub(r'```mermaid[ \t]*\n(.*?)\n[ \t]*```', grab, text, flags=re.DOTALL)
-    text = fix_inline_dollar(text)
     text = re.sub(r'\[!\[[^\]]*\]\(https?://[^)]*\)\]\([^)]*\)', '', text)
     text = re.sub(r'!\[[^\]]*\]\(https?://[^)]*\)', '', text)
     text = re.sub(r'^\s*\[\]\([^)]*\)\s*$', '', text, flags=re.M)

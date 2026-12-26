@@ -48,17 +48,16 @@ $ docker system prune
 ```
 Docker Desktop 用户可以在 Troubleshoot 页面中恢复出厂设置。
 
-> ⚠️ 以下操作会删除本机全部镜像、容器、数据卷和构建缓存。执行前应确认这些数据可以丢弃，并备份仍需保留的内容。
-
-在 Linux 上，Docker 的数据目录是 `/var/lib/docker`；使用 containerd 镜像存储时，镜像和容器快照保存在 `/var/lib/containerd`。如果同一台主机上的 Kubernetes 等程序也在使用这个 containerd，不要删除后一个目录。
+在 Linux 上，先查看 Docker 的数据目录（`Docker Root Dir`）、`Live Restore Enabled` 和运行中的容器。
 
 ```bash
-$ sudo systemctl stop docker.socket docker containerd
-$ sudo cp -a /var/lib/docker /var/lib/docker.backup
-$ sudo cp -a /var/lib/containerd /var/lib/containerd.backup
-$ sudo rm -rf /var/lib/docker /var/lib/containerd
-$ sudo systemctl start containerd docker
+$ docker info
+$ docker ps
 ```
+
+Docker 和 containerd 可以分别配置[数据目录](https://docs.docker.com/engine/daemon/#daemon-data-directory)。启用 [live restore](https://docs.docker.com/engine/daemon/live-restore/) 后，即使 Docker 已停止，容器也可能还在运行。目录不明、启用了 live restore，或 Kubernetes 等程序共用 containerd 时，到此为止。不要停止 containerd，也不要删除这两个目录。
+
+在独占且空闲的实验虚拟机上，如需彻底重置，先将[数据卷备份](../08_data/8.1_volume.md)和配置文件保存到机外。在新虚拟机上恢复，核对应用数据。备份、恢复和核对都成功后，才可回收旧虚拟机。
 
 ### 常见故障排查
 

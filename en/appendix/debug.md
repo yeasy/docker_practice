@@ -48,17 +48,16 @@ $ docker system prune
 ```
 On Docker Desktop, you can restore the factory settings from the Troubleshoot page.
 
-> ⚠️ The following steps delete all images, containers, volumes, and build cache on the machine. Before you start, make sure you can discard this data, and back up anything you need to keep.
-
-On Linux, Docker stores its data in `/var/lib/docker`. With the containerd image store, images and container snapshots are in `/var/lib/containerd`. If Kubernetes or another program on the same host uses this containerd instance, do not delete the second directory.
+On Linux, first check the data directory (`Docker Root Dir`), `Live Restore Enabled` and the running containers.
 
 ```bash
-$ sudo systemctl stop docker.socket docker containerd
-$ sudo cp -a /var/lib/docker /var/lib/docker.backup
-$ sudo cp -a /var/lib/containerd /var/lib/containerd.backup
-$ sudo rm -rf /var/lib/docker /var/lib/containerd
-$ sudo systemctl start containerd docker
+$ docker info
+$ docker ps
 ```
+
+Docker and containerd can use [separate data directories](https://docs.docker.com/engine/daemon/#daemon-data-directory), and [live restore](https://docs.docker.com/engine/daemon/live-restore/) can keep containers running even when Docker stops. If the paths are unclear, live restore is enabled, or Kubernetes or another service shares containerd, stop here. Do not stop containerd or delete either directory.
+
+For a full reset on an idle VM dedicated to this lab, [back up the volumes](../08_data/8.1_volume.md) and save the configuration off the VM. Test a restore on a fresh VM and check the application data. Retire the old VM only if all checks pass.
 
 ### Troubleshooting Common Problems
 
