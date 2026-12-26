@@ -17,6 +17,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Pinned by commit. AgentGo changes often without touching this action,
+      # so update the pin by hand when the action itself changes.
+      - dependency-name: "yeasy/AgentGo/*"
     commit-message:
       prefix: "chore(deps)"
     labels:
