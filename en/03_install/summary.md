@@ -9,7 +9,7 @@
 | **macOS** | Docker Desktop | Larger businesses and government entities need a paid subscription |
 | **Windows 10/11** | Docker Desktop (WSL 2 by default) | Same license terms as on macOS |
 
-On Linux, published container ports bypass `ufw` and `firewalld` rules, and membership in the `docker` group is equivalent to `root` access. Restrict both when you install Docker on a server.
+On Linux, ports published by Docker can bypass `ufw` and `firewalld` rules. Bind ports intended for local use to the loopback address. Membership in the `docker` group grants root-level privileges. Limit it to users who need those privileges.
 
 ### Verify the Installation
 

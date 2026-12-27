@@ -6,7 +6,7 @@ This chapter covered three ways to manage data in Docker: volumes, bind mounts, 
 |------|------|---------|
 | **Volume** | Managed by Docker, with a lifecycle independent of the container. An empty volume receives the image’s files on first mount. | Databases, application data (recommended for production) |
 | **Bind mount** | Mounts a host directory or file and hides the image’s contents at that path | Development environments, configuration files, logs |
-| **tmpfs mount** | Stores data in memory, counts toward the container’s memory limit, and loses the data when the container stops | Sensitive temporary data, high-speed caches |
+| **tmpfs mount** | Data resides in memory, counts toward the container’s memory limit, and disappears when the container stops. If swap is enabled, data may reach disk. | Sensitive temporary data, high-speed caches |
 
 | Operation | Command |
 |------|------|

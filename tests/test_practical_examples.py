@@ -75,6 +75,15 @@ class PracticalExamplesTests(unittest.TestCase):
                         is_main = re.search(r"^http\s*\{", files[path], re.M) is not None
                         self.assertEqual(is_main, target == "/etc/nginx/nginx.conf")
 
+    def test_redis_commands_resolve_from_the_example_directory(self):
+        for chapter, files in self.chapters:
+            with self.subTest(chapter=chapter):
+                text = chapter.read_text(encoding="utf-8")
+                context, = re.findall(r"docker build -t my-redis (\S+)", text)
+                mount, = re.findall(r'"\$PWD/([^:]+):/usr/local/etc/redis/redis.conf:ro"', text)
+                self.assertIn(posixpath.normpath(f"redis/{context}/Dockerfile"), files)
+                self.assertIn(posixpath.normpath(f"redis/{mount}"), files)
+
     def test_scratch_container_is_not_inspected_with_exec(self):
         for chapter, files in self.chapters:
             self.assertRegex(files["go-app/Dockerfile"], r"(?m)^FROM scratch$")

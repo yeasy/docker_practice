@@ -3,7 +3,7 @@
 **An observability system should detect problems, send alerts, and help you find the cause. Its own data retention, storage capacity, and access permissions also need to be managed.**
 
 * **Metrics**: Prometheus scrapes metrics from node-exporter and cAdvisor, Grafana displays them, and Alertmanager sends alerts.
-* **Logs**: Fluentd receives logs from the Docker logging driver and writes them to Elasticsearch, where you can query them through Kibana. ILM deletes expired indices automatically.
+* **Logs**: Fluentd receives logs from the Docker logging driver and writes them to Elasticsearch, where you can query them through Kibana. In this example, the index template applies the ILM deletion policy only to new indices matching `docker-*`. Existing indices need separate handling.
 * **Performance troubleshooting**: Use metrics to tell memory, CPU, and network problems apart before adjusting resource limits or changing the application.
 
 ### Pre-Production Checklist

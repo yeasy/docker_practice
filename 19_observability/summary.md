@@ -3,7 +3,7 @@
 **可观测性系统应能发现问题、发出告警并帮助定位原因，其自身的数据保留、存储容量和访问权限也需要管理。**
 
 * **指标监控**：Prometheus 抓取 node-exporter 和 cAdvisor 的指标，Grafana 负责展示，Alertmanager 负责发送告警。
-* **日志管理**：Fluentd 接收 Docker 日志驱动转发的日志并写入 Elasticsearch，再通过 Kibana 查询；过期索引由 ILM 自动删除。
+* **日志管理**：Fluentd 接收 Docker 日志驱动转发的日志并写入 Elasticsearch，再通过 Kibana 查询；本例的索引模板只对新建且匹配 `docker-*` 的索引应用 ILM 删除策略，已有索引需另行处理。
 * **性能诊断**：先根据指标区分内存、CPU 和网络问题，再调整资源限制或修改应用。
 
 ### 上线前检查清单

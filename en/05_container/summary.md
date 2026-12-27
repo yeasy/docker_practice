@@ -12,7 +12,7 @@ This chapter covered starting, stopping, accessing, exporting, and removing cont
 | Stop gracefully | `docker stop` | Send the stop signal (SIGTERM by default), then SIGKILL after the timeout |
 | Force a stop | `docker kill` | Send SIGKILL immediately by default |
 | Restart | `docker restart` | Stop the container and immediately start it again |
-| Access a container for debugging | `docker exec -it container_name bash` | Recommended method |
+| Access a container for debugging | `docker exec -it container_name bash` | If only `sh` is available, use it in place of `bash`. For images without a shell, see [Section 5.4](5.4_attach_exec.md) |
 | Run a single command | `docker exec container_name command` | Run without starting an interactive session |
 | Attach to the main process | `docker attach container_name` | Use with caution. Exiting may stop the container. |
 | Export and import a file system | `docker export`, `docker import` | Excludes volume data and image settings |

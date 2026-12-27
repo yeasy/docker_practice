@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import textwrap
 import unittest
@@ -90,6 +91,43 @@ class BackupTest(unittest.TestCase):
                     code = unescape(re.sub("<[^>]+>", "", html))
                     self.assertIn(compose.rstrip(), code)
                     self.assertIn("$$first $$second", code)
+
+    def test_backup_script_preserves_previous_and_publishes_only_valid_archives(self):
+        stubs = """
+date() { echo 20261225_111111; }
+archive() {
+    if [ "$MODE" = partial ]; then echo truncated; return 1; fi
+    if [ "$MODE" = corrupt ]; then echo truncated; return 0; fi
+    # A separate gzip process avoids padding after the gzip stream on macOS.
+    tar cf - sample.txt | gzip
+}
+docker() {
+    if [ "$1" = volume ]; then return 0; fi
+    case "$*" in
+        *" /backup/"*) archive > "backups/${10##*/}" ;;
+        *) archive ;;
+    esac
+}
+"""
+        for root in EDITIONS:
+            script = snippet(root / "08_data/8.1_volume.md", "backup-volume.sh")
+            with self.subTest(root=root), tempfile.TemporaryDirectory() as work:
+                backups = Path(work, "backups")
+                backups.mkdir()
+                Path(work, "sample.txt").write_text("original")
+                previous = {}
+                for mode, count in (("ok", 1), ("partial", 1), ("corrupt", 1), ("ok", 2)):
+                    result = run(stubs + f"set -- sample backups\nMODE={mode}\n" + script, work)
+                    self.assertEqual(result.returncode == 0, mode == "ok", result.stderr)
+                    files = [p for p in backups.rglob("*") if p.is_file()]
+                    self.assertEqual(len(files), count)
+                    for path, content in previous.items():
+                        self.assertEqual(path.read_bytes(), content)
+                    for archive in files:
+                        self.assertTrue(archive.name.endswith(".tar.gz"))
+                        with tarfile.open(archive, "r:gz") as tar:
+                            self.assertEqual(tar.extractfile("sample.txt").read(), b"original")
+                        previous[archive] = archive.read_bytes()
 
     def test_missing_volume_stops_before_run(self):
         for root in EDITIONS:

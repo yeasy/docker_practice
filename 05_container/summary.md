@@ -12,7 +12,7 @@
 | 优雅停止 | `docker stop` | 先发停止信号（默认 SIGTERM），超时后发 SIGKILL |
 | 强制停止 | `docker kill` | 默认直接发 SIGKILL |
 | 重启 | `docker restart` | 停止后立即启动 |
-| 进入容器调试 | `docker exec -it 容器名 bash` | 推荐方式 |
+| 进入容器调试 | `docker exec -it 容器名 bash` | 只有 `sh` 时把 `bash` 换成 `sh`。没有 Shell 时见 [5.4 节](5.4_attach_exec.md) |
 | 执行单条命令 | `docker exec 容器名 命令` | 不进入交互模式 |
 | 附加到主进程 | `docker attach 容器名` | 慎用，退出可能停止容器 |
 | 导出和导入文件系统 | `docker export`、`docker import` | 不含卷数据和镜像配置 |

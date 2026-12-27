@@ -9,7 +9,7 @@
 | **macOS** | Docker Desktop | 规模较大的企业和政府机构需付费订阅 |
 | **Windows 10/11** | Docker Desktop（默认使用 WSL 2） | 许可条件与 macOS 版相同 |
 
-Linux 上发布的容器端口会绕过 `ufw` 和 `firewalld` 的规则，`docker` 用户组的权限等同于 `root`，在服务器上安装时都要加以限制。
+在 Linux 上，Docker 发布的端口可能绕过 `ufw` 和 `firewalld` 的规则。只供本机访问的端口应绑定到回环地址。`docker` 组成员可以取得 `root` 权限，只应把有权管理主机的用户加入该组。
 
 ### 安装后验证
 
