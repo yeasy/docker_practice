@@ -16,7 +16,7 @@
 
 本书适合具备基础 Linux 知识的初学者，也可作为容器开发和运维的参考。书中示例以 [Docker Engine v29.x](https://docs.docker.com/engine/release-notes/29/) 为基础。
 
-<img src="_images/open-source-cover.jpg" width="150" alt="《Docker 从入门到实践》开源版封面">
+<img src="cover.jpg" width="150" alt="《Docker 从入门到实践》开源版封面">
 
 <a name="zheng-shi-chu-ban"></a>
 <a name="jin-jie-yue-du"></a>
